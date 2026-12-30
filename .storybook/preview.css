@@ -3,6 +3,8 @@
 @import "../src/styles/themes/dusk.css";
 @import "../src/styles/themes/enamel.css";
 @import "../src/styles/themes/relay.css";
+@import "../src/styles/themes/folio.css";
+@import "../src/styles/themes/onyx.css";
 @source "../src";
 @source "../stories";
 
@@ -19,4 +21,35 @@
 }
 .docblock-argstable a {
   text-decoration: underline;
+}
+
+/* The welcome page is a board, and a board needs room. */
+.sbdocs.sbdocs-content:has(.breathe) {
+  max-width: 78rem;
+}
+/* A tile someone touches takes a little room from its neighbours. */
+.breathe {
+  display: grid;
+  gap: 1rem;
+  @media (width >= 40rem) {
+    gap: 1.25rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    & > :first-child:nth-last-child(odd) {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (width >= 64rem) {
+    display: flex;
+    & > * {
+      flex: calc(var(--share, 1) + var(--more, 0)) 1 0;
+    }
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      & > * {
+        transition: flex-grow var(--duration-slow) var(--ease-settle);
+      }
+      & > :hover {
+        --more: 0.12;
+      }
+    }
+  }
 }

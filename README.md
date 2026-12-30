@@ -7,9 +7,9 @@
 
 React components that keep their behaviour and change their character. Built on [Base UI](https://base-ui.com) and [Tailwind CSS 4](https://tailwindcss.com), for people and for coding agents.
 
-![The same page in the themes Enqop, Dusk, Enamel and Relay](.github/themes.png)
+![The same page in the themes Enqop, Onyx, Dusk, Enamel, Relay and Folio](.github/themes.webp)
 
-That is one page, four times. Only `data-theme` is different.
+That is one page, six times. Only `data-theme` is different.
 
 ## Start
 
@@ -35,17 +35,21 @@ import { Button, Field, Form, Input } from "@enqop/ui";
 
 ## What is different
 
-**One sign for "this one".** The current thing is held between two stems, like the o between q and p in the name. Tabs, navigation, steps, meters and rows all use it. [Principles](docs/principles.md)
+**Things have a body.** A switch has a key, a slider has a ball, a row can be picked up. What you can move is orange, and what is current is held. [Principles](docs/principles.md)
 
-**A theme changes everything.** Colour, corners, depth, type, density, motion and texture are tokens. Give it two colours and it works out the rest, in light and dark, readable every time. [Theming](docs/theming.md)
+**A theme changes everything.** Colour, corners, depth, type, density and motion come from a recipe of a few lines. Give it one colour and it works out the rest, in light and dark, readable every time. [Theming](docs/theming.md)
 
-```sh
-bunx enqop-ui theme moss --primary "#0b6e4f" --signal "#ffb238" --shape round
+**You make themes on your own app.** The theme studio runs in your page while you develop. Move over a map of themes, drop a photo on it, point at something to change it, and it writes the CSS file for you.
+
+```tsx
+const ThemeStudio = import.meta.env.DEV && React.lazy(() => import("@enqop/ui/studio"));
 ```
+
+**It moves without a library.** Numbers roll, lists arrive one after another, the hold slides. It is all CSS, it follows the theme, and it stops for people who ask for less. [Motion](docs/motion.md)
 
 **Agents can use it without a long prompt.** The docs ship inside the package, generated from the source. `enqop-ui check` finds colours, controls and sizes that went around the system, and says what to write instead. [For agents](docs/agents.md)
 
-**Accessible in every theme.** Every story runs in four themes, light and dark, with an axe check. Contrast is measured, not guessed.
+**Accessible in every theme.** Every story runs in six themes, light and dark, with an axe check. Contrast is measured, not guessed.
 
 ## Look around
 

@@ -58,7 +58,7 @@ export function NumberField({
         <Base.Input
           aria-label={ariaLabel}
           placeholder={placeholder}
-          className="h-full w-full min-w-0 bg-transparent text-center tabular-nums shadow-none! outline-none"
+          className="h-full w-full min-w-0 bg-transparent text-center shadow-none! outline-none"
         />
         <Base.Increment className={step}>
           <Plus />

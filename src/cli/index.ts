@@ -3,8 +3,20 @@ import { existsSync, globSync, mkdirSync, readFileSync, statSync, writeFileSync 
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs, styleText } from "node:util";
-import { createTheme, type ThemeOptions } from "../theme/create.js";
-import { checkTheme, readTokens } from "../theme/evaluate.js";
+import {
+  amounts,
+  checkTheme,
+  choices,
+  createTheme,
+  fromCode,
+  invent,
+  type Recipe,
+  readTokens,
+  recipes,
+  type ShippedTheme,
+  toCode,
+  typefaces,
+} from "../theme/index.js";
 import { init } from "./init.js";
 import { checkFile, rules } from "./rules.js";
 
@@ -16,16 +28,28 @@ const help = `enqop-ui: set up, theme and check a project that uses @enqop/ui
   enqop-ui docs [component]
       Prints the list of components, or the page of one: enqop-ui docs button
 
-  enqop-ui theme <name> --primary "#0b6e4f" --signal "#ffb238" [options]
-      Writes a whole theme that passes contrast in light and in dark.
+  enqop-ui theme <name> --signal "#ffb238" [settings]     a new theme
+  enqop-ui theme <name> --from relay [settings]           one of ours, changed
+  enqop-ui theme <code or link> [settings]                what the theme studio copied
+  enqop-ui theme <file.css> [settings]                    changes a theme you have
+  enqop-ui theme <name> --surprise                        one by chance, that belongs together
+      Writes a whole theme that is readable in light and in dark.
       --out <file>        default: <name>.css
-      --tint <0 to 1>     how much of the primary hue goes into the greys
-      --shape             square, crisp, soft, round, pill
-      --corner            round, squircle, bevel, notch
-      --depth             flat, soft, hard
-      --border            hairline, bold
-      --density           compact, regular, roomy
-      --motion            quick, regular, springy
+      --force             writes over a file that is there
+
+      Colour    --signal, --primary, --grip, --base  hex or oklch()
+                --tint, --day, --night, --contrast  0 to 1
+      Surface   --depth ${choices.depth.join("|")}      --lift, --glass  0 to 1
+                --edges ${choices.edges.join("|")}      --header ${choices.header.join("|")}
+                --canvas ${choices.canvas.join("|")}
+      Shape     --hold ${choices.hold.join("|")}         --radius  0 to 1
+                --corner ${choices.corner.join("|")}
+      Type      --display, --body, --code           ${Object.keys(typefaces)
+        .join(", ")
+        .replace(/(.{38,58}), /g, "$1,\n                                                    ")}
+                                                    or a font-family of your own
+                --scale  0 to 1    --weight, --width
+      Pace      --density, --motion                 0 to 1
 
   enqop-ui check [paths] [--json]
       Finds code that goes around the design system, and themes that can't be read.
@@ -55,26 +79,59 @@ function docs(name?: string) {
   console.log(read(join(folder, page)));
 }
 
-function theme(name: string | undefined, options: Record<string, string | undefined>) {
-  if (!name || !options.primary || !options.signal) {
-    fail('A theme needs a name and two colours: enqop-ui theme moss --primary "#0b6e4f" --signal "#ffb238"');
+type Look = Partial<Record<Exclude<keyof Recipe, "name">, string | number | undefined>>;
+
+/** The recipe inside a theme file, and whether the file is still what that recipe makes. */
+function open(file: string) {
+  const css = read(file);
+  const code = readTokens(css, () => true).recipe?.replace(/^["']|["']$/g, "");
+  if (!code) fail(`${file} doesn't say how it was made. Only files from enqop-ui can be changed this way.`);
+  const recipe = fromCode(code);
+  const plain = (text: string) => text.replace(/\s+/g, "");
+  return { recipe, touched: plain(css) !== plain(createTheme(recipe)) };
+}
+
+function theme(
+  what: string | undefined,
+  look: Look,
+  { from, surprise, force, out }: { from?: string; surprise: boolean; force: boolean; out?: string },
+) {
+  const given = Object.fromEntries(Object.entries(look).filter(([, value]) => value !== undefined));
+  let start: Recipe | undefined;
+  let file = out;
+  let mayReplace = force;
+  if (what?.endsWith(".css")) {
+    if (!existsSync(what)) fail(`There is no ${what}.`);
+    const { recipe, touched } = open(what);
+    if (touched && !force && !out) {
+      fail(`${what} was changed by hand, or made by another version. Add --force to write over it.`);
+    }
+    start = recipe;
+    mayReplace ||= !out;
+    file ??= what;
+  } else if (what && /[.#=/]/.test(what)) {
+    start = fromCode(what);
+  } else if (what) {
+    if (from && !(from in recipes))
+      fail(`There is no theme "${from}". Choose ${Object.keys(recipes).join(", ")}.`);
+    const base = surprise ? invent() : from ? recipes[from as ShippedTheme] : undefined;
+    if (base || given.signal) start = { ...base, ...(given as Partial<Recipe>), name: what } as Recipe;
   }
-  const { out = `${name}.css`, tint, ...rest } = options;
-  const css = createTheme({
-    ...rest,
-    name,
-    tint: tint === undefined ? undefined : Number(tint),
-  } as ThemeOptions);
-  const findings = checkTheme(
+  if (!start) fail('A theme needs a name and one colour: enqop-ui theme moss --signal "#ffb238"');
+
+  const recipe = { ...start, ...(given as Partial<Recipe>) };
+  const css = createTheme(recipe);
+  file ??= `${recipe.name}.css`;
+  if (existsSync(file) && !mayReplace) fail(`${file} already exists. Choose another --out, or add --force.`);
+  mkdirSync(dirname(resolve(file)), { recursive: true });
+  writeFileSync(file, css);
+  console.log(`${styleText("green", "Wrote")} ${file} ${styleText("dim", toCode(recipe))}`);
+  for (const { message } of checkTheme(
     readTokens(css, () => true),
     defaults(),
-  );
-  if (existsSync(out)) fail(`${out} already exists. Choose another --out.`);
-  mkdirSync(dirname(resolve(out)), { recursive: true });
-  writeFileSync(out, css);
-  console.log(`${styleText("green", "Wrote")} ${out}`);
-  for (const { message } of findings) console.log(`  ${message}`);
-  console.log(`Import it after @enqop/ui/styles.css and put data-theme="${name}" on <html>.`);
+  ))
+    console.log(`  ${message}`);
+  console.log(`Import it after @enqop/ui/styles.css and put data-theme="${recipe.name}" on <html>.`);
 }
 
 function check(paths: string[], json: boolean) {
@@ -110,6 +167,20 @@ function check(paths: string[], json: boolean) {
   process.exitCode = problems.length ? 1 : 0;
 }
 
+type Setting = Exclude<keyof Recipe, "name">;
+const numbers = [...Object.keys(amounts), "weight", "width"] as Setting[];
+const words = [
+  "signal",
+  "primary",
+  "grip",
+  "base",
+  "display",
+  "body",
+  "code",
+  ...Object.keys(choices),
+] as Setting[];
+const settings = [...words, ...numbers];
+
 const { values, positionals } = (() => {
   try {
     const text = { type: "string" } as const;
@@ -120,17 +191,12 @@ const { values, positionals } = (() => {
         help: { type: "boolean", short: "h" },
         json: { type: "boolean", default: false },
         agents: { type: "boolean", default: true },
+        surprise: { type: "boolean", default: false },
+        force: { type: "boolean", default: false },
         theme: text,
+        from: text,
         out: text,
-        primary: text,
-        signal: text,
-        tint: text,
-        shape: text,
-        corner: text,
-        depth: text,
-        border: text,
-        density: text,
-        motion: text,
+        ...(Object.fromEntries(settings.map((name) => [name, text])) as Record<Setting, typeof text>),
       },
     });
   } catch (error) {
@@ -140,11 +206,18 @@ const { values, positionals } = (() => {
 
 const [command, ...rest] = positionals;
 try {
-  const { help: wantsHelp, json, agents, theme: themeName, ...look } = values;
+  const { help: wantsHelp, json, agents, theme: themeName, from, surprise, force, out } = values;
   if (wantsHelp || !command) console.log(help);
   else if (command === "docs") docs(rest[0]);
-  else if (command === "theme") theme(rest[0], look);
-  else if (command === "check") check(rest.length ? rest : ["."], json);
+  else if (command === "theme") {
+    const look = Object.fromEntries(
+      settings.map((name) => {
+        const value = values[name];
+        return [name, value !== undefined && numbers.includes(name) ? Number(value) : value];
+      }),
+    );
+    theme(rest[0], look, { from, surprise, force, out });
+  } else if (command === "check") check(rest.length ? rest : ["."], json);
   else if (command === "init") {
     const changes = init(process.cwd(), packageRoot, { theme: themeName, agents });
     for (const { file, what } of changes)

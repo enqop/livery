@@ -20,6 +20,8 @@ The goal is a page that a careful designer would sign: clear about its one purpo
 - Components first, tokens second, your own CSS last. If you need the same bare markup twice, look again: there is probably a component.
 - Hierarchy comes from the type styles, space and position. Use `type-display` once at most, on a page that introduces something. Tools start with `PageHeader`.
 - Space separates groups. A card is for a subject with its own edges. No card inside a card, and no page made only of equal cards in a grid.
+- Things people touch have a body; everything else is quiet. One large control on a page is a pleasure, three are a toy shop.
+- Motion comes from the components, `enter-list` and `reveal`. Read `motion.md` before you add an animation library.
 - The signal colour says "now". Components apply it. Add it yourself only to something that is current, selected or live.
 - Real content. Write names, numbers and sentences that could be true, in lengths that vary. Never "Lorem ipsum", "John Doe" or "Item 1".
 - Words: a button is a verb and its object. An error says what to do next. No filler above a heading, no exclamation marks.

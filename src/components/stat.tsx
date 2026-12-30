@@ -1,6 +1,7 @@
 import { ArrowDown, ArrowUp } from "lucide-react";
 import type * as React from "react";
 import { cn } from "../lib/cn.js";
+import { RollingNumber } from "./rolling-number.js";
 
 export interface StatProps extends Omit<React.ComponentProps<"div">, "children"> {
   /** What is measured: "Requests per second". */
@@ -43,7 +44,7 @@ export function Stat({
     <div className={cn("flex min-w-0 flex-col", className)} {...props}>
       <span className="type-small text-muted-foreground">{label}</span>
       <span className="type-figure mt-2 whitespace-nowrap">
-        {value}
+        {typeof value === "string" || typeof value === "number" ? <RollingNumber value={value} /> : value}
         {unit && <span className="ms-1 text-[0.5em] tracking-normal text-muted-foreground">{unit}</span>}
       </span>
       {(change || note) && (
@@ -51,7 +52,7 @@ export function Stat({
           {change && (
             <span
               className={cn(
-                "inline-flex items-center gap-0.5 font-medium tabular-nums text-foreground",
+                "inline-flex items-center gap-0.5 font-medium text-foreground",
                 trend === "good" && "text-success-text",
                 trend === "bad" && "text-destructive-text",
               )}

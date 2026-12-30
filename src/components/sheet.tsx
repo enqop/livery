@@ -89,7 +89,7 @@ export function SheetContent({
       <Base.Viewport className="fixed inset-0 z-50 flex">
         <Base.Popup
           className={cn(
-            "flex touch-auto flex-col bg-popover text-popover-foreground shadow-overlay outline-none transition-[translate] duration-(--duration-slow) ease-(--ease-move) data-swiping:duration-0 data-swiping:select-none",
+            "flex touch-auto flex-col frosted bg-popover text-popover-foreground shadow-overlay outline-none transition-[translate] duration-(--duration-slow) ease-(--ease-move) data-swiping:duration-0 data-swiping:select-none",
             sides[side],
             className,
           )}

@@ -1,77 +1,117 @@
-/* dusk: the twenty minutes after sunset. Indigo and peach, pill controls,
-   geometric headings and a text face drawn for readers with low vision.
-   For learning, reading and calm consumer products. */
-@font-face {
-  font-family: "Jost";
-  src: url("../fonts/jost.woff2") format("woff2");
-  font-weight: 100 900;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Atkinson Hyperlegible Next";
-  src: url("../fonts/atkinson-hyperlegible-next.woff2") format("woff2");
-  font-weight: 200 800;
-  font-display: swap;
-}
+/* dusk: Indigo and peach, pills and a lot of room. For reading and learning.
+ * Made by `bun run themes` from src/theme/recipe.ts. Change it there. */
+@import "../fonts/atkinson-hyperlegible-next.css";
+@import "../fonts/jost.css";
+@import "../fonts/commit-mono.css";
 
 @layer theme {
   @supports (color: light-dark(white, black)) {
     [data-theme="dusk"] {
-      --background: light-dark(oklch(0.968 0.013 285), oklch(0.185 0.055 277));
-      --foreground: light-dark(oklch(0.25 0.085 277), oklch(0.95 0.018 285));
-      --card: light-dark(oklch(1 0 0), oklch(0.235 0.066 277));
-      --popover: light-dark(oklch(1 0 0), oklch(0.27 0.072 277));
-      --muted: light-dark(oklch(0.932 0.024 285), oklch(0.285 0.076 277));
-      --muted-foreground: light-dark(oklch(0.465 0.07 280), oklch(0.775 0.055 283));
-      --border: light-dark(oklch(0.885 0.032 285), oklch(0.345 0.08 277));
-      --input: light-dark(oklch(0.62 0.075 280), oklch(0.58 0.09 280));
+      /* This theme in one word. The studio and `enqop-ui theme` open it */
+      --recipe: "dusk.sffb08d.p4a3fd0.t75.y74.n42.c45.msoft.l45.r100.oloud.fjost.xatkinson-hyperlegible-next.a60.d72.q62";
 
-      --primary: light-dark(oklch(0.45 0.205 272), oklch(0.75 0.135 277));
-      --primary-foreground: light-dark(oklch(0.99 0.005 285), oklch(0.185 0.055 277));
-      --secondary: light-dark(oklch(0.915 0.04 280), oklch(0.32 0.095 277));
-      --signal: light-dark(oklch(0.835 0.115 42), oklch(0.8 0.13 42));
-      --signal-foreground: oklch(0.25 0.085 277);
-      --link: var(--primary);
-      --hold-stem: var(--primary);
+      /* Colour: light-dark(light, dark) */
+      --background: light-dark(oklch(0.966 0.014 278), oklch(0.187 0.044 278));
+      --foreground: light-dark(oklch(0.213 0.075 278), oklch(0.938 0.017 278));
+      --card: light-dark(oklch(1 0 0), oklch(0.237 0.048 278));
+      --popover: light-dark(oklch(1 0 0), oklch(0.269 0.048 278));
+      --muted: light-dark(oklch(0.955 0.017 278), oklch(0.295 0.048 278));
+      --muted-foreground: light-dark(oklch(0.48 0.041 278), oklch(0.71 0.038 278));
+      --border: light-dark(oklch(0.213 0.075 278 / 0.124), oklch(0.938 0.017 278 / 0.106));
+      --separator: light-dark(oklch(0.213 0.075 278 / 0.124), oklch(0.938 0.017 278 / 0.106));
+      --edge: light-dark(oklch(0.213 0.075 278 / 0.186), oklch(0.938 0.017 278 / 0.158));
+      --input: light-dark(oklch(0.625 0.038 278), oklch(0.57 0.038 278));
+      --primary: light-dark(oklch(0.477 0.213 278), oklch(0.647 0.191 278));
+      --primary-foreground: light-dark(oklch(0.995 0.002 278), oklch(0.17 0.053 278));
+      --secondary: light-dark(oklch(0.913 0.033 278), oklch(0.337 0.053 278));
+      --signal: oklch(0.825 0.104 44.7);
+      --signal-foreground: oklch(0.17 0.053 278);
+      --link: light-dark(oklch(0.477 0.213 278), oklch(0.662 0.182 278));
+      --destructive: light-dark(oklch(0.55 0.21 26), oklch(0.62 0.21 25));
+      --destructive-foreground: light-dark(oklch(1 0 0), oklch(0.17 0.053 278));
+      --success: light-dark(oklch(0.55 0.129 158), oklch(0.78 0.128 158));
+      --warning: light-dark(oklch(0.74 0.155 68), oklch(0.78 0.147 68));
+      --info: light-dark(oklch(0.54 0.145 248), oklch(0.78 0.118 248));
+      --chart-1: light-dark(oklch(0.46 0.165 280), oklch(0.7 0.16 280));
+      --chart-2: light-dark(oklch(0.6 0.162 130), oklch(0.56 0.151 130));
+      --chart-3: light-dark(oklch(0.67 0.165 325), oklch(0.56 0.165 325));
+      --chart-4: light-dark(oklch(0.46 0.165 10), oklch(0.77 0.14 10));
+      --chart-5: light-dark(oklch(0.53 0.113 235), oklch(0.77 0.138 235));
 
-      --destructive: light-dark(oklch(0.54 0.2 18), oklch(0.72 0.16 15));
-      --destructive-foreground: light-dark(oklch(1 0 0), oklch(0.185 0.055 277));
-      --success: light-dark(oklch(0.52 0.11 170), oklch(0.79 0.13 168));
-      --warning: light-dark(oklch(0.7 0.15 70), oklch(0.8 0.14 78));
-      --info: light-dark(oklch(0.52 0.14 235), oklch(0.77 0.11 230));
-
-      --chart-1: light-dark(oklch(0.67 0.165 270), oklch(0.69 0.162 270));
-      --chart-2: light-dark(oklch(0.53 0.155 135), oklch(0.56 0.164 135));
-      --chart-3: light-dark(oklch(0.46 0.165 315), oklch(0.56 0.165 315));
-      --chart-4: light-dark(oklch(0.6 0.104 210), oklch(0.69 0.12 210));
-      --chart-5: light-dark(oklch(0.46 0.165 15), oklch(0.62 0.165 15));
-
-      --control-radius: 62.5rem;
-      --surface-radius: 1.5rem;
-      --corner: round;
+      /* The hold */
+      --hold: oklch(0.825 0.104 44.7);
+      --hold-foreground: oklch(0.17 0.053 278);
+      --hold-soft: light-dark(oklch(0.958 0.025 44.7), oklch(0.331 0.033 301.7));
+      --hold-stem: light-dark(oklch(0.213 0.075 278), oklch(0.938 0.017 278));
+      --hold-stem-width: 3px;
+      --hold-stem-height: 38%;
       --hold-radius: 62.5rem;
-      --hold-stem-height: 36%;
 
-      --depth-overlay: 0 2px 6px oklch(0.25 0.09 277 / 0.1), 0 24px 56px -16px oklch(0.25 0.09 277 / 0.38);
-      --press-shift: 0px;
-      --press-scale: 0.975;
+      /* Light and shadow */
+      --depth-control: 0 1px 2px light-dark(oklch(0.213 0.075 278 / 0.081), oklch(0 0 0 / 0.315));
+      --depth-fill:
+        0 1px 2px light-dark(oklch(0.213 0.075 278 / 0.108), oklch(0 0 0 / 0.315)),
+        0 6px 14px -6px light-dark(oklch(0.213 0.075 278 / 0.234), oklch(0 0 0 / 0.45));
+      --depth-surface:
+        0 1px 2px light-dark(oklch(0.213 0.075 278 / 0.032), oklch(0 0 0 / 0.225)),
+        0 10px 28px -10px light-dark(oklch(0.213 0.075 278 / 0.09), oklch(0 0 0 / 0.405));
+      --depth-overlay:
+        0 2px 6px light-dark(oklch(0.213 0.075 278 / 0.045), oklch(0 0 0 / 0.225)),
+        0 32px 72px -20px light-dark(oklch(0.213 0.075 278 / 0.252), oklch(0 0 0 / 0.63));
+      --press-scale: 0.964;
 
+      /* Shape */
+      --control-radius: 62.5rem;
+      --surface-radius: 1.6rem;
+      --border-width: 1px;
+
+      /* Type */
       --font-body: "Atkinson Hyperlegible Next", ui-sans-serif, system-ui, sans-serif;
-      --font-display: "Jost", "Century Gothic", Futura, ui-sans-serif, sans-serif;
+      --font-display: "Jost", "Century Gothic", Futura, ui-sans-serif, system-ui, sans-serif;
       --font-code: "Commit Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-      --display-weight: 500;
-      --display-tracking: -0.022em;
+      --display-weight: 480;
+      --display-stretch: 100%;
+      --display-tracking: -0.024em;
       --display-leading: 1.06;
-      --display-scale: 1.06;
-      --label-weight: 600;
+      --size-display: clamp(3.0274rem, 2.0966rem + 4.137vw, 5.406rem);
+      --size-title: clamp(2.0946rem, 1.8357rem + 1.15vw, 2.756rem);
+      --size-heading: 1.537rem;
+      --size-subheading: 1.1793rem;
+      --size-figure: 2.279rem;
 
-      --spacing: 0.265rem;
-      --control-height: 2.75rem;
-
-      --duration-fast: 140ms;
-      --duration-base: 260ms;
-      --duration-slow: 480ms;
-      --ease-move: cubic-bezier(0.3, 0.7, 0.1, 1);
+      /* Room and motion */
+      --spacing: 0.2632rem;
+      --control-height: 2.5rem;
+      --ui-text: 0.9063rem;
+      --duration-fast: 108ms;
+      --duration-base: 204ms;
+      --duration-slow: 376ms;
+      --ease-settle: linear(
+        0,
+        0.09,
+        0.268,
+        0.455,
+        0.616,
+        0.741,
+        0.833,
+        0.896,
+        0.938,
+        0.965,
+        0.981,
+        0.991,
+        0.996,
+        0.999,
+        1,
+        1.001,
+        1.001,
+        1.001,
+        1.001,
+        1,
+        1
+      );
+      --enter-shift: 0.93rem;
+      --enter-scale: 0.986;
+      --enter-gap: 45ms;
     }
   }
 }

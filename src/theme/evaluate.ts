@@ -148,7 +148,10 @@ export function checkTheme(theme: Tokens, defaults: Tokens): Finding[] {
         continue;
       }
       if (on.a === 0) continue;
-      const ratio = contrast(text, over(on, page));
+      const under = (pair.over ?? []).flatMap((name) => resolve(tokens, name, mode) ?? []);
+      const ratio = Math.min(
+        ...[page, ...under].map((surface) => contrast(text, over(on, over(surface, page)))),
+      );
       if (ratio < pair.least) {
         findings.push({
           kind: "contrast",

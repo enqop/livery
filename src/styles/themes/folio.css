@@ -1,0 +1,92 @@
+/* folio: Warm paper, a serif and thin rules. For publishing, hospitality and anything with a voice.
+ * Made by `bun run themes` from src/theme/recipe.ts. Change it there. */
+@import "../fonts/instrument-sans.css";
+@import "../fonts/newsreader.css";
+@import "../fonts/commit-mono.css";
+
+@layer theme {
+  @supports (color: light-dark(white, black)) {
+    [data-theme="folio"] {
+      /* This theme in one word. The studio and `enqop-ui theme` open it */
+      --recipe: "folio.sc8402a.ba07848.t42.y62.n62.c60.mflat.r0.fnewsreader.xinstrument-sans.a80.d62.q35";
+
+      /* Colour: light-dark(light, dark) */
+      --background: light-dark(oklch(0.951 0.01 70.3), oklch(0.157 0.021 70.3));
+      --foreground: light-dark(oklch(0.19 0.042 70.3), oklch(0.951 0.009 70.3));
+      --card: light-dark(oklch(0.998 0.001 70.3), oklch(0.204 0.024 70.3));
+      --popover: light-dark(oklch(0.998 0.001 70.3), oklch(0.236 0.024 70.3));
+      --muted: light-dark(oklch(0.953 0.01 70.3), oklch(0.262 0.024 70.3));
+      --muted-foreground: light-dark(oklch(0.455 0.023 70.3), oklch(0.685 0.021 70.3));
+      --border: light-dark(oklch(0.19 0.042 70.3 / 0.142), oklch(0.951 0.009 70.3 / 0.119));
+      --separator: light-dark(oklch(0.19 0.042 70.3 / 0.142), oklch(0.951 0.009 70.3 / 0.119));
+      --edge: light-dark(oklch(0.19 0.042 70.3 / 0.213), oklch(0.951 0.009 70.3 / 0.178));
+      --input: light-dark(oklch(0.6 0.021 70.3), oklch(0.57 0.021 70.3));
+      --primary: light-dark(oklch(0.19 0.042 70.3), oklch(0.951 0.009 70.3));
+      --primary-foreground: light-dark(oklch(0.995 0.001 70.3), oklch(0.157 0.021 70.3));
+      --secondary: light-dark(oklch(0.906 0.02 70.3), oklch(0.304 0.026 70.3));
+      --signal: light-dark(oklch(0.564 0.176 31.8), oklch(0.68 0.176 31.8));
+      --signal-foreground: light-dark(oklch(0.995 0.001 70.3), oklch(0.17 0.029 70.3));
+      --destructive: light-dark(oklch(0.55 0.21 26), oklch(0.62 0.21 25));
+      --destructive-foreground: light-dark(oklch(1 0 0), oklch(0.17 0.029 70.3));
+      --success: light-dark(oklch(0.55 0.129 158), oklch(0.78 0.128 158));
+      --warning: light-dark(oklch(0.74 0.155 68), oklch(0.78 0.147 68));
+      --info: light-dark(oklch(0.54 0.145 248), oklch(0.78 0.118 248));
+      --chart-1: light-dark(oklch(0.6 0.104 210), oklch(0.63 0.109 210));
+      --chart-2: light-dark(oklch(0.67 0.158 60), oklch(0.7 0.165 60));
+      --chart-3: light-dark(oklch(0.67 0.165 270), oklch(0.56 0.165 270));
+      --chart-4: light-dark(oklch(0.46 0.127 150), oklch(0.77 0.165 150));
+      --chart-5: light-dark(oklch(0.46 0.165 315), oklch(0.77 0.165 315));
+
+      /* The hold */
+      --hold: light-dark(oklch(0.321 0.085 43.4 / 0.09), oklch(0.951 0.009 70.3 / 0.09));
+      --hold-foreground: light-dark(oklch(0.19 0.042 70.3), oklch(0.951 0.009 70.3));
+      --hold-soft: light-dark(oklch(0.321 0.085 43.4 / 0.05), oklch(0.951 0.009 70.3 / 0.055));
+      --hold-stem: light-dark(oklch(0.564 0.176 31.8), oklch(0.68 0.176 31.8));
+      --hold-stem-width: 1.5px;
+      --hold-stem-height: 100%;
+      --hold-radius: initial;
+      --gauge: var(--foreground);
+      --gauge-tip: var(--hold-stem);
+      --gauge-height: 0.25rem;
+      --gauge-end: 0px;
+      --gauge-radius: 0px;
+
+      /* Light and shadow */
+      --depth-overlay:
+        0 1px 2px light-dark(oklch(0.19 0.042 70.3 / 0.06), oklch(0 0 0 / 0.4)),
+        0 16px 40px -12px light-dark(oklch(0.19 0.042 70.3 / 0.18), oklch(0 0 0 / 0.7));
+      --press-scale: 0.974;
+
+      /* Shape */
+      --control-radius: 0rem;
+      --surface-radius: 0rem;
+      --border-width: 1px;
+
+      /* Type */
+      --font-body: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+      --font-display: "Newsreader", "Iowan Old Style", Georgia, ui-serif, serif;
+      --font-code: "Commit Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      --display-weight: 400;
+      --display-stretch: 100%;
+      --display-tracking: -0.026em;
+      --display-leading: 1.02;
+      --size-display: clamp(3.6378rem, 2.5193rem + 4.971vw, 6.496rem);
+      --size-title: clamp(2.4898rem, 2.1821rem + 1.367vw, 3.276rem);
+      --size-heading: 1.722rem;
+      --size-subheading: 1.288rem;
+      --size-figure: 2.604rem;
+
+      /* Room and motion */
+      --spacing: 0.2572rem;
+      --control-height: 2.375rem;
+      --ui-text: 0.875rem;
+      --duration-fast: 79ms;
+      --duration-base: 150ms;
+      --duration-slow: 273ms;
+      --ease-settle: cubic-bezier(0.2, 0.8, 0.2, 1);
+      --enter-shift: 0.525rem;
+      --enter-scale: 1;
+      --enter-gap: 31ms;
+    }
+  }
+}

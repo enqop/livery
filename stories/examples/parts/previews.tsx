@@ -75,7 +75,7 @@ export function DrillPreview() {
             <li
               key={alarm}
               className={cn(
-                "type-small flex min-h-16 items-center justify-center rounded-sm border border-foreground/50 px-3 text-center font-medium transition-colors duration-(--duration-slow)",
+                "type-small flex min-h-16 items-center justify-center rounded-[min(var(--surface-radius),0.875rem)] border border-foreground/50 px-3 text-center font-medium transition-colors duration-(--duration-slow)",
                 index < lit
                   ? "border-foreground bg-signal text-signal-foreground"
                   : "bg-muted text-muted-foreground",

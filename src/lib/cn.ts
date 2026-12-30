@@ -5,7 +5,8 @@ const merge = extendTailwindMerge<"type">({
   extend: {
     theme: {
       radius: ["control", "surface", "field", "item"],
-      shadow: ["control", "surface", "overlay"],
+      text: ["ui"],
+      shadow: ["control", "fill", "surface", "overlay"],
     },
     classGroups: {
       type: [

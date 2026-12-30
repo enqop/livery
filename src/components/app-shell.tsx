@@ -39,10 +39,10 @@ function Navigation({
 }: Pick<AppShellProps, "nav" | "currentPath"> & { onNavigate?: () => void }) {
   const Link = useLink();
   return (
-    <nav aria-label="Main" className="flex flex-col gap-5">
+    <nav aria-label="Main" className="hold-list flex flex-col gap-5 [--hold-fit:var(--radius-item)]">
       {nav.map((group, index) => (
         <div key={group.label ?? index}>
-          {group.label && <p className="type-caption mb-1.5 px-3 text-muted-foreground">{group.label}</p>}
+          {group.label && <p className="type-caption mb-1.5 px-2.5 text-muted-foreground">{group.label}</p>}
           <ul className="flex flex-col gap-0.5">
             {group.items.map((item) => (
               <li key={item.href}>
@@ -50,12 +50,12 @@ function Navigation({
                   href={item.href}
                   onClick={onNavigate}
                   aria-current={isCurrent(item.href, currentPath) ? "page" : undefined}
-                  className="group/nav flex min-h-9 items-center gap-2.5 rounded-item px-3 py-1.5 text-[0.9375rem] text-inherit leading-snug no-underline transition-colors duration-(--duration-fast) hover:bg-accent aria-[current]:hold aria-[current]:rounded-none aria-[current]:font-medium pointer-coarse:min-h-11 [&_svg]:size-4.5 [&_svg]:shrink-0 [&_svg]:stroke-[1.75]"
+                  className="group/nav flex min-h-8.5 items-center gap-2.5 rounded-item px-2.5 py-1 text-ui text-muted-foreground leading-snug no-underline transition-colors duration-(--duration-fast) hover:bg-accent hover:text-foreground aria-[current]:hold aria-[current]:font-medium aria-[current]:hover:bg-transparent aria-[current]:hover:text-(--hold-foreground) pointer-coarse:min-h-11 [&_svg]:size-4 [&_svg]:shrink-0"
                 >
                   {item.icon}
                   <span className="min-w-0 flex-1 truncate">{item.label}</span>
                   {item.badge !== undefined && (
-                    <span className="type-caption text-muted-foreground tabular-nums group-aria-[current]/nav:text-inherit">
+                    <span className="type-caption text-muted-foreground group-aria-[current]/nav:text-inherit">
                       {item.badge}
                     </span>
                   )}
@@ -115,8 +115,8 @@ export function AppShell({
           Skip to content
         </a>
 
-        <aside className="sticky top-0 hidden h-dvh flex-col border-separator border-e bg-card lg:flex">
-          <div className="flex h-16 shrink-0 items-center px-6">{name}</div>
+        <aside className="sticky top-0 hidden h-dvh flex-col border-separator border-e bg-background lg:flex">
+          <div className="flex h-15 shrink-0 items-center px-5.5">{name}</div>
           {sidebarTop && <div className="px-3 pb-3">{sidebarTop}</div>}
           <div className="min-h-0 flex-1 overflow-y-auto px-3 py-2">
             <Navigation nav={nav} currentPath={currentPath} />
@@ -124,7 +124,7 @@ export function AppShell({
           {sidebarFooter && <div className="border-separator border-t px-3 py-3">{sidebarFooter}</div>}
         </aside>
 
-        <header className="sticky top-0 z-40 flex h-14 items-center gap-2 border-separator border-b bg-card px-4 lg:hidden">
+        <header className="sticky top-0 z-40 flex h-14 items-center gap-2 border-separator border-b bg-background px-4 lg:hidden">
           <Sheet side="left" open={open} onOpenChange={setOpen}>
             <SheetTrigger
               render={<IconButton label="Menu" icon={<Menu />} tooltip={false} className="-ms-2" />}

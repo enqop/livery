@@ -9,6 +9,7 @@ How the components fit together. Each pattern is a start, not a rule.
 | A tool people work in all day | `AppShell`, and a `PageHeader` on every page |
 | A website, documentation, a course | `SiteHeader`, then sections with the `page` class |
 | One task, such as sign in or a lesson | No navigation. One narrow column, and a way out |
+| An app for a phone, or a canvas | `Dock` at the bottom, three to six places |
 
 ## A page in a tool
 
@@ -67,6 +68,18 @@ Do it at once. Then `toast.success("Project archived", { action: { label: "Undo"
 
 `AlertDialog`. Name the thing in the title and what goes with it in the description.
 
+## An action whose result has no place
+
+`ActionButton` for copy, send and save: the button itself says how it went. When the page shows the result anyway, use `Button`.
+
+## One thing to play with
+
+A page someone opens for pleasure, or to feel a value change, can have one large control: a `Dial`, a `Scrubber`, a `SortableList`. Give it the most room and keep the rest quiet. In a tool, use `Slider` and `NumberField`.
+
+## A page that arrives
+
+`enter-list` on the first group of a page, `reveal` on what people scroll to. [Motion](motion.md) says when, and when not.
+
 ## Numbers
 
-`Stat` for the two to four numbers someone opens the page for. `LineChart` for how one changed. `Meter` for how full something is. `Table` for everything else.
+`Stat` for the two to four numbers someone opens the page for. `Dial` when there is only one. `RollingNumber` for a number that changes while people look at it. `LineChart` for how one changed. `Meter` for how full something is. `Table` for everything else.

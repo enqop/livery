@@ -18,21 +18,26 @@ Read `node_modules/@enqop/ui/docs/theming.md`, and `tokens.md` beside it for the
 
 ## Steps
 
-1. Pick two colours. `primary` is for the main action and can be nearly black. `signal` marks what is current: bright, and far from the primary. Use the brand's own colours if there are any.
-2. Generate the start. Contrast and chart colours come out right:
+1. Write the recipe. `signal` is the only colour you need: it marks what is current, bright and far from the main action. Use the brand's own colours if there are any. Then decide the settings that carry your three words, and leave the rest out:
+   - **Type** does the most: `display` and `body`. Choose a face with a voice, not the usual ones.
+   - **The hold**: `quiet` for two lights, `loud` for the signal colour, `solid` for ink.
+   - **Depth, edges and corners**: one clear idea. Ink edges with hard depth, or no edges with soft depth, or flat with thin lines.
+   - **Canvas**: a grid, dots or a light. Quiet enough to forget.
+   - **Density and motion**: tools are dense and calm, things for pleasure are roomy and lively.
+
+2. Generate it. Contrast and chart colours come out right:
 
    ```sh
-   npx enqop-ui theme moss --primary "#0b6e4f" --signal "#ffb238" --shape round --depth soft --density regular --out src/styles/moss.css
+   npx enqop-ui theme moss --signal "#ffb238" --primary "#0b6e4f" --display newsreader --edges ink --depth hard --out src/styles/moss.css
    ```
 
+   `npx enqop-ui theme --help` lists every setting. `--from relay` starts from one of ours. A link or a code from the theme studio works in place of the name.
 3. Import the file after `@enqop/ui/styles.css` and put `data-theme="moss"` on `<html>`.
-4. Now give it its character by hand:
-   - **Type** does the most. Set `--font-display` and `--font-body` to open fonts that you load in the app, then tune `--display-weight`, `--display-tracking`, `--display-leading` and `--display-stretch`. Choose a face with a voice, not the usual ones.
-   - **The hold**: how thick and how tall the stems are, how round the block is.
-   - **Depth and corners**: one clear idea. Hard shadows with ink outlines, or no shadow at all.
-   - **Texture**: `--canvas` for a paper, a grid or a light in one corner. Quiet enough to forget.
+4. To change it, run the command on the file: `npx enqop-ui theme src/styles/moss.css --radius 0.3`. Keep what you write by hand in a second block with the same selector, so the next run doesn't take it away.
 5. Run `npx enqop-ui check src/styles/moss.css` and fix what it finds. Change the colour, not the limit.
-6. Look at a dense page and at an open one, both in light and in dark. Dark is not light turned around: lower the chroma of large areas and keep the signal bright.
+6. Look at a dense page and at an open one, both in light and in dark.
+
+If a person is there, offer them the theme studio: `import("@enqop/ui/studio")`, rendered in development. They choose by eye, and the file it saves is the same kind.
 
 ## Limits
 

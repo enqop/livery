@@ -2,7 +2,7 @@ import type { Preview } from "@storybook/react-vite";
 import * as React from "react";
 import type { ArgTypesEnhancer } from "storybook/internal/types";
 import { Container } from "../stories/docs/kit/container";
-import { initialGlobals } from "../stories/docs/kit/look";
+import { applyTheme, initialGlobals } from "../stories/docs/kit/look";
 import { Page } from "../stories/docs/kit/page";
 import "./preview.css";
 
@@ -10,9 +10,12 @@ import "./preview.css";
 export const themes = {
   auto: "As designed",
   enqop: "Enqop",
+  onyx: "Onyx",
   dusk: "Dusk",
   enamel: "Enamel",
   relay: "Relay",
+  folio: "Folio",
+  yours: "Yours, from the studio",
 };
 
 /** Functions, elements and class names are explained in the table, but can't be set there. */
@@ -42,8 +45,8 @@ const preview: Preview = {
         icon: "mirror",
         dynamicTitle: true,
         items: [
-          { value: "dark", title: "Dark", icon: "moon" },
           { value: "light", title: "Light", icon: "sun" },
+          { value: "dark", title: "Dark", icon: "moon" },
         ],
       },
     },
@@ -54,7 +57,7 @@ const preview: Preview = {
       const theme = globals.theme === "auto" ? (parameters.theme ?? "enqop") : globals.theme;
       React.useInsertionEffect(() => {
         if (parameters.keepTheme) return;
-        document.documentElement.dataset.theme = theme;
+        applyTheme(theme);
         document.documentElement.dataset.mode = globals.mode;
       }, [theme, globals.mode, parameters.keepTheme]);
       return <Story />;

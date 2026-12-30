@@ -81,6 +81,7 @@ const guides: Record<string, string> = {
   "principles.md": "start-principles",
   "patterns.md": "start-patterns",
   "theming.md": "start-theming",
+  "motion.md": "start-motion",
   "agents.md": "start-for-agents",
   "tokens.md": "foundations-tokens",
   "index.md": "start-welcome",

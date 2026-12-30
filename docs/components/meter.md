@@ -1,6 +1,6 @@
 # Meter
 
-How full something is right now, between two stems.
+How full something is right now.
 
 **Use** for amounts that go up and down: disk space, connections, an error budget. Set
 `limit` when there is a point at which someone should act.

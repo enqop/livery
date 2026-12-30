@@ -7,6 +7,7 @@ React components on Base UI and Tailwind CSS 4, with themes that change everythi
 - [Principles](principles.md): the ideas behind every decision. Two minutes.
 - [Patterns](patterns.md): how components fit together into pages, forms and lists.
 - [Theming](theming.md): make a theme, change one, use tokens in your own markup.
+- [Motion](motion.md): how things arrive and change, without a library.
 - [Tokens](tokens.md): every variable a theme can set.
 - [Install](install.md) and [coding agents](agents.md).
 
@@ -25,10 +26,12 @@ React components on Base UI and Tailwind CSS 4, with themes that change everythi
 
 | Component | |
 | --- | --- |
+| [ActionButton](components/action-button.md) | A button that turns into its own result: it closes to a ring while it works, and opens again with the answer. |
 | [Button](components/button.md) | Does something on this page. |
 | [CommandPalette](components/command-palette.md) | Every page and action of the app, found by typing. Opens with ⌘K or Ctrl K. |
 | [DropdownMenu](components/dropdown-menu.md) | A list of actions behind one button. |
 | [IconButton](components/icon-button.md) | A square button with an icon and no visible text. Its `label` is required. |
+| [LikeButton](components/like-button.md) | Says "I like this", with a small celebration. |
 
 ### Forms
 
@@ -41,8 +44,10 @@ React components on Base UI and Tailwind CSS 4, with themes that change everythi
 | [NumberField](components/number-field.md) | A number that can be typed or changed one step at a time. |
 | [OtpField](components/otp-field.md) | A short code from an email, a text message or an authenticator app. |
 | [RadioGroup](components/radio-group.md) | One choice from two to five, all visible. |
+| [Scrubber](components/scrubber.md) | A way through something long: a recording, a day, a history. The bars rise around the handle. |
 | [Select](components/select.md) | One choice from a short list, in a popup. |
 | [Slider](components/slider.md) | A number chosen by feel, on a line between two ends. |
+| [SortableList](components/sortable-list.md) | Rows that people put in their own order. A row is picked up like a card, and the others make room for it. The handle also works with the arrow keys. |
 | [Switch](components/switch.md) | A setting that takes effect the moment it is switched. |
 | [Textarea](components/textarea.md) | Several lines of text. It grows as people write. |
 | [ToggleGroup](components/toggle-group.md) | One choice from two to five short options, in one row. It takes effect right away. |
@@ -65,6 +70,7 @@ React components on Base UI and Tailwind CSS 4, with themes that change everythi
 | [Accordion](components/accordion.md) | Sections that open under their titles. |
 | [AppShell](components/app-shell.md) | The frame of a tool: navigation at the side, work in the middle. On a phone the navigation moves into a sheet. |
 | [Breadcrumb](components/breadcrumb.md) | Where this page sits, with a way back to each level above it. |
+| [Dock](components/dock.md) | The main places of an app as icons on a floating bar. The current one is held, and the hold slides to the next. |
 | [PageHeader](components/page-header.md) | The start of a page inside an app: its name, its state and its actions. |
 | [Pagination](components/pagination.md) | Moves through a long list one page at a time, and says how long it is. |
 | [SiteHeader](components/site-header.md) | The bar at the top of a website: the name, the main pages and one or two actions. On a phone the links move into a sheet. |
@@ -80,8 +86,11 @@ React components on Base UI and Tailwind CSS 4, with themes that change everythi
 | [Card](components/card.md) | A surface for one subject: its title, its content and what can be done with it. |
 | [CodeBlock](components/code-block.md) | Code to read or to copy, with an optional explanation for each line. |
 | [DescriptionList](components/description-list.md) | The facts about one thing: names on one side, values on the other. |
+| [Dial](components/dial.md) | A number on a ring, with the digits in the middle. It can be a gauge or a control. |
 | [Kbd](components/kbd.md) | A keyboard shortcut, written the way the reader's own keyboard writes it. |
+| [Lens](components/lens.md) | A drop of glass that can be moved over a picture. It bends what is behind it, in browsers that can, and is clear glass in the others. |
 | [LineChart](components/line-chart.md) | How numbers change over time, with exact values under the pointer or the arrow keys. |
+| [RollingNumber](components/rolling-number.md) | A number whose digits roll to their new place when it changes. |
 | [Separator](components/separator.md) | A thin line between two groups. |
 | [Sparkline](components/sparkline.md) | The shape of a number over time, small enough to sit beside it. |
 | [Stat](components/stat.md) | One number that matters, with its name and its direction. |
@@ -94,7 +103,7 @@ React components on Base UI and Tailwind CSS 4, with themes that change everythi
 | --- | --- |
 | [Alert](components/alert.md) | A message that stays on the page until its cause is gone. |
 | [Empty](components/empty.md) | What a list or a page shows when it has nothing in it. |
-| [Meter](components/meter.md) | How full something is right now, between two stems. |
+| [Meter](components/meter.md) | How full something is right now. |
 | [Progress](components/progress.md) | How far a task has come. |
 | [Skeleton](components/skeleton.md) | A quiet placeholder in the shape of content that is still loading. |
 | [Spinner](components/spinner.md) | A dot travelling between two stems. It takes the size and colour of the text around it. |

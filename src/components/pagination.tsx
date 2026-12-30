@@ -27,7 +27,7 @@ export function Pagination({ page, pageSize, total, onPageChange, noun = "", cla
   const number = new Intl.NumberFormat();
   return (
     <nav aria-label="Pages" className={cn("flex items-center justify-between gap-4", className)}>
-      <p aria-live="polite" className="type-small text-muted-foreground tabular-nums">
+      <p aria-live="polite" className="type-small text-muted-foreground">
         {number.format(from)} to {number.format(Math.min(page * pageSize, total))} of {number.format(total)}{" "}
         {noun}
       </p>

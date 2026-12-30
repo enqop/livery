@@ -67,12 +67,12 @@ function Held() {
   return (
     <div aria-hidden className="@container relative mx-auto w-full max-w-96 lg:mx-0 lg:ms-auto">
       <div className="flex h-[92cqw] justify-between">
-        <span className="w-[17%] bg-foreground" />
-        <span className="w-[17%] bg-foreground" />
+        <span className="w-[17%] rounded-control bg-foreground shadow-overlay" />
+        <span className="w-[17%] rounded-control bg-foreground shadow-overlay" />
       </div>
       <span
         ref={disc}
-        className="absolute inset-x-[18.5%] top-0 aspect-square translate-y-[calc(var(--at,0.32)*46%)] rounded-full bg-signal transition-[translate] duration-700 ease-(--ease-settle)"
+        className="absolute inset-x-[18.5%] top-0 aspect-square translate-y-[calc(var(--at,0.32)*46%)] rounded-full bg-[radial-gradient(circle_at_36%_26%,oklch(1_0_0/0.34),transparent_58%)] bg-signal shadow-overlay transition-[translate] duration-700 [corner-shape:round] ease-(--ease-settle)"
       />
     </div>
   );
@@ -125,12 +125,15 @@ function Portfolio() {
               orientation="vertical"
               className="mt-12 gap-10 max-lg:flex-col! lg:gap-16"
             >
-              <TabsList label="Products" className="shrink-0 self-start max-lg:w-full lg:w-88">
+              <TabsList
+                label="Products"
+                className="shrink-0 [--hold-fit:min(var(--control-radius),1.25rem)] self-start max-lg:w-full lg:w-88"
+              >
                 {work.map((product) => (
                   <TabsTrigger
                     key={product.id}
                     value={product.id}
-                    className="h-auto flex-col items-start gap-0 whitespace-normal px-5 py-4 text-start data-active:font-normal"
+                    className="h-auto flex-col items-start gap-0 whitespace-normal rounded-(--hold-fit) px-5 py-4 text-start data-active:font-normal"
                   >
                     <span className="type-heading">{product.name}</span>
                     <span className="mt-0.5">{product.line}</span>
@@ -161,13 +164,11 @@ function Portfolio() {
                   href="#writing"
                   className="group flex flex-wrap items-baseline gap-x-6 gap-y-1 py-5 text-inherit no-underline"
                 >
-                  <span className="type-small w-14 text-muted-foreground tabular-nums">{post.date}</span>
+                  <span className="type-small w-14 text-muted-foreground">{post.date}</span>
                   <span className="type-heading flex-1 basis-full decoration-signal decoration-4 underline-offset-6 group-hover:underline max-sm:order-last sm:basis-64">
                     {post.title}
                   </span>
-                  <span className="type-small ms-auto text-muted-foreground tabular-nums sm:ms-0">
-                    {post.minutes} min
-                  </span>
+                  <span className="type-small ms-auto text-muted-foreground sm:ms-0">{post.minutes} min</span>
                 </a>
               </li>
             ))}

@@ -35,7 +35,7 @@ function Lamp({ on, children }: { on: boolean; children: React.ReactNode }) {
   return (
     <li
       className={cn(
-        "type-small flex min-h-16 items-center justify-center rounded-sm border border-foreground/50 px-3 py-2 text-center font-medium leading-tight transition-colors duration-(--duration-slow)",
+        "type-small flex min-h-16 items-center justify-center rounded-[min(var(--surface-radius),0.875rem)] border border-foreground/50 px-3 py-2 text-center font-medium leading-tight transition-colors duration-(--duration-slow)",
         on ? "border-foreground bg-signal text-signal-foreground" : "bg-card/50 text-muted-foreground",
       )}
     >

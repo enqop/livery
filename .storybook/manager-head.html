@@ -1,14 +1,21 @@
 <style>
   @font-face {
+    font-family: "Mona Sans";
+    src: url("./fonts/mona-sans.woff2") format("woff2");
+    font-weight: 200 900;
+    font-stretch: 75% 125%;
+    font-display: swap;
+  }
+  @font-face {
     font-family: "Instrument Sans";
     src: url("./fonts/instrument-sans.woff2") format("woff2");
     font-weight: 400 700;
     font-display: swap;
   }
   @font-face {
-    font-family: "Commit Mono";
-    src: url("./fonts/commit-mono.woff2") format("woff2");
-    font-weight: 200 700;
+    font-family: "Figtree";
+    src: url("./fonts/figtree.woff2") format("woff2");
+    font-weight: 300 900;
     font-display: swap;
   }
   @font-face {
@@ -30,18 +37,27 @@
     font-weight: 300 800;
     font-display: swap;
   }
-  /* The page you are on, held between two stems, as in the design system itself. */
+  @font-face {
+    font-family: "Commit Mono";
+    src: url("./fonts/commit-mono.woff2") format("woff2");
+    font-weight: 200 700;
+    font-display: swap;
+  }
+  /* The page you are on is held, as the current thing in the theme on the page is. */
   #storybook-explorer-tree .sidebar-item[data-selected="true"] {
-    color: var(--on-signal) !important;
+    color: var(--on-hold) !important;
   }
   #storybook-explorer-tree .sidebar-item[data-selected="true"]::before {
-    border-radius: 0 !important;
-    background: var(--signal) !important;
-    box-shadow: inset 3px 0 var(--stem), inset -3px 0 var(--stem);
+    --light: linear-gradient(var(--stem), var(--stem)) no-repeat;
+    border-radius: var(--hold-radius) !important;
+    background:
+      var(--light) left / var(--stem-width) var(--stem-height),
+      var(--light) right / var(--stem-width) var(--stem-height),
+      var(--hold) !important;
   }
   #storybook-explorer-tree .sidebar-item[data-selected="true"] :is(button, a) {
     background: transparent !important;
-    color: var(--on-signal) !important;
+    color: var(--on-hold) !important;
   }
   #storybook-explorer-tree .sidebar-item svg {
     color: inherit !important;

@@ -111,7 +111,7 @@ function PlanTab() {
           </CardContent>
           <CardFooter className="flex-wrap">
             <p aria-live="polite" className="type-small text-muted-foreground">
-              <strong className="type-subheading me-1.5 text-foreground tabular-nums">${total}</strong>a month
+              <strong className="type-subheading me-1.5 text-foreground">${total}</strong>a month
               {changed && `, instead of $${before}`}
             </p>
             <Button
@@ -230,7 +230,7 @@ function PlanTab() {
             </CardAction>
           </CardHeader>
           <CardContent>
-            <p className="type-label tabular-nums">Card ending in 4410</p>
+            <p className="type-label">Card ending in 4410</p>
             <p className="type-small text-muted-foreground">Expires in September 2028</p>
           </CardContent>
         </Card>

@@ -21,7 +21,7 @@ Say so when the answer is no.
 2. `"use client"` only when the file needs state, effects or context.
 3. Required props for what people forget: a `label`, a `title`. Data in, such as `items`, when the parts always come in the same shape.
 4. Only tokens. If two themes need a different value, it is a new token: add it to `src/styles/tokens.css` and to `src/theme/contract.ts`, with one line on what it is for.
-5. What is current, selected or live uses `hold`. Nothing else uses the signal colour.
+5. What is current, selected or live uses `hold`. Nothing else uses the signal colour. What can be moved by hand uses `grip` or `knob`.
 6. The comment is the documentation: one sentence on what it is, then **Use** and **Avoid**. Each prop that isn't obvious gets a line. This text appears in the editor, in Storybook and in the Markdown for agents, so write it once and write it well.
 
 ## Show it
@@ -37,6 +37,6 @@ Say so when the answer is no.
    bun run test:stories stories/components/your-component.stories.tsx
    ```
 
-   The stories run in four themes, light and dark, with an accessibility check in each.
-9. Look at it in all four themes with `bun run dev`. Relay is dense and sharp, Dusk is round and roomy: most mistakes show up in one of the two.
+   The stories run in six themes, light and dark, with an accessibility check in each.
+9. Look at it in all six themes with `bun run dev`. Relay is dense and sharp, Dusk is round and roomy: most mistakes show up in one of the two.
 10. Add a line to `CHANGELOG.md`.

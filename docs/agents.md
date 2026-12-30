@@ -10,6 +10,7 @@ Enqop UI is written to be used by Claude Code, Codex and others without a long p
 | `node_modules/@enqop/ui/docs/index.md` | Every component with one line on when to use it |
 | `node_modules/@enqop/ui/docs/components/*.md` | Rules, props and working examples for each one |
 | `.agents/skills` and `.claude/skills` | `enqop-interface` to build a page, `enqop-theme` to make a theme |
+| `npx enqop-ui theme` | A whole theme from one colour, or from the code or link that the theme studio copied |
 | `npx enqop-ui docs button` | The same page in the terminal |
 | `npx enqop-ui check` | What went around the design system, with what to write instead |
 

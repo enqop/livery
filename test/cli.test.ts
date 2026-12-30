@@ -13,7 +13,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { init } from "../src/cli/init.js";
 import { checkFile, type Rule } from "../src/cli/rules.js";
-import { createTheme, readTokens } from "../src/theme/index.js";
+import { createTheme, fromCode, readTokens, toCode } from "../src/theme/index.js";
 
 const repo = new URL("..", import.meta.url).pathname;
 const defaults = readTokens(readFileSync(join(repo, "src/styles/tokens.css"), "utf8"), () => true);
@@ -131,6 +131,49 @@ describe("init", () => {
     expect(existsSync(join(root, "AGENTS.md"))).toBe(false);
     expect(() => init(root, kit, { theme: "nope", agents: false })).toThrow("enamel");
     expect(() => init(app("bare", { "a.css": "" }).root, kit, { agents: false })).toThrow("Tailwind");
+  });
+});
+
+describe("theme", () => {
+  let folder = "";
+  beforeAll(() => {
+    folder = mkdtempSync(join(tmpdir(), "enqop-ui-theme-"));
+  });
+  afterAll(() => rmSync(folder, { recursive: true, force: true }));
+
+  const run = (...args: string[]) => {
+    const { exitCode, stdout, stderr } = Bun.spawnSync(
+      [process.execPath, join(repo, "src/cli/index.ts"), "theme", ...args],
+      { cwd: folder, stdout: "pipe", stderr: "pipe" },
+    );
+    return { exitCode, said: `${stdout}${stderr}` };
+  };
+  const recipe = (file: string) =>
+    fromCode(/--recipe: "([^"]+)"/.exec(readFileSync(join(folder, file), "utf8"))?.[1] ?? "");
+
+  test("makes one, and changes it later", () => {
+    expect(run("moss", "--signal", "#ffb238", "--grip", "#ee7c4b", "--hold", "solid").exitCode).toBe(0);
+    expect(recipe("moss.css")).toMatchObject({
+      name: "moss",
+      signal: "#ffb238",
+      grip: "#ee7c4b",
+      hold: "solid",
+    });
+    expect(run("moss.css", "--radius", "0.2").exitCode).toBe(0);
+    expect(recipe("moss.css")).toMatchObject({ signal: "#ffb238", radius: 0.2 });
+  });
+
+  test("starts from one of ours, or from a code", () => {
+    expect(run("night", "--from", "relay", "--signal", "#19a075").exitCode).toBe(0);
+    expect(recipe("night.css")).toMatchObject({ name: "night", signal: "#19a075", display: "martian-mono" });
+    expect(run(`https://example.com/#theme=${toCode({ name: "fern", signal: "#19a075" })}`).exitCode).toBe(0);
+    expect(recipe("fern.css").name).toBe("fern");
+  });
+
+  test("doesn't write over work, and says what is wrong", () => {
+    expect(run("moss", "--signal", "#19a075").exitCode).toBe(1);
+    expect(run("odd", "--signal", "#19a075", "--depth", "deep").said).toContain("soft");
+    expect(run("none").exitCode).toBe(1);
   });
 });
 

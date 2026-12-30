@@ -79,7 +79,7 @@ function List() {
       toast={item}
       swipeDirection={["down", "right"]}
       className={cn(
-        "surface absolute inset-x-0 bottom-0 z-[calc(100-var(--toast-index))] h-(--toast-frontmost-height) origin-bottom select-none bg-popover shadow-overlay transition-[translate,scale,opacity,height] duration-(--duration-slow) ease-(--ease-move)",
+        "surface absolute inset-x-0 bottom-0 z-[calc(100-var(--toast-index))] h-(--toast-frontmost-height) origin-bottom select-none frosted bg-popover shadow-overlay transition-[translate,scale,opacity,height] duration-(--duration-slow) ease-(--ease-move)",
         "translate-x-(--toast-swipe-movement-x) translate-y-[calc(var(--toast-swipe-movement-y)-var(--toast-index)*0.6rem)] scale-[calc(1-var(--toast-index)*0.05)]",
         "data-expanded:h-(--toast-height) data-expanded:translate-y-[calc(var(--toast-offset-y)*-1+var(--toast-index)*-0.6rem+var(--toast-swipe-movement-y))] data-expanded:scale-100",
         "after:absolute after:inset-x-0 after:top-full after:h-3 after:content-['']",

@@ -78,7 +78,7 @@ export function DialogContent({
       <Base.Viewport className="fixed inset-0 z-50 flex items-end justify-center overflow-y-auto p-3 sm:items-center sm:p-6">
         <Base.Popup
           className={cn(
-            "surface relative flex max-h-full w-full flex-col overflow-y-auto bg-popover shadow-overlay outline-none transition-[opacity,translate,scale] duration-(--duration-slow) ease-(--ease-move) data-ending-style:translate-y-2 data-ending-style:opacity-0 data-ending-style:duration-(--duration-base) data-starting-style:translate-y-6 data-starting-style:opacity-0 data-nested-dialog-open:scale-[0.97]",
+            "surface relative flex max-h-full w-full flex-col overflow-y-auto frosted bg-popover shadow-overlay outline-none transition-[opacity,translate,scale] duration-(--duration-slow) ease-(--ease-move) data-ending-style:translate-y-2 data-ending-style:opacity-0 data-ending-style:duration-(--duration-base) data-starting-style:translate-y-6 data-starting-style:opacity-0 data-nested-dialog-open:scale-[0.97]",
             widths[size],
             className,
           )}

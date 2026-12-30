@@ -1,43 +1,109 @@
 # Theming
 
-A theme is one CSS block that sets variables. Components only ever read variables, so a theme can change everything: colour, corners, depth, type, density, motion and texture. The markup stays the same.
+A theme is one CSS block that sets variables. Components only read variables, so a theme can change everything: colour, corners, depth, type, density, motion and texture. The markup stays the same.
 
-Four themes come with the package.
+Six themes come with the package.
 
 | Theme | Looks like | Made for |
 | --- | --- | --- |
-| `enqop` | Black and lamp yellow, aubergine ink in light, square type, soft square corners | The default, and Enqop's own site |
-| `dusk` | Indigo and peach, pills, round geometric type, a lot of room | Reading, learning, anything calm |
-| `enamel` | Mint tiles, ink outlines, buttons that travel, condensed type | Practice, tools with character |
+| `enqop` | White shapes that float, ink green, emerald, and orange on everything you can move | The default. Products people touch |
+| `onyx` | Black with one yellow lamp, metal edges, small corners | Tools that are open all night |
+| `dusk` | Indigo and peach, pills, round letters, a lot of room | Reading, learning, anything calm |
+| `folio` | Warm paper, a serif, thin lines and one red | Writing, portfolios, magazines |
+| `enamel` | Mint tiles, ink outlines, buttons that travel, narrow type | Practice, tools with character |
 | `relay` | Graphite and hot pink, one cut corner, mono headings, dense | Operations, data, long sessions |
 
-## Make your own
+## Try it on your own app
 
-You need two colours: one for the main action and one for what is current. The rest is worked out from them, in light and in dark, and it always passes contrast.
+The theme studio runs inside the app you are making. You see your own pages change, not an example.
 
-```sh
-bunx enqop-ui theme moss --primary "#0b6e4f" --signal "#ffb238" --shape round --depth soft --out src/styles/moss.css
+```tsx
+import * as React from "react";
+
+const ThemeStudio = import.meta.env.DEV && React.lazy(() => import("@enqop/ui/studio"));
+
+export function App() {
+  return (
+    <>
+      <Pages />
+      {ThemeStudio && <React.Suspense><ThemeStudio /></React.Suspense>}
+    </>
+  );
+}
 ```
 
-The theme studio in the documentation does the same with a live preview. So does code:
+In Next.js, write `process.env.NODE_ENV === "development"` instead of `import.meta.env.DEV`, in a client file. Written like this, nothing of the studio ends up in the app you ship.
 
-```ts
-import { createTheme } from "@enqop/ui/theme";
+What you can do in it:
 
-const css = createTheme({ name: "moss", primary: "#0b6e4f", signal: "#ffb238", shape: "round" });
+- **Move over the map.** The six themes are places on it: calm on the left, loud on the right, roomy at the top, dense at the bottom. Everything between two themes is a mix of both.
+- **Surprise me** makes a theme by chance that belongs together. Keep the colours or the type you like, and roll the rest again.
+- **From a picture** reads the colours of a photo, a poster or a screenshot. Drop the file on the panel.
+- **Point at something** on your page to see which settings it depends on.
+- **Take it home** saves a CSS file and keeps writing to it while you go on. Or copy the CSS, a command, or a link that opens the same theme for someone else.
+
+There is no wrong setting. Text and edges are measured after every change and moved until they can be read.
+
+## Make one with a command
+
+A theme starts with one colour, the one for what is current.
+
+```sh
+bunx enqop-ui theme moss --signal "#ffb238" --primary "#0b6e4f" --radius 0.8 --depth soft --out src/styles/moss.css
+bunx enqop-ui theme moss --from relay --signal "#0f8a60"
+bunx enqop-ui theme moss --surprise
 ```
 
 Import the file after `@enqop/ui/styles.css` and put `data-theme="moss"` on `<html>`.
 
-Then open the file and make it yours. The generator gives you a sound start. The character comes from what you change by hand: a typeface with a voice, a texture on the page, stems that are thicker or shorter.
+## The recipe
 
-## Choose two colours that work
+Behind each theme is a short recipe. The CSS is worked out from it, in light and in dark.
 
-- **Primary** can be dark and quiet. In three of the four themes it is close to black or a deep blue.
+```ts
+import { createTheme } from "@enqop/ui/theme";
+
+const css = createTheme({
+  name: "moss",
+  signal: "#ffb238",
+  primary: "#0b6e4f",
+  depth: "soft",
+  radius: 0.8,
+  hold: "solid",
+  display: "newsreader",
+  motion: 0.7,
+});
+```
+
+| Setting | What it does | Values |
+| --- | --- | --- |
+| `signal` | The colour of what is current or live. The only one you have to give | A colour |
+| `primary` | The main action. Left out, it is ink | A colour |
+| `grip` | What can be moved by hand. Left out, it follows the lights of the hold | A colour |
+| `base`, `tint` | The colour that greys lean to, and how much | A colour, 0 to 1 |
+| `day`, `night` | How light the page is by day, how dark by night | 0 to 1 |
+| `contrast` | How strong text and edges are. Never less than readable | 0 to 1 |
+| `depth`, `lift` | How things stand out from the page, and how far | `flat`, `lit`, `soft`, `hard`; 0 to 1 |
+| `glass` | How much shows through menus and bars | 0 to 1 |
+| `edges` | Lines around cards | `line`, `ink`, `none` |
+| `header` | The top of a card | `plain`, `filled` |
+| `canvas` | What is on the page behind everything | `plain`, `light`, `grid`, `dots` |
+| `radius`, `corner` | How round, and what kind of corner | 0 to 1; `round`, `squircle`, `bevel`, `scoop`, `tab` |
+| `hold` | How the current thing is marked: two lights, the signal colour, or ink | `quiet`, `loud`, `solid` |
+| `display`, `body`, `code` | Typefaces | A name from the package, or your own `font-family` |
+| `weight`, `width`, `scale` | The headings: how heavy, how wide, how large | A number; 0 to 1 for `scale` |
+| `density` | How close together | 0 to 1 |
+| `motion` | How lively | 0 to 1 |
+
+The CSS file keeps its recipe in one line, `--recipe`. So the studio and the command can open any theme again, also one you made months ago.
+
+## Choose colours that work
+
+- **Primary** can be dark and quiet. In most of our themes it is close to black.
 - **Signal** should be bright and far from the primary. If you can't tell them apart at a glance, people can't see where they are.
-- A signal close to red gets confused with errors. If you want one, move `--destructive` further away.
+- A signal close to red gets confused with errors. If you want one, look at a page with an error on it.
 
-## Change a theme a little
+## Change a theme by hand
 
 Set the tokens you want on the same selector, after the import. Everything else stays.
 
@@ -60,7 +126,7 @@ Use the token names from [tokens](tokens.md). Colours are written `light-dark(li
 
 ## Two themes on one page
 
-`Theme` shows a part of a page in another theme. Popups opened inside it follow.
+`Theme` shows a part of a page in another theme. Popups opened inside it follow. `data-mode="dark"` on any element makes only that part dark.
 
 ```tsx
 <Theme name="relay" mode="dark">
@@ -75,8 +141,11 @@ Every token is a Tailwind class: `bg-card`, `text-muted-foreground`, `border-inp
 | Class | What it does |
 | --- | --- |
 | `surface` | Border, corners, fill and shadow of a card |
-| `hold` | The block between two stems. Put it behind a state: `aria-[current]:hold` |
+| `hold` | The sign for the current thing. Put it behind a state: `aria-[current]:hold` |
+| `hold-list` | On the element around several of them. The hold then slides from one to the next |
 | `pressable` | What a button does under a finger |
+| `knob`, `grip` | What a hand can hold: the white key of a switch, the ball of a slider |
+| `enter`, `enter-list`, `reveal` | How things arrive. See [motion](motion.md) |
 | `link` | A link inside running text |
 | `page` | Centres a page and gives it side padding |
 | `measure` | Keeps a line of text short enough to read |
@@ -85,7 +154,7 @@ Don't write `dark:` colours. Tokens switch by themselves.
 
 ## Fonts
 
-The files in `@enqop/ui/themes/` bring their own fonts, which are open source and part of the package. A theme you make doesn't: load your fonts yourself, for example with Fontsource or `next/font`, and name them in `--font-body` and `--font-display`.
+A theme names its typefaces and imports their files, which are open source and part of the package. Every typeface has a file in `@enqop/ui/fonts/`. For a font of your own, load it in the app and write its name in the recipe or in `--font-display`.
 
 ## Check it
 

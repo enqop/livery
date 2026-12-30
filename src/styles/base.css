@@ -1,11 +1,11 @@
 @layer base {
-  /* Dark, until something asks for light. */
+  /* Light, until something asks for dark. */
   :root,
-  [data-mode="dark"] {
-    color-scheme: dark;
-  }
   [data-mode="light"] {
     color-scheme: light;
+  }
+  [data-mode="dark"] {
+    color-scheme: dark;
   }
   [data-mode="system"] {
     color-scheme: light dark;
@@ -26,18 +26,25 @@
     font-family: var(--font-body);
   }
   body {
-    background-image: var(--canvas);
-    background-size: var(--canvas-size);
     line-height: 1.55;
+    font-size: calc(var(--ui-text) + 0.0625rem);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
-  html[data-theme] {
-    background-image: none;
+  /* On the root it covers the window, also where the body ends. */
+  html {
+    background-color: var(--background);
   }
+  html,
   :not(html)[data-theme] {
     background-image: var(--canvas);
     background-size: var(--canvas-size);
+  }
+  html > body:not([data-theme]) {
+    background: none;
+  }
+  :not(html)[data-theme] {
+    font-size: calc(var(--ui-text) + 0.0625rem);
   }
 
   code:not(pre code) {
@@ -68,6 +75,9 @@
       --duration-fast: 1ms !important;
       --duration-base: 1ms !important;
       --duration-slow: 1ms !important;
+      --enter-shift: 0px !important;
+      --enter-scale: 1 !important;
+      --enter-gap: 0ms !important;
       --press-shift: 0px !important;
       --press-scale: 1 !important;
     }

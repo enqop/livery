@@ -4,16 +4,21 @@ import { frame, LOOK, type Look } from "../stories/docs/kit/frame";
 /** Enqop in dark, for the moment before the page has said what it looks like. */
 const first: Look = {
   mode: "dark",
-  page: "#080808",
-  card: "#101010",
-  ink: "#f3f3f3",
-  quiet: "#a4a4a4",
-  line: "#2a2a2a",
-  edge: "#6d6d6d",
-  muted: "#1e1e1e",
+  page: "#080706",
+  card: "#11100f",
+  ink: "#eeedec",
+  quiet: "#969592",
+  line: "#222221",
+  edge: "#6f6e6c",
+  muted: "#1e1e1c",
   signal: "#ffd026",
-  onSignal: "#0d0d0d",
-  fontBase: '"Instrument Sans", ui-sans-serif, system-ui, sans-serif',
+  hold: "#1c1c1b",
+  onHold: "#eeedec",
+  stem: "#ffd026",
+  stemWidth: "2px",
+  stemHeight: "44%",
+  holdRadius: "0.875rem",
+  fontBase: '"Mona Sans", ui-sans-serif, system-ui, sans-serif',
   fontCode: '"Commit Mono", ui-monospace, Menlo, Consolas, monospace',
 };
 
@@ -31,9 +36,12 @@ let wordmark = "";
 /** Dresses the sidebar and the bars in the theme of the page they surround. */
 function dress(look: Look) {
   const { style } = document.documentElement;
-  style.setProperty("--stem", look.ink);
-  style.setProperty("--signal", look.signal);
-  style.setProperty("--on-signal", look.onSignal);
+  style.setProperty("--hold", look.hold);
+  style.setProperty("--on-hold", look.onHold);
+  style.setProperty("--stem", look.stem);
+  style.setProperty("--stem-width", look.stemWidth);
+  style.setProperty("--stem-height", look.stemHeight);
+  style.setProperty("--hold-radius", look.holdRadius);
   const drawing = wordmark.replaceAll("#f3f3f3", look.ink).replaceAll("#ffd026", look.signal);
   return frame(look, {
     brandTitle: "Enqop UI",

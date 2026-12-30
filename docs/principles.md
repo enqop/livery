@@ -2,17 +2,25 @@
 
 ## The hold
 
-Take the letters q, o and p. Keep the two stems and the circle between them. That is the mark, and it is also how every interface built with Enqop UI says "this one": the current thing is a block of colour, held between two stems.
+Take the letters q, o and p. Keep the two stems and the circle between them. That is the mark, and it is also how every interface built with Enqop UI says "this one": the current thing is held.
 
-You see it on the open tab, the page you are on, the chosen row, the step you have reached, the end of a meter and the spinner. It is always the same sign with the same meaning, so people learn it once.
+You see it on the open tab, the page you are on, the chosen row and the step you have reached. When you choose something else, the hold slides there. It is always the same sign with the same meaning, so people learn it once.
 
-Each theme draws it in its own way. Dusk holds a pill between two short stems. Relay makes the stems thinner. What stays is that something is held.
+Each theme draws it in its own way. Enqop fills the shape with ink, so nothing on the page is darker. Onyx puts two small lights beside it. Dusk holds a pill between two short stems. What stays is that there is one of it, and that it moves.
+
+## Things have a body
+
+A control looks like something a hand could use. The key of a switch is white and catches light. A button gives way. A row you pick up tilts and throws a longer shadow, and its neighbours make room.
+
+What can be moved has a colour of its own, `grip`. In Enqop it is orange, and it is on the ball of every slider. Nothing else gets it, so people know what to take hold of.
+
+That is also the limit. Text, tables and forms stay flat and quiet. A page has one or two things to play with, and the rest is there to be read.
 
 ## The signal colour means now
 
 Every theme has one colour that is louder than the rest. It marks what is current, selected or live. It is never decoration, never a heading and never the fifth line in a chart.
 
-A page where three things are yellow has three things that are happening. A page where everything is yellow says nothing.
+A page where three things are green has three things that are happening. A page where everything is green says nothing.
 
 The main action has its own colour, `primary`. Use `<Button variant="signal">` only for a button that starts something live, such as a run or a recording.
 
@@ -34,7 +42,7 @@ One `h1`. One `default` button. One thing in the signal colour, or a few when a 
 
 ## Motion explains
 
-Something moves because it came from somewhere or went somewhere: the hold slides from the old tab to the new one, a sheet comes from its edge, a pressed button gives way. Nothing moves to decorate. With reduced motion switched on, everything arrives at once.
+Something moves because it came from somewhere or went somewhere: the hold slides from the old tab to the new one, a sheet comes from its edge, a pressed button gives way. Nothing keeps moving once it has arrived. With reduced motion switched on, everything is there at once. [Motion](motion.md) has the classes.
 
 ## Nobody is left out
 

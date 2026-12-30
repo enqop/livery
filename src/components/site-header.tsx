@@ -57,7 +57,7 @@ export function SiteHeader({
   return (
     <header
       className={cn(
-        "sticky top-0 z-40 border-separator border-b bg-background/92 backdrop-blur-md",
+        "sticky top-0 z-40 border-separator border-b bg-background/85 backdrop-blur-lg",
         className,
       )}
       {...props}
@@ -67,7 +67,7 @@ export function SiteHeader({
           {brand}
         </Link>
         <nav aria-label="Main" className="ms-auto hidden md:block">
-          <ul className="flex items-center gap-0.5">
+          <ul className="hold-list flex items-center gap-0.5">
             {nav.map((item) => {
               const current = isCurrent(item.href, currentPath);
               return (
@@ -75,7 +75,7 @@ export function SiteHeader({
                   <Link
                     href={item.href}
                     aria-current={current ? "page" : undefined}
-                    className="flex h-9 items-center rounded-control px-3.5 text-[0.9375rem] text-muted-foreground no-underline transition-colors duration-(--duration-fast) hover:bg-accent hover:text-foreground aria-[current]:hold aria-[current]:rounded-none aria-[current]:font-medium aria-[current]:hover:text-(--hold-foreground)"
+                    className="flex h-8.5 items-center rounded-control px-3 text-ui text-muted-foreground no-underline transition-colors duration-(--duration-fast) hover:bg-accent hover:text-foreground aria-[current]:hold aria-[current]:font-medium aria-[current]:hover:bg-transparent aria-[current]:hover:text-(--hold-foreground)"
                   >
                     {item.label}
                   </Link>
@@ -100,7 +100,7 @@ export function SiteHeader({
                           href={item.href}
                           onClick={() => setOpen(false)}
                           aria-current={isCurrent(item.href, currentPath) ? "page" : undefined}
-                          className="type-subheading flex min-h-12 items-center rounded-item px-3 text-inherit no-underline aria-[current]:hold aria-[current]:rounded-none"
+                          className="type-subheading flex min-h-12 items-center rounded-item px-3 text-inherit no-underline aria-[current]:hold"
                         >
                           {item.label}
                         </Link>

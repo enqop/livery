@@ -53,15 +53,13 @@ export function Slider({
       {...props}
     >
       <Base.Label className="type-label">{label}</Base.Label>
-      <Base.Value className="type-small font-medium tabular-nums">
-        {(_, values) => format(values[0] ?? 0)}
-      </Base.Value>
+      <Base.Value className="type-small font-medium">{(_, values) => format(values[0] ?? 0)}</Base.Value>
       <Base.Control className="col-span-2 flex h-7 touch-none select-none items-center">
-        <Base.Track className="h-1.5 w-full rounded-full bg-input/45">
+        <Base.Track className="h-1.5 w-full rounded-full bg-foreground/12">
           <Base.Indicator className="rounded-full bg-foreground" />
           <Base.Thumb
             getAriaValueText={(_, next) => format(next)}
-            className="size-5.5 rounded-full border-2 border-foreground bg-signal transition-[scale] duration-(--duration-fast) hover:scale-110 data-dragging:scale-115 has-focus-visible:outline-2 has-focus-visible:outline-ring has-focus-visible:outline-offset-2 has-focus-visible:ring-2 has-focus-visible:ring-signal"
+            className="grip size-5 rounded-full transition-[scale] duration-(--duration-base) ease-(--ease-settle) hover:scale-110 data-dragging:scale-125 has-focus-visible:outline-2 has-focus-visible:outline-ring has-focus-visible:outline-offset-2 has-focus-visible:ring-2 has-focus-visible:ring-signal"
           />
         </Base.Track>
       </Base.Control>

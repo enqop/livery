@@ -32,7 +32,7 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from "@enqop/ui";
 
 ## TabsList
 
-The row of tabs. The current one is held between two stems, which slide when it changes.
+The row of tabs. The current one is held, and the hold slides when it changes.
 
 | Prop | Type | |
 | --- | --- | --- |

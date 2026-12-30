@@ -43,10 +43,10 @@ export function Steps({
           const mark = bar ? (
             <span
               className={cn(
-                "block h-2 w-full transition-colors duration-(--duration-base)",
+                "block h-(--gauge-height) w-full rounded-(--gauge-radius) transition-colors duration-(--duration-base)",
                 state === "done" && "bg-foreground/45 group-hover/step:bg-foreground",
                 state === "current" &&
-                  "h-3.5 border-foreground border-x-[length:var(--hold-stem-width)] bg-signal",
+                  "h-[calc(var(--gauge-height)*1.4)] border-foreground border-x-[length:var(--gauge-end)] bg-signal",
                 state === "ahead" && "bg-foreground/15",
               )}
             >
@@ -62,9 +62,9 @@ export function Steps({
               <span
                 aria-hidden
                 className={cn(
-                  "type-caption flex h-6 min-w-7 items-center justify-center rounded-[min(var(--control-radius),0.4375rem)] px-1.5 font-medium tabular-nums [&_svg]:size-3.5",
+                  "type-caption flex h-6 min-w-7 items-center justify-center rounded-[min(var(--control-radius),0.4375rem)] px-1.5 font-medium [&_svg]:size-3.5",
                   state === "done" && "bg-foreground text-background",
-                  state === "current" && "hold text-(--hold-foreground)",
+                  state === "current" && "hold",
                   state === "ahead" && "bg-muted",
                 )}
               >

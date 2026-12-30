@@ -8,7 +8,7 @@ export default {
     {
       order: [
         "Start",
-        ["Welcome", "Install", "Principles", "Patterns", "Theming", "Theme studio", "For agents"],
+        ["Welcome", "Install", "Principles", "Patterns", "Theming", "Theme studio", "Motion", "For agents"],
         "Foundations",
         ["The hold", "Colour", "Type", "Shape and motion", "Tokens"],
         "Examples",
@@ -39,6 +39,7 @@ export default {
       alias: {
         ...config.resolve?.alias,
         "@enqop/ui/theme": new URL("../src/theme/index.ts", import.meta.url).pathname,
+        "@enqop/ui/studio": new URL("../src/studio/index.ts", import.meta.url).pathname,
         "@enqop/ui": new URL("../src/index.ts", import.meta.url).pathname,
       },
     };

@@ -19,7 +19,7 @@ import { Theme, ColorModeButton, colorModeScript, useColorMode } from "@enqop/ui
 
 ## ColorModeButton
 
-A button that steps through dark, light and the device's setting.
+A button that steps through light, dark and the device's setting.
 
 **Use** once per app, in the header or the sidebar footer. Add `colorModeScript` to
 `<head>` too, or the page flashes in the wrong mode when it loads.
@@ -34,7 +34,7 @@ A script for `<head>` that applies the stored light or dark choice before the fi
 
 ## useColorMode
 
-Reads and sets dark, light or system mode for the whole page. Dark until set. Remembers the choice.
+Reads and sets light, dark or system mode for the whole page. Light until set. Remembers the choice.
 
 ## Types
 

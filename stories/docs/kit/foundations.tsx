@@ -69,7 +69,7 @@ function Letters() {
       </figure>
       <figure className="flex flex-col items-center px-6 pt-10 pb-5">
         <div className="grid h-28 w-full place-items-center">
-          <span className="hold type-heading px-7 py-3">Today</span>
+          <span className="hold type-heading rounded-control px-7 py-3">Today</span>
         </div>
         <figcaption className={letters}>The current thing, held</figcaption>
       </figure>
@@ -173,9 +173,11 @@ export function TheHold() {
       </Section>
       <Section
         title="In your own markup"
-        about="Put it behind the state it stands for. The class draws both stems and the fill, and takes the text colour with it."
+        about="Put it behind the state it stands for. The class draws the sign of the theme, and takes the text colour with it."
       >
-        <CodeBlock code={'<a aria-current="page" className="px-4 py-2 aria-[current]:hold">Runs</a>'} />
+        <CodeBlock
+          code={'<a aria-current="page" className="rounded-control px-4 py-2 aria-[current]:hold">Runs</a>'}
+        />
       </Section>
     </Unstyled>
   );
@@ -505,9 +507,9 @@ export function ShapeAndMotion() {
                   {duration} {ease}
                 </code>
               </p>
-              <div className="@container h-9 bg-muted">
+              <div className="@container h-9 rounded-control bg-muted">
                 <span
-                  className="hold block h-full w-16"
+                  className="hold block h-full w-16 rounded-control"
                   style={{
                     transition: `transform var(--${duration}) var(--${ease})`,
                     transform: there ? "translateX(calc(100cqw - 100%))" : "none",

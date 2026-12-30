@@ -8,27 +8,27 @@ import { useLink } from "./provider.js";
 import { Spinner } from "./spinner.js";
 
 export const buttonVariants = cva(
-  "pressable touch-target type-label inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-control border border-transparent no-underline data-disabled:not-aria-busy:opacity-45 [&_svg:not([class*='size-'])]:size-[1.15em] [&_svg]:shrink-0",
+  "pressable touch-target type-label inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-control border border-transparent no-underline data-disabled:not-aria-busy:opacity-45 [&_svg:not([class*='size-'])]:size-[1.2em] [&_svg]:shrink-0",
   {
     variants: {
       variant: {
         default:
-          "border-primary bg-primary text-primary-foreground shadow-control hover:bg-[color-mix(in_oklab,var(--primary)_86%,var(--background))]",
+          "bg-primary text-primary-foreground shadow-fill bg-(image:--sheen-fill) bg-origin-border hover:bg-[color-mix(in_oklab,var(--primary)_90%,var(--primary-foreground))]",
         secondary:
           "bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklab,var(--secondary)_90%,var(--foreground))]",
         outline:
-          "border-input bg-card text-card-foreground shadow-control hover:bg-[color-mix(in_oklab,var(--card)_93%,var(--foreground))]",
+          "border-edge bg-card text-card-foreground shadow-control hover:bg-[color-mix(in_oklab,var(--card)_94%,var(--foreground))]",
         ghost: "hover:bg-accent hover:text-accent-foreground aria-expanded:bg-accent",
         signal:
-          "bg-signal text-signal-foreground shadow-control hover:bg-[color-mix(in_oklab,var(--signal)_88%,var(--signal-foreground))]",
+          "bg-signal text-signal-foreground shadow-fill bg-(image:--sheen-fill) bg-origin-border hover:bg-[color-mix(in_oklab,var(--signal)_88%,oklch(from_var(--signal-foreground)_calc(1-l)_0_0))]",
         link: "h-auto! rounded-sm! px-0! font-medium underline decoration-foreground/40 underline-offset-4 hover:decoration-foreground",
         destructive:
-          "bg-destructive text-destructive-foreground shadow-control hover:bg-[color-mix(in_oklab,var(--destructive)_88%,var(--foreground))]",
+          "bg-destructive text-destructive-foreground shadow-fill bg-(image:--sheen-fill) bg-origin-border hover:bg-[color-mix(in_oklab,var(--destructive)_88%,oklch(from_var(--destructive-foreground)_calc(1-l)_0_0))]",
       },
       size: {
-        sm: "h-[calc(var(--control-height)*0.8)] gap-1.5 px-3 text-sm",
-        default: "h-(--control-height) px-4",
-        lg: "h-[calc(var(--control-height)*1.2)] px-6 text-[1.0625rem]",
+        sm: "h-[calc(var(--control-height)*0.8)] gap-1.5 px-2.5 text-[calc(var(--ui-text)*0.93)]",
+        default: "h-(--control-height) px-3.5",
+        lg: "h-[calc(var(--control-height)*1.2)] px-5 text-[calc(var(--ui-text)*1.07)]",
         icon: "size-(--control-height)",
         "icon-sm": "size-[calc(var(--control-height)*0.8)]",
       },

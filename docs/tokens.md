@@ -14,6 +14,7 @@ Set these in a `[data-theme="…"]` block. The ones marked with * are needed; th
 | `--muted-foreground` * | Secondary text |
 | `--border` * | The edge of a surface |
 | `--separator` | Lines inside a surface. Defaults to border |
+| `--edge` | The edge of a quiet button. Defaults to 16% of foreground |
 | `--input` * | The edge of a control. At least 3:1 |
 | `--field` | The inside of a control. Defaults to card |
 | `--primary` * | The main action |
@@ -23,6 +24,7 @@ Set these in a `[data-theme="…"]` block. The ones marked with * are needed; th
 | `--accent` | The wash under a pointer. Defaults to 7% of foreground |
 | `--signal` * | What is current, selected or live, and nothing else |
 | `--signal-foreground` * | Text on signal |
+| `--grip` | What can be moved by hand: the ball of a slider. Defaults to hold-stem |
 | `--link` | Links in text. Defaults to foreground |
 | `--ring` | The outer line of the focus style. Defaults to foreground |
 | `--destructive` * | Errors and deleting |
@@ -38,10 +40,22 @@ Set these in a `[data-theme="…"]` block. The ones marked with * are needed; th
 | --- | --- |
 | `--hold` | The fill of the current item. Defaults to signal |
 | `--hold-foreground` | Text on it. Defaults to signal-foreground |
+| `--hold-soft` | The fill of something large that is current: a row, a card |
 | `--hold-stem` | The two stems. Defaults to foreground |
 | `--hold-stem-width` | Their width. 3px |
 | `--hold-stem-height` | Their height. 100% |
-| `--hold-radius` | The corners of the fill. 0px |
+| `--hold-radius` | The corners of the fill. `initial` takes those of what it holds |
+| `--hold-glow` | A CSS filter for the stems, such as drop-shadow() |
+
+## Gauge
+
+| Token | What it is for |
+| --- | --- |
+| `--gauge` | The filled part of a meter. Defaults to signal |
+| `--gauge-tip` | Its last 4 pixels: where it is now |
+| `--gauge-height` | How thick it is |
+| `--gauge-end` | The width of the stems at both ends |
+| `--gauge-radius` | Its corners |
 
 ## Shape
 
@@ -56,9 +70,13 @@ Set these in a `[data-theme="…"]` block. The ones marked with * are needed; th
 
 | Token | What it is for |
 | --- | --- |
-| `--depth-control` | The shadow of a button. Gone while it is pressed |
+| `--depth-control` | The shadow of a quiet button. Gone while it is pressed |
+| `--depth-fill` | The shadow of a filled button |
 | `--depth-surface` | The shadow of a card |
 | `--depth-overlay` | The shadow of anything that floats |
+| `--sheen-surface` | A background image over cards: light from above |
+| `--sheen-fill` | The same over filled buttons |
+| `--frost` | A backdrop-filter for what floats, when popover lets something through |
 | `--press-shift` | How far a pressed button moves down |
 | `--press-scale` | How much a pressed button shrinks |
 
@@ -73,14 +91,16 @@ Set these in a `[data-theme="…"]` block. The ones marked with * are needed; th
 | `--display-tracking` | Letter spacing of headings |
 | `--display-leading` | Line height of the largest headings |
 | `--display-stretch` | Width of headings, for fonts with a width axis |
-| `--display-scale` | Evens out fonts that look small or large for their size |
+| `--size-display` | The largest heading. size-title, size-heading and size-subheading follow |
+| `--size-figure` | Large numbers |
+| `--ui-text` | Text in controls, menus and tables. Small text is measured from it |
 | `--label-weight` | Weight of buttons and labels |
 
-## Density
+## Room
 
 | Token | What it is for |
 | --- | --- |
-| `--spacing` | The unit of all padding and gaps. 0.22rem is dense, 0.265rem is roomy |
+| `--spacing` | The unit of all padding and gaps. 0.22rem is dense, 0.28rem is generous |
 | `--control-height` | Height of buttons and inputs |
 
 ## Motion
@@ -92,6 +112,9 @@ Set these in a `[data-theme="…"]` block. The ones marked with * are needed; th
 | `--duration-slow` | Dialogs and sheets |
 | `--ease-move` | Things that arrive or leave |
 | `--ease-settle` | Things that slide into place: the hold, a switch |
+| `--enter-shift` | How far something comes up when it arrives |
+| `--enter-scale` | How large it starts. 1 is its own size |
+| `--enter-gap` | The time between the items of a list that arrives |
 
 ## Texture
 
@@ -119,11 +142,13 @@ Set these in a `[data-theme="…"]` block. The ones marked with * are needed; th
 | `foreground` | `popover` | 4.5:1 |
 | `foreground` | `muted` | 4.5:1 |
 | `foreground` | `signal-soft` | 4.5:1 |
+| `foreground` | `hold-soft` | 4.5:1 |
 | `muted-foreground` | `background` | 4.5:1 |
 | `muted-foreground` | `card` | 4.5:1 |
 | `muted-foreground` | `popover` | 4.5:1 |
 | `muted-foreground` | `muted` | 4.5:1 |
 | `muted-foreground` | `signal-soft` | 4.5:1 |
+| `muted-foreground` | `hold-soft` | 4.5:1 |
 | `primary-foreground` | `primary` | 4.5:1 |
 | `secondary-foreground` | `secondary` | 4.5:1 |
 | `signal-foreground` | `signal` | 4.5:1 |
@@ -152,6 +177,8 @@ Set these in a `[data-theme="…"]` block. The ones marked with * are needed; th
 | `ring` | `card` | 3:1 |
 | `hold-stem` | `background` | 3:1 |
 | `hold-stem` | `card` | 3:1 |
+| `hold-stem` | `popover` | 3:1 |
+| `grip` | `card` | 3:1 |
 | `primary` | `background` | 3:1 |
 | `primary` | `card` | 3:1 |
 | `destructive` | `card` | 3:1 |

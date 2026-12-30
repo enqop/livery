@@ -106,7 +106,8 @@ export function Select({
         className={cn(
           controlBox,
           "flex cursor-default select-none items-center justify-between gap-3 px-3.5 text-start data-placeholder:text-muted-foreground",
-          size === "sm" && "h-[calc(var(--control-height)*0.8)] w-auto px-3 text-sm",
+          size === "sm" &&
+            "h-[calc(var(--control-height)*0.8)] w-auto px-2.5 text-[calc(var(--ui-text)*0.93)]",
           className,
         )}
       >

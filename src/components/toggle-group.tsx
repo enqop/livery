@@ -57,7 +57,7 @@ export function ToggleGroup({
         else onValueChange?.(chosen as string);
       }}
       className={cn(
-        "inline-flex w-fit max-w-full items-center gap-0.5 overflow-x-auto rounded-control bg-foreground/10 p-1 data-disabled:opacity-50",
+        "hold-list inline-flex w-fit max-w-full items-center gap-0.5 overflow-x-auto rounded-control bg-foreground/7 p-1 [--hold-fit:max(0px,calc(var(--control-radius)-0.25rem))] data-disabled:opacity-50",
         className,
       )}
     >
@@ -68,8 +68,9 @@ export function ToggleGroup({
           disabled={item.disabled}
           aria-label={item.hideLabel ? item.label : undefined}
           className={cn(
-            "inline-flex h-[calc(var(--control-height)-0.5rem)] items-center justify-center gap-2 whitespace-nowrap rounded-[max(0px,calc(var(--control-radius)-0.25rem))] px-3.5 text-[0.9375rem] text-muted-foreground transition-colors duration-(--duration-fast) hover:text-foreground data-disabled:opacity-45 data-pressed:hold data-pressed:font-medium data-pressed:hover:text-(--hold-foreground) [&_svg]:size-4 [&_svg]:shrink-0",
-            size === "sm" && "h-[calc(var(--control-height)*0.8-0.5rem)] px-2.5 text-sm",
+            "inline-flex h-[calc(var(--control-height)-0.5rem)] items-center justify-center gap-2 whitespace-nowrap rounded-(--hold-fit) px-3 text-ui text-muted-foreground transition-colors duration-(--duration-fast) hover:text-foreground data-disabled:opacity-45 data-pressed:hold data-pressed:font-medium data-pressed:hover:text-(--hold-foreground) [&_svg]:size-4 [&_svg]:shrink-0",
+            size === "sm" &&
+              "h-[calc(var(--control-height)*0.8-0.5rem)] px-2.5 text-[calc(var(--ui-text)*0.93)]",
             item.hideLabel && "aspect-square px-0",
           )}
         >

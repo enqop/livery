@@ -92,7 +92,7 @@ export function CodeBlock({
                   </span>
                 </>
               );
-              const row = cn("flex w-full px-4 text-start", highlight.includes(number) && "bg-signal-soft");
+              const row = cn("flex w-full px-4 text-start", highlight.includes(number) && "bg-hold-soft");
               return note ? (
                 <button
                   // biome-ignore lint/suspicious/noArrayIndexKey: a line is its position
@@ -104,7 +104,7 @@ export function CodeBlock({
                   className={cn(
                     row,
                     "relative -outline-offset-2 hover:bg-accent",
-                    open === number && "bg-signal-soft hover:bg-signal-soft",
+                    open === number && "bg-hold-soft hover:bg-hold-soft",
                   )}
                 >
                   {content}

@@ -4,8 +4,11 @@
 
 The first version.
 
-- 52 component pages: actions, forms, overlays, navigation, display and feedback, on Base UI.
-- Four themes, each in light and dark: Enqop, Dusk, Enamel and Relay. Dark is the default.
-- `enqop-ui theme` and the theme studio make a whole theme from two colours.
+- 60 component pages: actions, forms, overlays, navigation, display and feedback, on Base UI. Among them `Dial`, `Dock`, `Scrubber`, `SortableList`, `RollingNumber`, `ActionButton`, `LikeButton` and `Lens`.
+- Six themes, each in light and dark: Enqop, Onyx, Dusk, Folio, Enamel and Relay. Light is the default.
+- A theme is a recipe of a few lines. `createTheme` works out the CSS, and the CSS keeps its recipe.
+- `@enqop/ui/studio`: a theme studio that runs in your own app, with a map of all themes, colours from a picture, and a file that follows every change.
+- `enqop-ui theme` makes a theme from a colour, from one of ours, from a link or by chance.
+- Motion without a library: `enter`, `enter-list`, `reveal` and `withTransition`.
 - `enqop-ui init`, `docs` and `check`, two skills and Markdown docs in the package for coding agents.
 - Five example interfaces: a portfolio, a lesson, a control room, an operations console and billing.

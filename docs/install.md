@@ -32,7 +32,7 @@ Put it on `<html>`, so that the first paint is right. Without it you get Enqop.
 <html data-theme="dusk">
 ```
 
-The page is dark. For light, add `data-mode="light"` to `<html>`. To follow the device, add `data-mode="system"`. To let people choose, render `ColorModeButton` and put `colorModeScript` in `<head>`:
+The page is light. For dark, add `data-mode="dark"` to `<html>`. To follow the device, add `data-mode="system"`. To let people choose, render `ColorModeButton` and put `colorModeScript` in `<head>`:
 
 ```tsx
 import { colorModeScript } from "@enqop/ui";
@@ -75,7 +75,11 @@ const RouterLink = ({ href, ...props }) => <Link to={href} {...props} />;
 
 Everything else works in server components as it is.
 
-## 5. Build something
+## 5. Make it yours
+
+Render the [theme studio](theming.md) in your app while you develop. It changes the page you are looking at and saves the result to a file.
+
+## 6. Build something
 
 ```tsx
 import { AppShell, Button, Field, Form, Input, PageHeader, toast } from "@enqop/ui";

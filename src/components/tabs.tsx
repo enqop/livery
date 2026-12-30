@@ -48,19 +48,18 @@ export interface TabsListProps extends Omit<Base.List.Props, "className"> {
   className?: string;
 }
 
-/** The row of tabs. The current one is held between two stems, which slide when it changes. */
+/** The row of tabs. The current one is held, and the hold slides when it changes. */
 export function TabsList({ label, className, children, ...props }: TabsListProps) {
   return (
     <Base.List
       aria-label={label}
       className={cn(
-        "relative isolate flex max-w-full gap-1 pb-[min(var(--hold-radius),0.375rem)] overflow-x-auto overflow-y-hidden border-separator border-b data-[orientation=vertical]:flex-col data-[orientation=vertical]:overflow-visible data-[orientation=vertical]:border-b-0",
+        "hold-list flex max-w-full gap-1 overflow-x-auto overflow-y-hidden data-[orientation=vertical]:flex-col data-[orientation=vertical]:overflow-visible",
         className,
       )}
       {...props}
     >
       {children}
-      <Base.Indicator className="hold absolute! start-0 top-0 -z-1 h-(--active-tab-height) w-(--active-tab-width) translate-x-(--active-tab-left) translate-y-(--active-tab-top) transition-[translate,width,height] duration-(--duration-slow) ease-(--ease-settle)" />
     </Base.List>
   );
 }
@@ -74,7 +73,7 @@ export function TabsTrigger({ className, ...props }: TabsTriggerProps) {
   return (
     <Base.Tab
       className={cn(
-        "hold-rest relative flex h-(--control-height) shrink-0 select-none items-center gap-2 whitespace-nowrap px-4 text-[0.9375rem] text-muted-foreground -outline-offset-2 hover:text-foreground data-active:font-medium data-active:text-(--hold-foreground) data-disabled:pointer-events-none data-disabled:opacity-45 [&_svg]:size-4",
+        "flex h-(--control-height) shrink-0 select-none items-center gap-2 whitespace-nowrap rounded-control px-4 text-ui text-muted-foreground -outline-offset-2 hover:text-foreground data-active:font-medium data-active:hold data-disabled:pointer-events-none data-disabled:opacity-45 [&_svg]:size-4",
         className,
       )}
       {...props}

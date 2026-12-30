@@ -10,9 +10,11 @@ If you are in another project that _uses_ Enqop UI, read `node_modules/@enqop/ui
 | ---------------------------------------------------- | ---------------------------------------------------------------------------------- |
 | `src/components`                                     | The components, one file for each                                                  |
 | `src/styles/tokens.css`                              | Every token, with the default theme                                                |
-| `src/styles/themes`                                  | One file for each other theme                                                      |
+| `src/styles/themes`                                  | Generated from the recipes in `src/theme/recipe.ts`. Don't edit them               |
 | `src/styles/utilities.css`                           | `hold`, `surface`, `pressable` and other shared looks                              |
+| `src/styles/motion.css`                              | How things arrive, and the parts that need keyframes                               |
 | `src/theme`                                          | Makes and checks themes. `contract.ts` lists all tokens and the contrast they need |
+| `src/studio`                                         | The theme studio that runs in other apps. It has its own CSS, without Tailwind     |
 | `src/cli`                                            | `enqop-ui init`, `docs`, `theme` and `check`                                       |
 | `stories`                                            | Storybook: components, examples and guides. Also the tests                         |
 | `docs/*.md`                                          | Guides, written by hand. Storybook shows the same files                            |
@@ -25,6 +27,7 @@ If you are in another project that _uses_ Enqop UI, read `node_modules/@enqop/ui
 bun install
 bun run dev            # Storybook on port 6006
 bun run build          # dist and docs
+bun run themes         # writes src/styles/themes from the recipes
 bun run fix            # format and lint
 bun run check          # lint, types, and our own checker on our own code
 bun test               # theme engine and command line tool
@@ -36,6 +39,7 @@ bun run test:stories   # every story in every theme and mode, with accessibility
 ## Rules
 
 - The signal colour means "now": current, selected, live. Nothing else gets it.
+- The grip colour means "you can move this". Components use it for nothing else.
 - A component never knows which theme it is in. A difference between themes is a token.
 - Colours use `light-dark()` in tokens. No `dark:` colours in components.
 - Text reaches 4.5:1 and edges 3:1 in every theme and mode. Tests fail otherwise.

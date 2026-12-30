@@ -81,11 +81,11 @@ export const ColorModes: Story = {
     try {
       delete root.dataset.mode;
       window.dispatchEvent(new Event("enqop:color-mode"));
-      await expect(await canvas.findByRole("button", { name: "Colour mode: dark" })).toBeVisible();
-      await expect(scheme()).toBe("dark");
-      await userEvent.click(canvas.getByRole("button"));
-      await canvas.findByRole("button", { name: "Colour mode: light" });
+      await expect(await canvas.findByRole("button", { name: "Colour mode: light" })).toBeVisible();
       await expect(scheme()).toBe("light");
+      await userEvent.click(canvas.getByRole("button"));
+      await canvas.findByRole("button", { name: "Colour mode: dark" });
+      await expect(scheme()).toBe("dark");
       await userEvent.click(canvas.getByRole("button"));
       await canvas.findByRole("button", { name: "Colour mode: same as device" });
       await expect(scheme()).toBe("light dark");

@@ -9,7 +9,7 @@ export interface Token {
 }
 
 export const contract: Record<
-  "colour" | "shape" | "depth" | "type" | "density" | "motion" | "hold" | "texture",
+  "colour" | "hold" | "gauge" | "depth" | "shape" | "type" | "room" | "motion" | "texture",
   Token[]
 > = {
   colour: [
@@ -21,6 +21,7 @@ export const contract: Record<
     { name: "muted-foreground", use: "Secondary text", required: true },
     { name: "border", use: "The edge of a surface", required: true },
     { name: "separator", use: "Lines inside a surface. Defaults to border" },
+    { name: "edge", use: "The edge of a quiet button. Defaults to 16% of foreground" },
     { name: "input", use: "The edge of a control. At least 3:1", required: true },
     { name: "field", use: "The inside of a control. Defaults to card" },
     { name: "primary", use: "The main action", required: true },
@@ -30,6 +31,7 @@ export const contract: Record<
     { name: "accent", use: "The wash under a pointer. Defaults to 7% of foreground" },
     { name: "signal", use: "What is current, selected or live, and nothing else", required: true },
     { name: "signal-foreground", use: "Text on signal", required: true },
+    { name: "grip", use: "What can be moved by hand: the ball of a slider. Defaults to hold-stem" },
     { name: "link", use: "Links in text. Defaults to foreground" },
     { name: "ring", use: "The outer line of the focus style. Defaults to foreground" },
     { name: "destructive", use: "Errors and deleting", required: true },
@@ -42,10 +44,19 @@ export const contract: Record<
   hold: [
     { name: "hold", use: "The fill of the current item. Defaults to signal" },
     { name: "hold-foreground", use: "Text on it. Defaults to signal-foreground" },
+    { name: "hold-soft", use: "The fill of something large that is current: a row, a card" },
     { name: "hold-stem", use: "The two stems. Defaults to foreground" },
     { name: "hold-stem-width", use: "Their width. 3px" },
     { name: "hold-stem-height", use: "Their height. 100%" },
-    { name: "hold-radius", use: "The corners of the fill. 0px" },
+    { name: "hold-radius", use: "The corners of the fill. `initial` takes those of what it holds" },
+    { name: "hold-glow", use: "A CSS filter for the stems, such as drop-shadow()" },
+  ],
+  gauge: [
+    { name: "gauge", use: "The filled part of a meter. Defaults to signal" },
+    { name: "gauge-tip", use: "Its last 4 pixels: where it is now" },
+    { name: "gauge-height", use: "How thick it is" },
+    { name: "gauge-end", use: "The width of the stems at both ends" },
+    { name: "gauge-radius", use: "Its corners" },
   ],
   shape: [
     { name: "control-radius", use: "Buttons and inputs. 62.5rem makes pills" },
@@ -54,9 +65,13 @@ export const contract: Record<
     { name: "border-width", use: "Every border" },
   ],
   depth: [
-    { name: "depth-control", use: "The shadow of a button. Gone while it is pressed" },
+    { name: "depth-control", use: "The shadow of a quiet button. Gone while it is pressed" },
+    { name: "depth-fill", use: "The shadow of a filled button" },
     { name: "depth-surface", use: "The shadow of a card" },
     { name: "depth-overlay", use: "The shadow of anything that floats" },
+    { name: "sheen-surface", use: "A background image over cards: light from above" },
+    { name: "sheen-fill", use: "The same over filled buttons" },
+    { name: "frost", use: "A backdrop-filter for what floats, when popover lets something through" },
     { name: "press-shift", use: "How far a pressed button moves down" },
     { name: "press-scale", use: "How much a pressed button shrinks" },
   ],
@@ -68,11 +83,13 @@ export const contract: Record<
     { name: "display-tracking", use: "Letter spacing of headings" },
     { name: "display-leading", use: "Line height of the largest headings" },
     { name: "display-stretch", use: "Width of headings, for fonts with a width axis" },
-    { name: "display-scale", use: "Evens out fonts that look small or large for their size" },
+    { name: "size-display", use: "The largest heading. size-title, size-heading and size-subheading follow" },
+    { name: "size-figure", use: "Large numbers" },
+    { name: "ui-text", use: "Text in controls, menus and tables. Small text is measured from it" },
     { name: "label-weight", use: "Weight of buttons and labels" },
   ],
-  density: [
-    { name: "spacing", use: "The unit of all padding and gaps. 0.22rem is dense, 0.265rem is roomy" },
+  room: [
+    { name: "spacing", use: "The unit of all padding and gaps. 0.22rem is dense, 0.28rem is generous" },
     { name: "control-height", use: "Height of buttons and inputs" },
   ],
   motion: [
@@ -81,6 +98,9 @@ export const contract: Record<
     { name: "duration-slow", use: "Dialogs and sheets" },
     { name: "ease-move", use: "Things that arrive or leave" },
     { name: "ease-settle", use: "Things that slide into place: the hold, a switch" },
+    { name: "enter-shift", use: "How far something comes up when it arrives" },
+    { name: "enter-scale", use: "How large it starts. 1 is its own size" },
+    { name: "enter-gap", use: "The time between the items of a list that arrives" },
   ],
   texture: [
     { name: "canvas", use: "A background image for the page" },
@@ -98,23 +118,24 @@ export const contract: Record<
 export interface Pair {
   text: string;
   on: string;
+  /** What `on` lies on, when it lets something through. The page, if left out. */
+  over?: string[];
   /** 4.5 for text, 3 for edges and marks. */
   least: 4.5 | 3;
 }
 
-const text = (name: string, ...on: string[]): Pair[] =>
-  on.map((surface) => ({ text: name, on: surface, least: 4.5 }));
-const mark = (name: string, ...on: string[]): Pair[] =>
-  on.map((surface) => ({ text: name, on: surface, least: 3 }));
+const pair = (text: string, on: string, least: Pair["least"]): Pair => ({ text, on, least });
+const text = (name: string, ...on: string[]) => on.map((surface) => pair(name, surface, 4.5));
+const mark = (name: string, ...on: string[]) => on.map((surface) => pair(name, surface, 3));
 
 /** Every combination the components use. */
 export const pairs: Pair[] = [
-  ...text("foreground", "background", "card", "popover", "muted", "signal-soft"),
-  ...text("muted-foreground", "background", "card", "popover", "muted", "signal-soft"),
+  ...text("foreground", "background", "card", "popover", "muted", "signal-soft", "hold-soft"),
+  ...text("muted-foreground", "background", "card", "popover", "muted", "signal-soft", "hold-soft"),
   ...text("primary-foreground", "primary"),
   ...text("secondary-foreground", "secondary"),
   ...text("signal-foreground", "signal"),
-  ...text("hold-foreground", "hold"),
+  { ...pair("hold-foreground", "hold", 4.5), over: ["background", "card", "popover"] },
   ...text("destructive-foreground", "destructive"),
   ...text("link", "background", "card"),
   ...text("success-text", "background", "card", "success-soft"),
@@ -124,7 +145,8 @@ export const pairs: Pair[] = [
   ...text("card-header-foreground", "card-header"),
   ...mark("input", "background", "card", "field"),
   ...mark("ring", "background", "card"),
-  ...mark("hold-stem", "background", "card"),
+  ...mark("hold-stem", "background", "card", "popover"),
+  ...mark("grip", "card"),
   ...mark("primary", "background", "card"),
   ...mark("destructive", "card"),
 ];

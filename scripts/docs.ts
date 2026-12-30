@@ -188,6 +188,7 @@ React components on Base UI and Tailwind CSS 4, with themes that change everythi
 - [Principles](principles.md): the ideas behind every decision. Two minutes.
 - [Patterns](patterns.md): how components fit together into pages, forms and lists.
 - [Theming](theming.md): make a theme, change one, use tokens in your own markup.
+- [Motion](motion.md): how things arrive and change, without a library.
 - [Tokens](tokens.md): every variable a theme can set.
 - [Install](install.md) and [coding agents](agents.md).
 
@@ -240,7 +241,7 @@ write(
 
 ## Guides
 
-${["install", "principles", "patterns", "theming", "tokens", "agents"].map((name) => `- [${read(`docs/${name}.md`).split("\n")[0]?.slice(2)}](${site}/md/${name}.md)`).join("\n")}
+${["install", "principles", "patterns", "theming", "motion", "tokens", "agents"].map((name) => `- [${read(`docs/${name}.md`).split("\n")[0]?.slice(2)}](${site}/md/${name}.md)`).join("\n")}
 
 ## Components
 

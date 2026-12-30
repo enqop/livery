@@ -5,7 +5,7 @@ import { cn } from "../lib/cn.js";
 export type Tone = "neutral" | "signal" | "success" | "warning" | "info" | "destructive";
 
 const badge = cva(
-  "type-caption inline-flex h-6 w-fit shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[min(var(--control-radius),0.4375rem)] px-2 font-medium tabular-nums [&_svg]:size-3.5",
+  "type-caption inline-flex h-6 w-fit shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[min(var(--control-radius),0.4375rem)] px-2 font-medium [&_svg]:size-3.5",
   {
     variants: {
       tone: {

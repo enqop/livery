@@ -1,7 +1,7 @@
 /* Maps the contract onto Tailwind, so `bg-card`, `rounded-control` or `border`
    follow whichever theme is active. */
 @custom-variant dark {
-  &:where([data-mode="dark"], [data-mode="dark"] *, :not([data-mode], [data-mode] *)) {
+  &:where([data-mode="dark"], [data-mode="dark"] *) {
     @slot;
   }
   @media (prefers-color-scheme: dark) {
@@ -22,6 +22,7 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
   --color-separator: var(--separator);
+  --color-edge: var(--edge);
   --color-input: var(--input);
   --color-field: var(--field);
   --color-ring: var(--ring);
@@ -49,6 +50,11 @@
   --color-info: var(--info);
   --color-info-soft: var(--info-soft);
   --color-info-text: var(--info-text);
+  --color-grip: var(--grip);
+  --color-hold: var(--hold);
+  --color-hold-soft: var(--hold-soft);
+  --color-hold-foreground: var(--hold-foreground);
+  --color-gauge: var(--gauge);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
@@ -69,7 +75,11 @@
   --radius-md: var(--radius-field);
   --radius-lg: var(--surface-radius);
 
+  --text-ui: var(--ui-text);
+  --text-ui--line-height: 1.4;
+
   --shadow-control: var(--depth-control);
+  --shadow-fill: var(--depth-fill);
   --shadow-surface: var(--depth-surface);
   --shadow-overlay: var(--depth-overlay);
 

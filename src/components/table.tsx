@@ -80,7 +80,7 @@ export function TableRow({ selected, className, ...props }: TableRowProps) {
       className={cn(
         "transition-colors duration-(--duration-fast) [tbody>&]:hover:bg-accent",
         selected &&
-          "bg-signal-soft hover:bg-signal-soft! [&>:first-child]:shadow-[inset_var(--hold-stem-width)_0_0_var(--hold-stem)] [&>:last-child]:shadow-[inset_calc(var(--hold-stem-width)*-1)_0_0_var(--hold-stem)] [&>:only-child]:shadow-[inset_var(--hold-stem-width)_0_0_var(--hold-stem),inset_calc(var(--hold-stem-width)*-1)_0_0_var(--hold-stem)]!",
+          "bg-hold-soft hover:bg-hold-soft! [&>:first-child]:shadow-[inset_var(--hold-stem-width)_0_0_var(--hold-stem)] [&>:last-child]:shadow-[inset_calc(var(--hold-stem-width)*-1)_0_0_var(--hold-stem)] [&>:only-child]:shadow-[inset_var(--hold-stem-width)_0_0_var(--hold-stem),inset_calc(var(--hold-stem-width)*-1)_0_0_var(--hold-stem)]!",
         className,
       )}
       {...props}

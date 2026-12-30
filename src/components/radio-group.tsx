@@ -78,14 +78,14 @@ export function RadioGroup({
                 className={cn(
                   "flex cursor-pointer items-start gap-3 has-data-disabled:cursor-not-allowed has-data-disabled:opacity-50",
                   card
-                    ? "w-full rounded-field border bg-card px-4 py-3.5 shadow-control transition-[background-color,border-color,box-shadow] duration-(--duration-fast) hover:bg-[color-mix(in_oklab,var(--card)_95%,var(--foreground))] has-data-checked:border-foreground has-data-checked:bg-signal-soft has-data-checked:shadow-[inset_0_0_0_1px_var(--foreground)]"
+                    ? "w-full rounded-field border bg-card px-4 py-3.5 shadow-control transition-[background-color,border-color,box-shadow] duration-(--duration-fast) hover:bg-[color-mix(in_oklab,var(--card)_95%,var(--foreground))] has-data-checked:border-(--hold-stem) has-data-checked:bg-hold-soft"
                     : "w-fit pointer-coarse:py-1.5",
                 )}
               >
                 <Radio.Root value={item.value} className={circle}>
                   <Radio.Indicator className="size-2 rounded-full bg-primary-foreground transition-[scale] duration-(--duration-base) ease-(--ease-settle) data-starting-style:scale-0" />
                 </Radio.Root>
-                <span className="min-w-0 flex-1 text-[0.9375rem] leading-snug">
+                <span className="min-w-0 flex-1 text-ui leading-snug">
                   <span className={cn(card && "type-label")}>{item.label}</span>
                   {item.description && (
                     <span className="type-caption mt-0.5 block text-muted-foreground">
@@ -93,9 +93,7 @@ export function RadioGroup({
                     </span>
                   )}
                 </span>
-                {card && item.trailing && (
-                  <span className="type-label shrink-0 tabular-nums">{item.trailing}</span>
-                )}
+                {card && item.trailing && <span className="type-label shrink-0">{item.trailing}</span>}
               </Field.Label>
             </Field.Item>
           ))}

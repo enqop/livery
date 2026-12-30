@@ -1,0 +1,250 @@
+/* ---- Things that arrive ----
+   How far and how fast is up to the theme. With reduced motion nothing moves. */
+@keyframes enter {
+  from {
+    opacity: 0;
+    translate: 0 var(--enter-shift);
+    scale: var(--enter-scale, 1);
+  }
+}
+@utility enter {
+  animation: enter var(--duration-slow) var(--ease-settle) backwards;
+}
+/* The children arrive one after another. */
+@utility enter-list {
+  & > * {
+    animation: enter var(--duration-slow) var(--ease-settle) backwards;
+    animation-delay: calc(var(--enter-gap) * var(--turn, 9));
+  }
+  & > :nth-child(1) {
+    --turn: 0;
+  }
+  & > :nth-child(2) {
+    --turn: 1;
+  }
+  & > :nth-child(3) {
+    --turn: 2;
+  }
+  & > :nth-child(4) {
+    --turn: 3;
+  }
+  & > :nth-child(5) {
+    --turn: 4;
+  }
+  & > :nth-child(6) {
+    --turn: 5;
+  }
+  & > :nth-child(7) {
+    --turn: 6;
+  }
+  & > :nth-child(8) {
+    --turn: 7;
+  }
+  & > :nth-child(9) {
+    --turn: 8;
+  }
+}
+/* Arrives while it is scrolled into view. Browsers without scroll timelines just show it. */
+@utility reveal {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: enter linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry min(70%, 16rem);
+    }
+  }
+}
+
+/* ---- Moving from one view to the next: see `withTransition`. ---- */
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: var(--duration-slow);
+  animation-timing-function: var(--ease-move);
+}
+
+/* ---- RollingNumber ---- */
+.roll {
+  display: inline-flex;
+  white-space: pre;
+  line-height: 1;
+}
+.roll-digit {
+  position: relative;
+  display: inline-block;
+  overflow-y: clip;
+  padding-block: 0.12em;
+  margin-block: -0.12em;
+  mask-image: linear-gradient(transparent, #000 0.16em, #000 calc(100% - 0.16em), transparent);
+  & > span {
+    visibility: hidden;
+  }
+  &::before {
+    content: "0\a 1\a 2\a 3\a 4\a 5\a 6\a 7\a 8\a 9";
+    position: absolute;
+    inset-inline: -0.25em;
+    /* More room between the digits than around them, so a neighbour never shows. */
+    top: -0.08em;
+    line-height: 1.4;
+    text-align: center;
+    translate: 0 calc(var(--digit) * -1lh);
+    transition: translate calc(var(--duration-slow) * 1.5) var(--ease-settle);
+  }
+  @starting-style {
+    &::before {
+      translate: 0 0;
+    }
+  }
+}
+
+/* ---- Dial ---- */
+@property --dial {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+.dial {
+  /* The light end of the ring: the signal colour with a lot of light in it. */
+  --dial-light: oklch(from var(--signal) 0.93 calc(c * 0.9) h);
+  position: relative;
+  aspect-ratio: 1;
+  container-type: inline-size;
+  border-radius: 50%;
+  corner-shape: round;
+  transition: --dial calc(var(--duration-slow) * 1.5) var(--ease-settle);
+  &[data-held] {
+    transition-duration: 0ms;
+  }
+  @starting-style {
+    --dial: 0;
+  }
+  & > * {
+    position: absolute;
+  }
+}
+.dial-ticks {
+  inset: 2.5%;
+  color: color-mix(in oklab, var(--foreground) 22%, transparent);
+  &[data-passed] {
+    color: color-mix(in oklab, var(--signal) 72%, var(--foreground));
+    mask: conic-gradient(#000 calc(var(--dial) * 1turn + 0.5deg), transparent 0);
+  }
+}
+.dial-arc,
+.dial-track {
+  inset: 13%;
+  border-radius: 50%;
+  corner-shape: round;
+  --ring: radial-gradient(closest-side, transparent calc(82% - 0.5px), #000 82%);
+}
+.dial-track {
+  background: color-mix(in oklab, var(--foreground) 9%, transparent);
+  mask: var(--ring);
+}
+.dial-arc {
+  background: conic-gradient(
+    color-mix(in oklab, var(--signal) 45%, var(--dial-light)),
+    var(--signal) calc(var(--dial) * 0.55turn),
+    color-mix(in oklab, var(--signal) 72%, #001a10) calc(var(--dial) * 1turn),
+    transparent 0
+  );
+  mask: var(--ring);
+}
+/* The round ends. Each turns around the middle with the arc. */
+.dial-start,
+.dial-end {
+  inset: 13%;
+  border-radius: 50%;
+  corner-shape: round;
+  &::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 4.5%;
+    width: 9%;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    border-radius: 50%;
+    corner-shape: round;
+    background: color-mix(in oklab, var(--signal) 45%, var(--dial-light));
+  }
+}
+.dial-end {
+  rotate: calc(var(--dial) * 1turn);
+  &::after {
+    width: 12%;
+    background: var(--dial-knob, white);
+    border: 1.6cqw solid color-mix(in oklab, var(--signal) 78%, #001a10);
+    box-shadow: 0 1px 4px oklch(0.2 0.02 160 / 0.35);
+  }
+}
+
+/* ---- LikeButton ---- */
+.burst {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  & > i {
+    position: absolute;
+    left: calc(50% - 0.125rem);
+    top: calc(50% - 0.1875rem);
+    width: 0.25rem;
+    height: 0.4375rem;
+    border-radius: 1px;
+    opacity: 0;
+    rotate: calc(var(--n) * 1turn / 14);
+    animation: burst calc(var(--duration-slow) * 1.7) cubic-bezier(0.1, 0.8, 0.3, 1);
+  }
+}
+@keyframes burst {
+  0% {
+    opacity: 1;
+    transform: translateY(-0.75rem) scale(0.4);
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(calc(-2.5rem - var(--far) * 1.25rem)) rotate(160deg);
+  }
+}
+@keyframes beat {
+  30% {
+    scale: 0.7;
+  }
+  65% {
+    scale: 1.25;
+  }
+}
+
+/* ---- Lens ---- */
+.lens {
+  position: absolute;
+  touch-action: none;
+  cursor: grab;
+  border-radius: 62.5rem;
+  corner-shape: round;
+  background: linear-gradient(150deg, oklch(1 0 0 / 0.2), oklch(1 0 0 / 0.04) 45%, oklch(1 0 0 / 0.12));
+  box-shadow:
+    inset 0 0 0 1px oklch(1 0 0 / 0.35),
+    inset 0 2px 5px oklch(1 0 0 / 0.75),
+    inset 0 -3px 9px oklch(1 0 0 / 0.28),
+    inset 5px 0 12px -6px oklch(1 0 0 / 0.5),
+    0 12px 28px -8px oklch(0.15 0.03 160 / 0.5);
+  transition:
+    scale var(--duration-base) var(--ease-settle),
+    left var(--duration-slow) var(--ease-settle),
+    top var(--duration-slow) var(--ease-settle);
+  &[data-held] {
+    cursor: grabbing;
+    scale: 1.06;
+    transition: scale var(--duration-base) var(--ease-settle);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .burst {
+    display: none;
+  }
+}

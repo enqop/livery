@@ -9,6 +9,7 @@
 @import "./tailwind.css";
 @import "./base.css";
 @import "./utilities.css";
+@import "./motion.css";
 
 @source "../components/*.js";
 @source "../lib/*.js";

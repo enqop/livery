@@ -78,7 +78,7 @@ export function AlertDialogContent({
       <Base.Viewport className="fixed inset-0 z-50 flex items-end justify-center overflow-y-auto p-3 sm:items-center sm:p-6">
         <Base.Popup
           className={cn(
-            "surface w-full max-w-110 bg-popover p-6 shadow-overlay outline-none transition-[opacity,translate] duration-(--duration-slow) ease-(--ease-move) data-ending-style:opacity-0 data-ending-style:duration-(--duration-base) data-starting-style:translate-y-6 data-starting-style:opacity-0",
+            "surface w-full max-w-110 frosted bg-popover p-6 shadow-overlay outline-none transition-[opacity,translate] duration-(--duration-slow) ease-(--ease-move) data-ending-style:opacity-0 data-ending-style:duration-(--duration-base) data-starting-style:translate-y-6 data-starting-style:opacity-0",
             className,
           )}
         >

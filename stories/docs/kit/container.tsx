@@ -4,7 +4,10 @@ import { frame } from "./frame";
 import { applyToolbar, readLook, useLook } from "./look";
 
 export function Container({ children, ...props }: React.PropsWithChildren<DocsContainerProps>) {
-  React.useInsertionEffect(applyToolbar);
+  React.useInsertionEffect(() => {
+    // A theme that is only tried on stays while the page around it renders again.
+    if (document.documentElement.dataset.theme !== "studio") applyToolbar();
+  });
   React.useEffect(() => {
     const { channel } = props.context;
     // The toolbar's own listener is older than this one, so it has the new values by now.

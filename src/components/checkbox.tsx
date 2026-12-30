@@ -69,7 +69,7 @@ export function Checkbox({ label, description, error, hideLabel, className, ...p
     <Field.Root invalid={error ? true : undefined} className={className} disabled={props.disabled}>
       <Field.Label className={cn(row, hideLabel && "gap-0")}>
         <Box {...props} />
-        <span className={cn("text-[0.9375rem] leading-snug", hideLabel && "sr-only")}>{label}</span>
+        <span className={cn("text-ui leading-snug", hideLabel && "sr-only")}>{label}</span>
       </Field.Label>
       {description && (
         <Field.Description className={cn(fieldHint, "ms-8 mt-0.5")}>{description}</Field.Description>
@@ -123,7 +123,7 @@ export function CheckboxGroup({
           <Field.Item key={item.value} disabled={item.disabled}>
             <Field.Label className={row}>
               <Box value={item.value} />
-              <span className="text-[0.9375rem] leading-snug">{item.label}</span>
+              <span className="text-ui leading-snug">{item.label}</span>
             </Field.Label>
             {item.description && (
               <Field.Description className={cn(fieldHint, "ms-8 mt-0.5")}>

@@ -1,78 +1,92 @@
-/* relay: a dense instrument. Graphite and one hot pink, cut corners,
-   monospaced headings. For developer tools, security and long tables. */
-@font-face {
-  font-family: "Martian Mono";
-  src: url("../fonts/martian-mono.woff2") format("woff2");
-  font-weight: 100 800;
-  font-stretch: 75% 112.5%;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Funnel Sans";
-  src: url("../fonts/funnel-sans.woff2") format("woff2");
-  font-weight: 300 800;
-  font-display: swap;
-}
+/* relay: Graphite and one hot pink, dense, one cut corner. For operations and long tables.
+ * Made by `bun run themes` from src/theme/recipe.ts. Change it there. */
+@import "../fonts/funnel-sans.css";
+@import "../fonts/martian-mono.css";
 
 @layer theme {
   @supports (color: light-dark(white, black)) {
     [data-theme="relay"] {
-      --background: light-dark(oklch(0.945 0.004 230), oklch(0.165 0.008 240));
-      --foreground: light-dark(oklch(0.21 0.012 240), oklch(0.935 0.006 220));
-      --card: light-dark(oklch(0.985 0.002 230), oklch(0.2 0.01 240));
-      --popover: light-dark(oklch(0.995 0.001 230), oklch(0.235 0.012 240));
-      --muted: light-dark(oklch(0.912 0.006 230), oklch(0.25 0.012 240));
-      --muted-foreground: light-dark(oklch(0.44 0.014 240), oklch(0.72 0.014 230));
-      --border: light-dark(oklch(0.835 0.008 235), oklch(0.32 0.014 240));
-      --input: light-dark(oklch(0.58 0.012 240), oklch(0.54 0.016 240));
+      /* This theme in one word. The studio and `enqop-ui theme` open it */
+      --recipe: "relay.sff5fae.b4d6f8a.t16.y55.n68.c60.mflat.r42.ktab.oloud.fmartian-mono.xfunnel-sans.zmartian-mono.a35.d12.q10";
 
-      --primary: light-dark(oklch(0.21 0.012 240), oklch(0.935 0.006 220));
-      --primary-foreground: light-dark(oklch(0.985 0.002 230), oklch(0.165 0.008 240));
-      --secondary: light-dark(oklch(0.88 0.008 235), oklch(0.29 0.014 240));
-      --signal: light-dark(oklch(0.68 0.225 358), oklch(0.74 0.19 356));
-      --signal-foreground: oklch(0.165 0.03 340);
+      /* Colour: light-dark(light, dark) */
+      --background: light-dark(oklch(0.942 0.005 243.1), oklch(0.148 0.008 243.1));
+      --foreground: light-dark(oklch(0.19 0.016 243.1), oklch(0.951 0.004 243.1));
+      --card: light-dark(oklch(0.996 0.001 243.1), oklch(0.194 0.009 243.1));
+      --popover: light-dark(oklch(0.996 0.001 243.1), oklch(0.226 0.009 243.1));
+      --muted: light-dark(oklch(0.951 0.004 243.1), oklch(0.252 0.009 243.1));
+      --muted-foreground: light-dark(oklch(0.445 0.009 243.1), oklch(0.68 0.008 243.1));
+      --border: light-dark(oklch(0.19 0.016 243.1 / 0.142), oklch(0.951 0.004 243.1 / 0.119));
+      --separator: light-dark(oklch(0.19 0.016 243.1 / 0.142), oklch(0.951 0.004 243.1 / 0.119));
+      --edge: light-dark(oklch(0.19 0.016 243.1 / 0.213), oklch(0.951 0.004 243.1 / 0.178));
+      --input: light-dark(oklch(0.59 0.008 243.1), oklch(0.56 0.008 243.1));
+      --primary: light-dark(oklch(0.19 0.016 243.1), oklch(0.951 0.004 243.1));
+      --primary-foreground: light-dark(oklch(0.995 0 0), oklch(0.148 0.008 243.1));
+      --secondary: light-dark(oklch(0.9 0.008 243.1), oklch(0.294 0.009 243.1));
+      --signal: oklch(0.715 0.208 353.1);
+      --signal-foreground: oklch(0.17 0.011 243.1);
+      --destructive: light-dark(oklch(0.55 0.21 26), oklch(0.62 0.21 25));
+      --destructive-foreground: light-dark(oklch(1 0 0), oklch(0.17 0.011 243.1));
+      --success: light-dark(oklch(0.55 0.129 158), oklch(0.78 0.128 158));
+      --warning: light-dark(oklch(0.74 0.155 68), oklch(0.78 0.147 68));
+      --info: light-dark(oklch(0.54 0.145 248), oklch(0.78 0.118 248));
+      --chart-1: light-dark(oklch(0.6 0.113 175), oklch(0.56 0.106 175));
+      --chart-2: light-dark(oklch(0.46 0.165 310), oklch(0.77 0.159 310));
+      --chart-3: light-dark(oklch(0.67 0.165 55), oklch(0.56 0.139 55));
+      --chart-4: light-dark(oklch(0.6 0.165 265), oklch(0.56 0.165 265));
+      --chart-5: light-dark(oklch(0.46 0.105 115), oklch(0.7 0.159 115));
 
-      --destructive: light-dark(oklch(0.53 0.2 30), oklch(0.7 0.18 32));
-      --destructive-foreground: light-dark(oklch(1 0 0), oklch(0.16 0.02 30));
-      --success: light-dark(oklch(0.52 0.12 165), oklch(0.8 0.13 168));
-      --warning: light-dark(oklch(0.74 0.15 82), oklch(0.84 0.14 90));
-      --info: light-dark(oklch(0.52 0.12 235), oklch(0.78 0.1 225));
+      /* The hold */
+      --hold: oklch(0.715 0.208 353.1);
+      --hold-foreground: oklch(0.17 0.011 243.1);
+      --hold-soft: light-dark(oklch(0.928 0.05 352.6), oklch(0.277 0.032 340.7));
+      --hold-stem: light-dark(oklch(0.19 0.016 243.1), oklch(0.951 0.004 243.1));
+      --hold-stem-width: 2px;
+      --hold-stem-height: 100%;
+      --hold-radius: 0px;
 
-      --chart-1: light-dark(oklch(0.6 0.128 235), oklch(0.69 0.147 235));
-      --chart-2: light-dark(oklch(0.67 0.165 40), oklch(0.56 0.165 40));
-      --chart-3: light-dark(oklch(0.46 0.165 280), oklch(0.56 0.165 280));
-      --chart-4: light-dark(oklch(0.46 0.145 145), oklch(0.69 0.165 145));
-      --chart-5: light-dark(oklch(0.46 0.165 325), oklch(0.56 0.165 325));
+      /* Light and shadow */
+      --depth-overlay:
+        0 1px 2px light-dark(oklch(0.19 0.016 243.1 / 0.06), oklch(0 0 0 / 0.4)),
+        0 16px 40px -12px light-dark(oklch(0.19 0.016 243.1 / 0.18), oklch(0 0 0 / 0.7));
+      --press-scale: 0.983;
 
+      /* Shape */
       --control-radius: 0.125rem;
       --surface-radius: 0.1875rem;
-      --depth-overlay: 0 16px 40px -12px oklch(0.1 0.01 240 / 0.5);
-      --hold-stem-width: 2px;
+      --border-width: 1px;
 
+      /* Type */
       --font-body: "Funnel Sans", ui-sans-serif, system-ui, sans-serif;
-      --font-display: "Martian Mono", ui-monospace, "SF Mono", Menlo, monospace;
-      --font-code: "Martian Mono", ui-monospace, "SF Mono", Menlo, monospace;
+      --font-display: "Martian Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      --font-code: "Martian Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
       --display-weight: 560;
       --display-stretch: 75%;
       --display-tracking: -0.05em;
       --display-leading: 1.12;
-      --display-scale: 0.86;
-      --label-weight: 500;
+      --size-display: clamp(2.0348rem, 1.4092rem + 2.78vw, 3.6335rem);
+      --size-title: clamp(1.4338rem, 1.2567rem + 0.787vw, 1.8866rem);
+      --size-heading: 1.1529rem;
+      --size-subheading: 0.9164rem;
+      --size-figure: 1.6609rem;
 
-      --spacing: 0.22rem;
-      --control-height: 2.125rem;
-
-      --duration-fast: 50ms;
-      --duration-base: 90ms;
-      --duration-slow: 160ms;
-      --ease-move: cubic-bezier(0.3, 0, 0.1, 1);
+      /* Room and motion */
+      --spacing: 0.2272rem;
+      --control-height: 1.875rem;
+      --ui-text: 0.8125rem;
+      --duration-fast: 51ms;
+      --duration-base: 100ms;
+      --duration-slow: 178ms;
+      --ease-settle: cubic-bezier(0.2, 0.8, 0.2, 1);
+      --enter-shift: 0.15rem;
+      --enter-scale: 1;
+      --enter-gap: 17ms;
     }
 
-    /* Cut corners where the browser can draw them; near-square everywhere else. */
-    @supports (corner-shape: bevel) {
+    @supports (corner-shape: squircle) {
       [data-theme="relay"] {
-        --control-radius: 0.5rem;
-        --surface-radius: 0.875rem;
+        --control-radius: 0.4536rem;
+        --surface-radius: 0.8064rem;
         --corner: square bevel square square;
       }
     }

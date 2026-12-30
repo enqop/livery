@@ -8,16 +8,18 @@ export interface Color {
   a: number;
 }
 
-type Triple = [number, number, number];
+/** A colour as lightness and two axes, where distances mean something. */
+export type Lab = [number, number, number];
+type Triple = Lab;
 
 const round = (value: number, digits: number) => Number(value.toFixed(digits));
 
-function toLab({ l, c, h }: Color): Triple {
+export function toLab({ l, c, h }: Color): Triple {
   const angle = (h * Math.PI) / 180;
   return [l, c * Math.cos(angle), c * Math.sin(angle)];
 }
 
-function fromLab([l, a, b]: Triple, alpha = 1): Color {
+export function fromLab([l, a, b]: Triple, alpha = 1): Color {
   return { l, c: Math.hypot(a, b), h: ((Math.atan2(b, a) * 180) / Math.PI + 360) % 360, a: alpha };
 }
 
@@ -160,9 +162,12 @@ export function contrast(one: Color, two: Color) {
 
 /** How far apart two colours look: 2 is barely visible, 15 is clearly different. */
 export function difference(one: Color, two: Color) {
-  const a = toLab(one);
-  const b = toLab(two);
-  return Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]) * 100;
+  return distance(toLab(one), toLab(two));
+}
+
+/** The same for colours that are already `Lab`. */
+export function distance(a: Lab, b: Lab) {
+  return Math.sqrt((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2) * 100;
 }
 
 const blindness: Record<"protan" | "deutan", [Triple, Triple, Triple]> = {

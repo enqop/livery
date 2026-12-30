@@ -47,13 +47,22 @@ export function Switch({
         )}
       >
         <Base.Root
-          className="group/switch relative flex h-6 w-10.5 shrink-0 items-center rounded-full border border-input bg-muted p-0.5 transition-colors duration-(--duration-base) hover:border-foreground data-checked:border-foreground data-checked:bg-signal"
+          className="group/switch relative flex h-7 w-12.5 shrink-0 items-center rounded-(--track) bg-input p-[3px] transition-[background-color,filter] duration-(--duration-base) [--track:min(var(--control-radius),0.875rem)] hover:brightness-105 data-checked:bg-signal"
           {...props}
         >
-          <Base.Thumb className="block size-4.5 rounded-full bg-muted-foreground transition-[translate,background-color,width] duration-(--duration-base) ease-(--ease-settle) data-checked:translate-x-[calc(var(--spacing)*5-var(--border-width)*2)] data-checked:bg-signal-foreground group-active/switch:w-5.5 group-active/switch:data-checked:translate-x-[calc(var(--spacing)*4-var(--border-width)*2)]" />
+          {/* A line for on and a ring for off, so the colour is not the only sign. */}
+          <span
+            aria-hidden
+            className="absolute start-3 h-2.5 w-0.5 rounded-full bg-signal-foreground opacity-0 transition-opacity duration-(--duration-base) group-data-checked/switch:opacity-90"
+          />
+          <span
+            aria-hidden
+            className="absolute end-2.5 size-2 rounded-full border-[1.5px] border-background transition-opacity duration-(--duration-base) group-data-checked/switch:opacity-0"
+          />
+          <Base.Thumb className="knob relative block h-full w-[calc(var(--spacing)*7-6px)] rounded-[max(0px,calc(var(--track)-3px))] transition-[translate,width] duration-(--duration-slow) ease-(--ease-settle) group-active/switch:w-[calc(var(--spacing)*8.5-6px)] data-checked:translate-x-[calc(var(--spacing)*5.5)] group-active/switch:data-checked:translate-x-[calc(var(--spacing)*4)]" />
         </Base.Root>
         <span className={cn("min-w-0", hideLabel && "sr-only")}>
-          <span className="block text-[0.9375rem] leading-6">{label}</span>
+          <span className="block text-ui leading-7">{label}</span>
           {description && end && (
             <Field.Description render={<span />} className={cn(fieldHint, "block")}>
               {description}
@@ -62,7 +71,7 @@ export function Switch({
         </span>
       </Field.Label>
       {description && !end && (
-        <Field.Description className={cn(fieldHint, "ms-13.5 mt-0.5")}>{description}</Field.Description>
+        <Field.Description className={cn(fieldHint, "ms-15.5 -mt-0.5")}>{description}</Field.Description>
       )}
     </Field.Root>
   );

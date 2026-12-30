@@ -1,17 +1,12 @@
-import { ButtonLink, CodeBlock, EnqopWordmark, Theme, ToggleGroup } from "@enqop/ui";
+import { ButtonLink, Card, CodeBlock } from "@enqop/ui";
+import { type Point, previewTheme, rememberTheme, ThemeMap } from "@enqop/ui/studio";
+import { places, type Recipe, type ShippedTheme } from "@enqop/ui/theme";
 import { Unstyled } from "@storybook/addon-docs/blocks";
 import { ArrowRight } from "lucide-react";
 import * as React from "react";
-import { Specimen } from "../../start/specimen";
+import { Board, Tile } from "./board";
 import { useLook } from "./look";
 import { catalogue, pageFor } from "./pages";
-
-const themes = [
-  { value: "enqop", label: "Enqop" },
-  { value: "dusk", label: "Dusk" },
-  { value: "enamel", label: "Enamel" },
-  { value: "relay", label: "Relay" },
-];
 
 const examples = [
   ["portfolio", "Portfolio", "A personal site that shows the work instead of describing it."],
@@ -23,43 +18,54 @@ const examples = [
 
 const story = (id: string) => `./?path=/story/${id}`;
 
+/** The point of the theme that the toolbar put on the page. */
+function here(): Point | null {
+  const [x, y] = places[document.documentElement.dataset.theme as ShippedTheme] ?? [];
+  return x === undefined || y === undefined ? null : { x, y };
+}
+
 export function Welcome() {
   const look = useLook();
-  const [theme, setTheme] = React.useState("enqop");
-  // The toolbar changes the whole page. The panel follows it, until someone picks here.
-  React.useEffect(() => setTheme(look.split(" ")[0] ?? "enqop"), [look]);
+  const [point, setPoint] = React.useState<Point | null>(here);
+  // The toolbar moves the handle too.
+  React.useEffect(() => {
+    if (!look.startsWith("studio")) setPoint(here());
+  }, [look]);
+  React.useEffect(() => () => previewTheme(null), []);
+
+  const move = (next: Point, recipe: Recipe) => {
+    setPoint(next);
+    previewTheme(recipe);
+    rememberTheme(recipe);
+  };
 
   return (
     <Unstyled>
-      <div className="grid grid-cols-1 items-end gap-x-14 gap-y-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
-        <h1>
-          <EnqopWordmark label="Enqop UI" className="h-auto w-full max-w-160" />
-        </h1>
-        <div>
-          <p className="type-lead">
-            React components that keep their behaviour and change their character. Pick a theme, or make one
-            from two colours.
+      <header className="grid grid-cols-1 gap-x-12 gap-y-10 pb-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.12fr)]">
+        <div className="enter-list flex flex-col items-start lg:pt-6 lg:pb-8">
+          {/* enqop-allow font-size: the first line of a site can be larger than any app needs */}
+          <h1 className="type-display max-w-[11ch] text-[clamp(2.75rem,1.4rem+4vw,4.5rem)] leading-[0.98]">
+            Components you want to touch
+          </h1>
+          <p className="type-lead mt-5 max-w-[36ch] text-muted-foreground">
+            Enqop UI is for React, and every tile here is made of it. Move the handle on the map, and the
+            whole page changes character.
           </p>
-          <div className="mt-5 flex flex-wrap gap-2.5">
-            <ButtonLink href={pageFor("install.md")} target="_top">
+          <div className="mt-7 flex flex-wrap gap-2.5">
+            <ButtonLink size="lg" href={pageFor("install.md")} target="_top">
               Install <ArrowRight />
             </ButtonLink>
-            <ButtonLink variant="outline" href={story("start-theme-studio--studio")} target="_top">
+            <ButtonLink size="lg" variant="outline" href={story("start-theme-studio--studio")} target="_top">
               Make a theme
             </ButtonLink>
           </div>
         </div>
-      </div>
+        <Tile names={[["ThemeMap", "theming.md"]]} over className="enter min-h-104">
+          <ThemeMap point={point} onPointChange={move} className="min-h-0 flex-1" />
+        </Tile>
+      </header>
 
-      <section className="mt-14">
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-          <h2 className="type-subheading">The same page in four themes</h2>
-          <ToggleGroup label="Theme" value={theme} onValueChange={setTheme} items={themes} />
-        </div>
-        <Theme name={theme} className="surface overflow-clip bg-background p-5 sm:p-8">
-          <Specimen />
-        </Theme>
-      </section>
+      <Board look={look} />
 
       <section className="mt-20 grid grid-cols-1 gap-x-14 gap-y-6 lg:grid-cols-2">
         <div>
@@ -80,18 +86,22 @@ export function Welcome() {
 
       <section className="mt-20">
         <h2 className="type-title">See it at work</h2>
-        <ul className="mt-6 border-t">
-          {examples.map(([id, name, text]) => (
-            <li key={id} className="border-separator border-b">
-              <a
-                href={story(`examples-${id}--page`)}
-                target="_top"
-                className="group grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-6 gap-y-1 py-4 sm:grid-cols-[14rem_minmax(0,1fr)_auto]"
-              >
-                <span className="type-heading">{name}</span>
-                <span className="col-start-1 text-muted-foreground sm:col-start-2">{text}</span>
-                <ArrowRight className="col-start-2 row-start-1 size-5 self-center transition-transform group-hover:translate-x-1 sm:col-start-3" />
-              </a>
+        <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-6">
+          {examples.map(([id, name, text], index) => (
+            <li key={id} className={index < 3 ? "reveal lg:col-span-2" : "reveal lg:col-span-3"}>
+              <Card className="pressable h-full hover:shadow-raised">
+                <a
+                  href={story(`examples-${id}--page`)}
+                  target="_top"
+                  className="group flex h-full flex-col gap-1.5 p-6"
+                >
+                  <span className="type-heading flex items-center justify-between">
+                    {name}
+                    <ArrowRight className="size-5 transition-transform group-hover:translate-x-1" />
+                  </span>
+                  <span className="text-muted-foreground">{text}</span>
+                </a>
+              </Card>
             </li>
           ))}
         </ul>

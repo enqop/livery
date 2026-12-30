@@ -95,7 +95,7 @@ function Lesson() {
             )}
             className="flex-1"
           />
-          <span className="type-small whitespace-nowrap text-muted-foreground tabular-nums">4 of 7</span>
+          <span className="type-small whitespace-nowrap text-muted-foreground">4 of 7</span>
         </div>
       </header>
 
@@ -107,7 +107,7 @@ function Lesson() {
                 <a
                   href={`#part-${index + 1}`}
                   aria-current={index === 0 ? "location" : undefined}
-                  className="flex min-h-9 items-center px-3.5 text-muted-foreground no-underline hover:text-foreground aria-[current]:hold aria-[current]:font-medium"
+                  className="flex min-h-9 items-center rounded-control px-3.5 text-muted-foreground no-underline hover:text-foreground aria-[current]:hold aria-[current]:font-medium"
                 >
                   {part}
                 </a>

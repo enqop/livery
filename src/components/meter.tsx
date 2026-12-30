@@ -5,10 +5,6 @@ import { Progress as BaseProgress } from "@base-ui/react/progress";
 import type * as React from "react";
 import { cn } from "../lib/cn.js";
 
-const track =
-  "relative h-2.5 overflow-hidden border-foreground border-x-[length:var(--hold-stem-width)] bg-muted";
-const fill = "h-full transition-[width] duration-(--duration-slow) ease-(--ease-move)";
-
 export interface MeterProps {
   /** What is measured. */
   label: React.ReactNode;
@@ -29,7 +25,7 @@ export interface MeterProps {
 }
 
 /**
- * How full something is right now, between two stems.
+ * How full something is right now.
  *
  * **Use** for amounts that go up and down: disk space, connections, an error budget. Set
  * `limit` when there is a point at which someone should act.
@@ -59,16 +55,14 @@ export function Meter({
     >
       <BaseMeter.Label className={cn("type-small", hideLabel && "sr-only")}>{label}</BaseMeter.Label>
       <BaseMeter.Value
-        className={cn(
-          "type-small font-medium tabular-nums",
-          trouble && "text-destructive-text",
-          hideLabel && "sr-only",
-        )}
+        className={cn("type-small font-medium", trouble && "text-destructive-text", hideLabel && "sr-only")}
       >
         {() => text}
       </BaseMeter.Value>
-      <BaseMeter.Track className={cn(track, "col-span-2")}>
-        <BaseMeter.Indicator className={cn(fill, trouble ? "bg-destructive" : "bg-signal")} />
+      <BaseMeter.Track className={"gauge col-span-2"}>
+        <BaseMeter.Indicator
+          className={cn("gauge-fill", trouble && "[--gauge-tip:transparent] [--gauge:var(--destructive)]")}
+        />
         {limit !== undefined && (
           <span
             aria-hidden
@@ -111,12 +105,12 @@ export function Progress({ label, value, max = 100, format, hideLabel, className
       className={cn("grid grid-cols-[1fr_auto] gap-x-4 gap-y-2", className)}
     >
       <BaseProgress.Label className={cn("type-small", hideLabel && "sr-only")}>{label}</BaseProgress.Label>
-      <BaseProgress.Value className={cn("type-small font-medium tabular-nums", hideLabel && "sr-only")}>
+      <BaseProgress.Value className={cn("type-small font-medium", hideLabel && "sr-only")}>
         {() => text}
       </BaseProgress.Value>
-      <BaseProgress.Track className={cn(track, "col-span-2")}>
+      <BaseProgress.Track className={"gauge col-span-2"}>
         <BaseProgress.Indicator
-          className={cn(fill, "bg-signal data-indeterminate:w-1/3! data-indeterminate:progress-roam")}
+          className={"gauge-fill data-indeterminate:w-1/3! data-indeterminate:progress-roam"}
         />
       </BaseProgress.Track>
     </BaseProgress.Root>

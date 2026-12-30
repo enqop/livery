@@ -86,7 +86,7 @@ export function CommandPalette({
         <Dialog.Backdrop className={backdrop} />
         <Dialog.Popup
           aria-label="Command palette"
-          className="surface fixed inset-x-3 top-[max(0.75rem,14dvh)] z-50 mx-auto flex max-h-[min(30rem,72dvh)] max-w-150 flex-col overflow-hidden bg-popover shadow-overlay outline-none transition-[opacity,translate] duration-(--duration-base) ease-(--ease-move) data-ending-style:opacity-0 data-starting-style:-translate-y-2 data-starting-style:opacity-0"
+          className="surface fixed inset-x-3 top-[max(0.75rem,14dvh)] z-50 mx-auto flex max-h-[min(30rem,72dvh)] max-w-150 flex-col overflow-hidden frosted bg-popover shadow-overlay outline-none transition-[opacity,translate] duration-(--duration-base) ease-(--ease-move) data-ending-style:opacity-0 data-starting-style:-translate-y-2 data-starting-style:opacity-0"
         >
           <Autocomplete.Root
             inline
@@ -101,7 +101,7 @@ export function CommandPalette({
               <Autocomplete.Input
                 aria-label={placeholder}
                 placeholder={placeholder}
-                className="h-full min-w-0 flex-1 bg-transparent text-[1.0625rem] shadow-none! outline-none placeholder:text-muted-foreground"
+                className="h-full min-w-0 flex-1 bg-transparent text-base shadow-none! outline-none placeholder:text-muted-foreground"
               />
               <Kbd keys="esc" />
             </div>
@@ -123,10 +123,7 @@ export function CommandPalette({
                           change(false);
                           item.onSelect();
                         }}
-                        className={cn(
-                          itemRow,
-                          "group/item min-h-10 data-highlighted:hold data-highlighted:rounded-none",
-                        )}
+                        className={cn(itemRow, "group/item min-h-10 data-highlighted:hold")}
                       >
                         {item.icon}
                         <span className="min-w-0 flex-1 truncate">{item.label}</span>

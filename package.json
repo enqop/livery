@@ -33,8 +33,13 @@
       "types": "./dist/theme/index.d.ts",
       "default": "./dist/theme/index.js"
     },
+    "./studio": {
+      "types": "./dist/studio/index.d.ts",
+      "default": "./dist/studio/index.js"
+    },
     "./styles.css": "./dist/styles/index.css",
     "./themes/*.css": "./dist/styles/themes/*.css",
+    "./fonts/*.css": "./dist/styles/fonts/*.css",
     "./package.json": "./package.json"
   },
   "bin": {
@@ -55,6 +60,7 @@
     "dev": "bun scripts/docs.ts && storybook dev -p 6006",
     "build": "tsdown && bun scripts/docs.ts",
     "build:storybook": "bun scripts/docs.ts && storybook build",
+    "themes": "bun scripts/themes.ts && biome check --write src/styles/themes",
     "check": "biome check . && tsc && bun dist/cli/index.js check stories",
     "fix": "biome check --write .",
     "test": "bun test",

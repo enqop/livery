@@ -1,7 +1,7 @@
 /* ---- Type. Each one is a complete style: family, size, weight, leading. ---- */
 @utility type-display {
   font-family: var(--font-display);
-  font-size: calc(clamp(2.75rem, 1.7rem + 4.4vw, 5rem) * var(--display-scale));
+  font-size: var(--size-display);
   font-weight: var(--display-weight);
   font-stretch: var(--display-stretch);
   letter-spacing: var(--display-tracking);
@@ -10,66 +10,66 @@
 }
 @utility type-title {
   font-family: var(--font-display);
-  font-size: calc(clamp(1.875rem, 1.45rem + 1.7vw, 2.75rem) * var(--display-scale));
+  font-size: var(--size-title);
   font-weight: var(--display-weight);
   font-stretch: var(--display-stretch);
-  letter-spacing: var(--display-tracking);
-  line-height: calc(var(--display-leading) + 0.05);
+  letter-spacing: calc(var(--display-tracking) * 0.9);
+  line-height: calc(var(--display-leading) + 0.06);
   text-wrap: balance;
 }
 @utility type-heading {
   font-family: var(--font-display);
-  font-size: calc(1.5rem * var(--display-scale));
+  font-size: var(--size-heading);
   font-weight: var(--display-weight);
   font-stretch: var(--display-stretch);
-  letter-spacing: calc(var(--display-tracking) * 0.75);
-  line-height: 1.2;
+  letter-spacing: calc(var(--display-tracking) * 0.65);
+  line-height: 1.22;
   text-wrap: balance;
 }
 @utility type-subheading {
   font-family: var(--font-display);
-  font-size: calc(1.125rem * var(--display-scale));
+  font-size: var(--size-subheading);
   font-weight: var(--display-weight);
   font-stretch: var(--display-stretch);
-  letter-spacing: calc(var(--display-tracking) * 0.5);
-  line-height: 1.3;
+  letter-spacing: calc(var(--display-tracking) * 0.4);
+  line-height: 1.35;
 }
 @utility type-lead {
-  font-size: clamp(1.125rem, 1.06rem + 0.3vw, 1.3125rem);
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
   line-height: 1.5;
   text-wrap: pretty;
 }
 @utility type-body {
-  font-size: 1rem;
+  font-size: calc(var(--ui-text) + 0.0625rem);
   line-height: 1.6;
   text-wrap: pretty;
 }
 @utility type-small {
-  font-size: 0.875rem;
+  font-size: max(0.8125rem, calc(var(--ui-text) - 0.0625rem));
   line-height: 1.5;
 }
 @utility type-label {
-  font-size: 0.9375rem;
+  font-size: var(--ui-text);
   font-weight: var(--label-weight);
   line-height: 1.35;
 }
 @utility type-caption {
-  font-size: 0.8125rem;
+  font-size: max(0.75rem, calc(var(--ui-text) - 0.09375rem));
   line-height: 1.45;
 }
 @utility type-figure {
   font-family: var(--font-display);
-  font-size: calc(2.25rem * var(--display-scale));
+  font-size: var(--size-figure);
   font-weight: var(--display-weight);
   font-stretch: var(--display-stretch);
-  font-variant-numeric: tabular-nums;
   letter-spacing: var(--display-tracking);
   line-height: 1;
 }
 
 /* ---- The hold ----
-   Marks the current thing: the signal colour held between two stems.
-   `hold` is always on; put it behind a state, e.g. `aria-[current]:hold`. */
+   Marks the current thing: a fill held between two stems. `hold` is always on; put it
+   behind a state, e.g. `aria-[current]:hold`. Give a list of them `hold-list` as well,
+   and there is one hold that slides from item to item, in browsers that can. */
 @utility hold {
   position: relative;
   isolation: isolate;
@@ -78,39 +78,93 @@
   &::after {
     content: "";
     position: absolute;
+    inset: 0;
     pointer-events: none;
-    corner-shape: round;
   }
   &::before {
-    inset: 0;
     z-index: -1;
-    border-radius: var(--hold-radius);
+    border-radius: var(--hold-radius, inherit);
     background: var(--hold);
   }
   &::after {
-    inset-inline: 0;
-    top: 50%;
-    height: var(--hold-stem-height);
-    translate: 0 -50%;
     --stem: linear-gradient(var(--hold-stem), var(--hold-stem)) no-repeat;
     background:
-      var(--stem) left / var(--hold-stem-width) 100%,
-      var(--stem) right / var(--hold-stem-width) 100%;
+      var(--stem) left / var(--hold-stem-width) var(--hold-stem-height),
+      var(--stem) right / var(--hold-stem-width) var(--hold-stem-height);
+    filter: var(--hold-glow);
+  }
+  .hold-list & {
+    @supports (anchor-scope: --held) {
+      isolation: auto;
+      anchor-name: --held;
+      &::before,
+      &::after {
+        content: none;
+      }
+    }
+  }
+}
+.hold-list {
+  @supports (anchor-scope: --held) {
+    position: relative;
+    isolation: isolate;
+    anchor-scope: --held;
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      position-anchor: --held;
+      inset: anchor(top) anchor(right) anchor(bottom) anchor(left);
+      pointer-events: none;
+      transition: inset var(--duration-slow) var(--ease-settle);
+    }
+    &::before {
+      z-index: -1;
+      border-radius: var(--hold-radius, var(--hold-fit, var(--control-radius)));
+      background: var(--hold);
+    }
+    &::after {
+      --stem: linear-gradient(var(--hold-stem), var(--hold-stem)) no-repeat;
+      background:
+        var(--stem) left / var(--hold-stem-width) var(--hold-stem-height),
+        var(--stem) right / var(--hold-stem-width) var(--hold-stem-height);
+      filter: var(--hold-glow);
+    }
   }
 }
 
-/* The fill of a tab. The sliding indicator covers it, but needs JavaScript to know
-   where to go: this one is there from the first paint and waits for the slide. */
-@utility hold-rest {
-  border-radius: var(--hold-radius);
-  background: linear-gradient(var(--hold), var(--hold)) center / 0 0 no-repeat;
-  transition:
-    color var(--duration-base) var(--ease-move),
-    background-size 0s;
-  &[data-active] {
-    background-size: calc(100% - var(--hold-stem-width) * 2) 100%;
-    transition-delay: 0s, var(--duration-slow);
-  }
+/* ---- Gauge ----
+   The track of a meter or a progress bar, and the part of it that is filled. */
+@utility gauge {
+  position: relative;
+  height: var(--gauge-height);
+  overflow: hidden;
+  border-inline: var(--gauge-end) solid var(--foreground);
+  border-radius: var(--gauge-radius);
+  corner-shape: round;
+  background: color-mix(in oklab, var(--foreground) 12%, transparent);
+}
+@utility gauge-fill {
+  height: 100%;
+  background: linear-gradient(var(--gauge-tip), var(--gauge-tip)) right / 4px 100% no-repeat var(--gauge);
+  transition: width var(--duration-slow) var(--ease-move);
+}
+
+/* ---- What a hand can hold ----
+   `knob` is a white key, such as the one in a switch. `grip` is a ball in the colour of things
+   that can be moved. Both catch a little light, in every theme. */
+@utility knob {
+  background: linear-gradient(oklch(1 0 0), oklch(0.93 0.004 160));
+  box-shadow:
+    0 1px 1px oklch(0.2 0.02 160 / 0.16),
+    0 3px 8px oklch(0.2 0.02 160 / 0.28),
+    inset 0 -1px 1px oklch(0.2 0.02 160 / 0.08);
+}
+@utility grip {
+  background: radial-gradient(circle at 35% 28%, oklch(1 0 0 / 0.32), transparent 60%) var(--grip);
+  box-shadow:
+    0 0 0 3px var(--card),
+    0 3px 8px 1px oklch(0.2 0.02 160 / 0.3);
 }
 
 /* ---- Press ----
@@ -145,8 +199,14 @@
   border-width: var(--border-width);
   border-radius: var(--surface-radius);
   background-color: var(--card);
+  background-image: var(--sheen-surface);
   color: var(--card-foreground);
   box-shadow: var(--depth-surface);
+}
+
+/* Blurs what is behind something that floats, in themes where it shows through. */
+@utility frosted {
+  backdrop-filter: var(--frost);
 }
 
 /* The top of a card. A theme can give it a fill and flip its colours, so that

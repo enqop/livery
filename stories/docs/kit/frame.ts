@@ -11,7 +11,13 @@ export interface Look {
   edge: string;
   muted: string;
   signal: string;
-  onSignal: string;
+  /** The hold, for the page that is open. */
+  hold: string;
+  onHold: string;
+  stem: string;
+  stemWidth: string;
+  stemHeight: string;
+  holdRadius: string;
   fontBase: string;
   fontCode: string;
 }
