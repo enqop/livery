@@ -1,4 +1,4 @@
-import { Sparkline } from "@enqop/ui";
+import { Sparkline } from "@enqop/livery";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 const meta = {

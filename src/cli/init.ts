@@ -1,18 +1,18 @@
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
 
-const START = "<!-- enqop-ui -->";
-const END = "<!-- /enqop-ui -->";
+const START = "<!-- enqop-livery -->";
+const END = "<!-- /enqop-livery -->";
 
 const guide = `${START}
 ## Interface
 
-This project uses Enqop UI (\`@enqop/ui\`) for everything people see.
+This project uses Livery (\`@enqop/livery\`) for everything people see.
 
-- Before you write or change an interface, read \`node_modules/@enqop/ui/docs/index.md\`. It lists every component and says when to use it. Each one has its own page beside it.
+- Before you write or change an interface, read \`node_modules/@enqop/livery/docs/index.md\`. It lists every component and says when to use it. Each one has its own page beside it.
 - Build from components first, then from tokens (\`bg-card\`, \`text-muted-foreground\`, \`type-heading\`, \`rounded-surface\`). Don't write hex colours, Tailwind palette colours or \`dark:\` colours.
 - The signal colour marks what is current, selected or live. Don't use it for decoration.
-- When you are done, run \`npx enqop-ui check\` and fix what it finds.
+- When you are done, run \`npx enqop-livery check\` and fix what it finds.
 ${END}`;
 
 export interface Change {
@@ -46,7 +46,7 @@ export function init(
   const theme = options.theme;
   if (theme && !themes.includes(theme)) {
     throw new Error(
-      `There is no theme "${theme}". Choose ${themes.join(", ")}, or make one with \`enqop-ui theme\`.`,
+      `There is no theme "${theme}". Choose ${themes.join(", ")}, or make one with \`enqop-livery theme\`.`,
     );
   }
 
@@ -59,13 +59,13 @@ export function init(
     );
   }
   const wanted = [
-    "@enqop/ui/styles.css",
-    ...(theme && theme !== "enqop" ? [`@enqop/ui/themes/${theme}.css`] : []),
+    "@enqop/livery/styles.css",
+    ...(theme && theme !== "enqop" ? [`@enqop/livery/themes/${theme}.css`] : []),
   ];
   let source = readFileSync(css, "utf8");
   for (const path of wanted.filter((path) => !source.includes(path))) {
     const imports = [...source.matchAll(/@import\s+[^;]+;/g)];
-    const after = imports.findLast((match) => /tailwindcss|@enqop\/ui/.test(match[0])) ?? imports.at(-1);
+    const after = imports.findLast((match) => /tailwindcss|@enqop\/livery/.test(match[0])) ?? imports.at(-1);
     const at = (after?.index ?? 0) + (after?.[0].length ?? 0);
     source = `${source.slice(0, at)}\n@import "${path}";${source.slice(at)}`;
   }
@@ -78,7 +78,7 @@ export function init(
     const after = block.test(before)
       ? before.replace(block, () => guide)
       : `${before.trimEnd()}\n\n${guide}\n`.trimStart();
-    write(agents, after, "tells coding agents how to use Enqop UI");
+    write(agents, after, "tells coding agents how to use Livery");
 
     const claude = join(root, "CLAUDE.md");
     const notes = existsSync(claude) ? readFileSync(claude, "utf8") : "";

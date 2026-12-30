@@ -91,7 +91,7 @@ export function TakeHome({ recipe, file }: TakeHomeProps) {
       </button>
       <button
         type="button"
-        onClick={() => copy("command", `npx enqop-ui theme ${toCode(recipe)} --out ${path}`)}
+        onClick={() => copy("command", `npx enqop-livery theme ${toCode(recipe)} --out ${path}`)}
       >
         <Command />
         <b>Copy the command</b>
@@ -108,7 +108,7 @@ export function TakeHome({ recipe, file }: TakeHomeProps) {
         {done("link")}
       </button>
       <p>
-        Then import the file after <code>@enqop/ui/styles.css</code> and write{" "}
+        Then import the file after <code>@enqop/livery/styles.css</code> and write{" "}
         <code>data-theme="{recipe.name}"</code> on <code>&lt;html&gt;</code>.
       </p>
       <span role="status" className="enqop-hidden">

@@ -1,4 +1,4 @@
-import { Button, Steps } from "@enqop/ui";
+import { Button, Steps } from "@enqop/livery";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import * as React from "react";
 import { expect } from "storybook/test";

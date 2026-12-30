@@ -10,7 +10,7 @@ import {
   LineChart,
   Meter,
   Timeline,
-} from "@enqop/ui";
+} from "@enqop/livery";
 import { RotateCcw, RotateCw } from "lucide-react";
 import * as React from "react";
 

@@ -1,18 +1,18 @@
 ---
 
-name: enqop-interface
-description: Builds and changes user interfaces with Enqop UI (@enqop/ui). Use for any page, screen, form, dialog, dashboard, landing page or component in a project that has @enqop/ui installed, and when asked to make an interface look better or fit the design system.
+name: livery-interface
+description: Builds and changes user interfaces with Livery (@enqop/livery). Use for any page, screen, form, dialog, dashboard, landing page or component in a project that has @enqop/livery installed, and when asked to make an interface look better or fit the design system.
 ---
 
-# Build an interface with Enqop UI
+# Build an interface with Livery
 
 The goal is a page that a careful designer would sign: clear about its one purpose, made of the system's own parts, and finished in every state.
 
 ## Before you write markup
 
-1. Read `node_modules/@enqop/ui/docs/index.md`. It lists every component with one line on when to use it.
-2. Read `node_modules/@enqop/ui/docs/patterns.md` for the frame, the form and the list you are about to make.
-3. Read the page of each component you will use, in `node_modules/@enqop/ui/docs/components/`. Props and rules are there. Don't guess them from other libraries: the names look like shadcn/ui, but many parts take data, such as `items`, instead of children.
+1. Read `node_modules/@enqop/livery/docs/index.md`. It lists every component with one line on when to use it.
+2. Read `node_modules/@enqop/livery/docs/patterns.md` for the frame, the form and the list you are about to make.
+3. Read the page of each component you will use, in `node_modules/@enqop/livery/docs/components/`. Props and rules are there. Don't guess them from other libraries: the names look like shadcn/ui, but many parts take data, such as `items`, instead of children.
 4. Answer in one sentence: what does someone come to this page to do? That thing gets the most room, the first place and the one `default` button.
 
 ## While you build
@@ -33,7 +33,7 @@ Loading, empty, failed, one item, very many items, a very long name. Decide each
 
 ## Before you say it is done
 
-1. Run `npx enqop-ui check` on the files you changed and fix what it finds. Use `enqop-allow` only with a reason you would defend.
+1. Run `npx enqop-livery check` on the files you changed and fix what it finds. Use `livery-allow` only with a reason you would defend.
 2. Look at it, if you can run a browser: at 390 pixels wide and at 1280, in light and in dark. Nothing scrolls sideways, nothing is cut off.
 3. Use it with only the keyboard: every control can be reached, the focus is visible, Escape closes what opened.
 4. Take away one thing that isn't needed.

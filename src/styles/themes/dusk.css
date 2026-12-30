@@ -7,7 +7,7 @@
 @layer theme {
   @supports (color: light-dark(white, black)) {
     [data-theme="dusk"] {
-      /* This theme in one word. The studio and `enqop-ui theme` open it */
+      /* This theme in one word. The studio and `enqop-livery theme` open it */
       --recipe: "dusk.sffb08d.p4a3fd0.t75.y74.n42.c45.msoft.l45.r100.oloud.fjost.xatkinson-hyperlegible-next.a60.d72.q62";
 
       /* Colour: light-dark(light, dark) */

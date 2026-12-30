@@ -38,9 +38,9 @@ export default {
       ...config.resolve,
       alias: {
         ...config.resolve?.alias,
-        "@enqop/ui/theme": new URL("../src/theme/index.ts", import.meta.url).pathname,
-        "@enqop/ui/studio": new URL("../src/studio/index.ts", import.meta.url).pathname,
-        "@enqop/ui": new URL("../src/index.ts", import.meta.url).pathname,
+        "@enqop/livery/theme": new URL("../src/theme/index.ts", import.meta.url).pathname,
+        "@enqop/livery/studio": new URL("../src/studio/index.ts", import.meta.url).pathname,
+        "@enqop/livery": new URL("../src/index.ts", import.meta.url).pathname,
       },
     };
     return config;

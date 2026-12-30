@@ -20,19 +20,19 @@ import {
 import { init } from "./init.js";
 import { checkFile, rules } from "./rules.js";
 
-const help = `enqop-ui: set up, theme and check a project that uses @enqop/ui
+const help = `enqop-livery: set up, theme and check a project that uses @enqop/livery
 
-  enqop-ui init [--theme dusk] [--no-agents]
+  enqop-livery init [--theme dusk] [--no-agents]
       Adds the CSS import, a section in AGENTS.md and the skills for coding agents.
 
-  enqop-ui docs [component]
-      Prints the list of components, or the page of one: enqop-ui docs button
+  enqop-livery docs [component]
+      Prints the list of components, or the page of one: enqop-livery docs button
 
-  enqop-ui theme <name> --signal "#ffb238" [settings]     a new theme
-  enqop-ui theme <name> --from relay [settings]           one of ours, changed
-  enqop-ui theme <code or link> [settings]                what the theme studio copied
-  enqop-ui theme <file.css> [settings]                    changes a theme you have
-  enqop-ui theme <name> --surprise                        one by chance, that belongs together
+  enqop-livery theme <name> --signal "#ffb238" [settings]     a new theme
+  enqop-livery theme <name> --from relay [settings]           one of ours, changed
+  enqop-livery theme <code or link> [settings]                what the theme studio copied
+  enqop-livery theme <file.css> [settings]                    changes a theme you have
+  enqop-livery theme <name> --surprise                        one by chance, that belongs together
       Writes a whole theme that is readable in light and in dark.
       --out <file>        default: <name>.css
       --force             writes over a file that is there
@@ -51,10 +51,10 @@ const help = `enqop-ui: set up, theme and check a project that uses @enqop/ui
                 --scale  0 to 1    --weight, --width
       Pace      --density, --motion                 0 to 1
 
-  enqop-ui check [paths] [--json]
+  enqop-livery check [paths] [--json]
       Finds code that goes around the design system, and themes that can't be read.
       Exits with 1 when it finds something. To keep a line, write a comment above it:
-      enqop-allow <rule>: <reason>
+      livery-allow <rule>: <reason>
 `;
 
 const packageRoot = join(dirname(fileURLToPath(import.meta.url)), "../..");
@@ -75,7 +75,7 @@ function docs(name?: string) {
   const page =
     pages.find((page) => plain(page) === wanted) ??
     pages.find((page) => new RegExp(`^## ${wanted}$`, "im").test(read(join(folder, page))));
-  if (!page) fail(`There is no page for "${name}". Run \`enqop-ui docs\` for the list.`);
+  if (!page) fail(`There is no page for "${name}". Run \`enqop-livery docs\` for the list.`);
   console.log(read(join(folder, page)));
 }
 
@@ -85,7 +85,8 @@ type Look = Partial<Record<Exclude<keyof Recipe, "name">, string | number | unde
 function open(file: string) {
   const css = read(file);
   const code = readTokens(css, () => true).recipe?.replace(/^["']|["']$/g, "");
-  if (!code) fail(`${file} doesn't say how it was made. Only files from enqop-ui can be changed this way.`);
+  if (!code)
+    fail(`${file} doesn't say how it was made. Only files from enqop-livery can be changed this way.`);
   const recipe = fromCode(code);
   const plain = (text: string) => text.replace(/\s+/g, "");
   return { recipe, touched: plain(css) !== plain(createTheme(recipe)) };
@@ -117,7 +118,7 @@ function theme(
     const base = surprise ? invent() : from ? recipes[from as ShippedTheme] : undefined;
     if (base || given.signal) start = { ...base, ...(given as Partial<Recipe>), name: what } as Recipe;
   }
-  if (!start) fail('A theme needs a name and one colour: enqop-ui theme moss --signal "#ffb238"');
+  if (!start) fail('A theme needs a name and one colour: enqop-livery theme moss --signal "#ffb238"');
 
   const recipe = { ...start, ...(given as Partial<Recipe>) };
   const css = createTheme(recipe);
@@ -131,7 +132,7 @@ function theme(
     defaults(),
   ))
     console.log(`  ${message}`);
-  console.log(`Import it after @enqop/ui/styles.css and put data-theme="${recipe.name}" on <html>.`);
+  console.log(`Import it after @enqop/livery/styles.css and put data-theme="${recipe.name}" on <html>.`);
 }
 
 function check(paths: string[], json: boolean) {
@@ -225,7 +226,7 @@ try {
       console.log(`${styleText("green", "Changed")} ${file} ${styleText("dim", what)}`);
     if (changes.length === 0) console.log("Everything is in place already.");
     if (themeName && themeName !== "enqop") console.log(`Now put data-theme="${themeName}" on <html>.`);
-    if (agents) console.log("Agents find the component docs in node_modules/@enqop/ui/docs/index.md.");
+    if (agents) console.log("Agents find the component docs in node_modules/@enqop/livery/docs/index.md.");
   } else fail(`There is no command "${command}".\n\n${help}`);
 } catch (error) {
   fail((error as Error).message);

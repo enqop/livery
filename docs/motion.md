@@ -48,7 +48,7 @@ These components move by themselves:
 `withTransition` changes the page and lets the browser draw what lies between. Give the same `viewTransitionName` to an element before and after, and it travels from one place to the other.
 
 ```tsx
-import { withTransition } from "@enqop/ui";
+import { withTransition } from "@enqop/livery";
 
 <Card style={{ viewTransitionName: open ? undefined : "cover" }}>
   <Button onClick={() => withTransition(() => setOpen(true))}>Open the album</Button>

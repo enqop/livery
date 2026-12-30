@@ -1,4 +1,4 @@
-import { Dial } from "@enqop/ui";
+import { Dial } from "@enqop/livery";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import * as React from "react";
 import { expect, fireEvent } from "storybook/test";

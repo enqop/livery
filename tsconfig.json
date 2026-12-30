@@ -15,9 +15,9 @@
     "skipLibCheck": true,
     "noEmit": true,
     "paths": {
-      "@enqop/ui": ["./src/index.ts"],
-      "@enqop/ui/theme": ["./src/theme/index.ts"],
-      "@enqop/ui/studio": ["./src/studio/index.ts"]
+      "@enqop/livery": ["./src/index.ts"],
+      "@enqop/livery/theme": ["./src/theme/index.ts"],
+      "@enqop/livery/studio": ["./src/studio/index.ts"]
     }
   },
   "include": ["src", "stories", "scripts", "test", ".storybook", "*.ts"]

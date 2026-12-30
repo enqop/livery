@@ -1,4 +1,4 @@
-import { Button, Toaster, toast } from "@enqop/ui";
+import { Button, Toaster, toast } from "@enqop/livery";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, screen, waitFor } from "storybook/test";
 

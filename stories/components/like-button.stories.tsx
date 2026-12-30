@@ -1,4 +1,4 @@
-import { LikeButton } from "@enqop/ui";
+import { LikeButton } from "@enqop/livery";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Bookmark, Star } from "lucide-react";
 import { expect } from "storybook/test";

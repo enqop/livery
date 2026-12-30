@@ -8,7 +8,7 @@ One choice from a long list, found by typing.
 commands use `CommandPalette`.
 
 ```tsx
-import { Combobox, MultiCombobox } from "@enqop/ui";
+import { Combobox, MultiCombobox } from "@enqop/livery";
 ```
 
 | Prop | Type | |

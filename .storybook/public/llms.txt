@@ -1,83 +1,83 @@
-# Enqop UI
+# Livery
 
-> React components on Base UI and Tailwind CSS 4, with themes that change everything. Install with `bun add @enqop/ui`, then `bunx enqop-ui init`. The same pages ship inside the package in `node_modules/@enqop/ui/docs`.
+> React components on Base UI and Tailwind CSS 4, with themes that change everything. Install with `bun add @enqop/livery`, then `bunx enqop-livery init`. The same pages ship inside the package in `node_modules/@enqop/livery/docs`.
 
 ## Guides
 
-- [Install](https://ui.enqop.com/md/install.md)
-- [Principles](https://ui.enqop.com/md/principles.md)
-- [Patterns](https://ui.enqop.com/md/patterns.md)
-- [Theming](https://ui.enqop.com/md/theming.md)
-- [Motion](https://ui.enqop.com/md/motion.md)
-- [Tokens](https://ui.enqop.com/md/tokens.md)
-- [For coding agents](https://ui.enqop.com/md/agents.md)
+- [Install](https://livery.enqop.com/md/install.md)
+- [Principles](https://livery.enqop.com/md/principles.md)
+- [Patterns](https://livery.enqop.com/md/patterns.md)
+- [Theming](https://livery.enqop.com/md/theming.md)
+- [Motion](https://livery.enqop.com/md/motion.md)
+- [Tokens](https://livery.enqop.com/md/tokens.md)
+- [For coding agents](https://livery.enqop.com/md/agents.md)
 
 ## Components
 
-- [Accordion](https://ui.enqop.com/md/components/accordion.md): Sections that open under their titles.
-- [ActionButton](https://ui.enqop.com/md/components/action-button.md): A button that turns into its own result: it closes to a ring while it works, and opens again with the answer.
-- [AlertDialog](https://ui.enqop.com/md/components/alert-dialog.md): Asks before something that can't be undone. It has to be answered; pressing outside does nothing.
-- [Alert](https://ui.enqop.com/md/components/alert.md): A message that stays on the page until its cause is gone.
-- [AppShell](https://ui.enqop.com/md/components/app-shell.md): The frame of a tool: navigation at the side, work in the middle. On a phone the navigation moves into a sheet.
-- [Avatar](https://ui.enqop.com/md/components/avatar.md): A person's picture, or their initials.
-- [Badge](https://ui.enqop.com/md/components/badge.md): A short status or category beside the thing it describes.
-- [BlockChart](https://ui.enqop.com/md/components/block-chart.md): Numbers in two directions as blocks that stand on a floor. The value under the pointer or the arrow keys is written above it.
-- [Breadcrumb](https://ui.enqop.com/md/components/breadcrumb.md): Where this page sits, with a way back to each level above it.
-- [Button](https://ui.enqop.com/md/components/button.md): Does something on this page.
-- [Card](https://ui.enqop.com/md/components/card.md): A surface for one subject: its title, its content and what can be done with it.
-- [Carousel](https://ui.enqop.com/md/components/carousel.md): Cards with one in the middle. Drag them, press one at the side, or use the arrow keys.
-- [Checkbox](https://ui.enqop.com/md/components/checkbox.md): One thing that can be on or off, applied when the form is sent.
-- [CodeBlock](https://ui.enqop.com/md/components/code-block.md): Code to read or to copy, with an optional explanation for each line.
-- [Combobox](https://ui.enqop.com/md/components/combobox.md): One choice from a long list, found by typing.
-- [CommandPalette](https://ui.enqop.com/md/components/command-palette.md): Every page and action of the app, found by typing. Opens with ⌘K or Ctrl K.
-- [DescriptionList](https://ui.enqop.com/md/components/description-list.md): The facts about one thing: names on one side, values on the other.
-- [Dial](https://ui.enqop.com/md/components/dial.md): A number on a ring, with the digits in the middle. It can be a gauge or a control.
-- [Dialog](https://ui.enqop.com/md/components/dialog.md): A task or a question on top of the page, which waits until it is answered or closed.
-- [Dock](https://ui.enqop.com/md/components/dock.md): The main places of an app as icons on a floating bar. The current one is held, and the hold slides to the next.
-- [DropdownMenu](https://ui.enqop.com/md/components/dropdown-menu.md): A list of actions behind one button.
-- [Empty](https://ui.enqop.com/md/components/empty.md): What a list or a page shows when it has nothing in it.
-- [Field](https://ui.enqop.com/md/components/field.md): Gives one control its label, its hint and its error, and connects all three for screen readers.
-- [Folder](https://ui.enqop.com/md/components/folder.md): A folder with its papers looking out. They fan out under a pointer, on focus, and when it is pressed.
-- [Glass](https://ui.enqop.com/md/components/glass.md): A pane of glass over a picture. One side of it is dark, so that words on it can always be read. Everything inside uses the dark colours of the theme.
-- [IconButton](https://ui.enqop.com/md/components/icon-button.md): A square button with an icon and no visible text. Its `label` is required.
-- [Input](https://ui.enqop.com/md/components/input.md): One line of text.
-- [Journey](https://ui.enqop.com/md/components/journey.md): How far something is on its way between two places. The traveller follows the curve.
-- [Kbd](https://ui.enqop.com/md/components/kbd.md): A keyboard shortcut, written the way the reader's own keyboard writes it.
-- [Lens](https://ui.enqop.com/md/components/lens.md): A drop of glass that can be moved over a picture. It bends what is behind it, in browsers that can, and is clear glass in the others.
-- [LikeButton](https://ui.enqop.com/md/components/like-button.md): Says "I like this", with a small celebration.
-- [LineChart](https://ui.enqop.com/md/components/line-chart.md): How numbers change over time, with exact values under the pointer or the arrow keys.
-- [EnqopMark](https://ui.enqop.com/md/components/logo.md): The Enqop mark: what is left of "qop" when only the stems of q and p stay, holding the o.
-- [Meter](https://ui.enqop.com/md/components/meter.md): How full something is right now.
-- [Progress](https://ui.enqop.com/md/components/progress.md): How far a task has come.
-- [NumberField](https://ui.enqop.com/md/components/number-field.md): A number that can be typed or changed one step at a time.
-- [Orb](https://ui.enqop.com/md/components/orb.md): A small ball of dots that shows what an agent is doing, with the words beside it. It takes the colour of the text around it.
-- [OtpField](https://ui.enqop.com/md/components/otp-field.md): A short code from an email, a text message or an authenticator app.
-- [PageHeader](https://ui.enqop.com/md/components/page-header.md): The start of a page inside an app: its name, its state and its actions.
-- [Pagination](https://ui.enqop.com/md/components/pagination.md): Moves through a long list one page at a time, and says how long it is.
-- [Popover](https://ui.enqop.com/md/components/popover.md): A small panel tied to the control that opened it.
-- [LinkProvider](https://ui.enqop.com/md/components/provider.md): Makes every link that Enqop UI renders use your router's link component. Without it, links are plain `<a>` elements and navigation reloads the page.
-- [RadioGroup](https://ui.enqop.com/md/components/radio-group.md): One choice from two to five, all visible.
-- [Receipt](https://ui.enqop.com/md/components/receipt.md): What was paid, on paper that comes out of a slot line by line.
-- [RollingNumber](https://ui.enqop.com/md/components/rolling-number.md): A number whose digits roll to their new place when it changes.
-- [Scrubber](https://ui.enqop.com/md/components/scrubber.md): A way through something long: a recording, a day, a history. The bars rise around the handle.
-- [Select](https://ui.enqop.com/md/components/select.md): One choice from a short list, in a popup.
-- [Separator](https://ui.enqop.com/md/components/separator.md): A thin line between two groups.
-- [Sheet](https://ui.enqop.com/md/components/sheet.md): A panel from the edge of the screen, for details or controls that go with the page.
-- [SiteHeader](https://ui.enqop.com/md/components/site-header.md): The bar at the top of a website: the name, the main pages and one or two actions. On a phone the links move into a sheet.
-- [Skeleton](https://ui.enqop.com/md/components/skeleton.md): A quiet placeholder in the shape of content that is still loading.
-- [Slider](https://ui.enqop.com/md/components/slider.md): A number chosen by feel, on a line between two ends.
-- [SortableList](https://ui.enqop.com/md/components/sortable-list.md): Rows that people put in their own order. A row is picked up like a card, and the others make room for it. The handle also works with the arrow keys.
-- [Sparkline](https://ui.enqop.com/md/components/sparkline.md): The shape of a number over time, small enough to sit beside it.
-- [Spinner](https://ui.enqop.com/md/components/spinner.md): A dot travelling between two stems. It takes the size and colour of the text around it.
-- [Stat](https://ui.enqop.com/md/components/stat.md): One number that matters, with its name and its direction.
-- [Steps](https://ui.enqop.com/md/components/steps.md): How far along someone is in a sequence with a known number of steps.
-- [Switch](https://ui.enqop.com/md/components/switch.md): A setting that takes effect the moment it is switched.
-- [Table](https://ui.enqop.com/md/components/table.md): Many records with the same facts, to compare or to scan.
-- [Tabs](https://ui.enqop.com/md/components/tabs.md): Different content in the same place, one panel at a time.
-- [Term](https://ui.enqop.com/md/components/term.md): A word in running text that explains itself when it is pressed.
-- [Textarea](https://ui.enqop.com/md/components/textarea.md): Several lines of text. It grows as people write.
-- [Theme](https://ui.enqop.com/md/components/theme.md): Shows one part of a page in another theme. Popups opened inside it stay in that theme.
-- [Timeline](https://ui.enqop.com/md/components/timeline.md): What happened, in order, with the time of each event.
-- [Toaster](https://ui.enqop.com/md/components/toast.md): Where toasts appear. Render it once, near the root of the app.
-- [ToggleGroup](https://ui.enqop.com/md/components/toggle-group.md): One choice from two to five short options, in one row. It takes effect right away.
-- [Tooltip](https://ui.enqop.com/md/components/tooltip.md): Names a control when someone hovers or focuses it.
+- [Accordion](https://livery.enqop.com/md/components/accordion.md): Sections that open under their titles.
+- [ActionButton](https://livery.enqop.com/md/components/action-button.md): A button that turns into its own result: it closes to a ring while it works, and opens again with the answer.
+- [AlertDialog](https://livery.enqop.com/md/components/alert-dialog.md): Asks before something that can't be undone. It has to be answered; pressing outside does nothing.
+- [Alert](https://livery.enqop.com/md/components/alert.md): A message that stays on the page until its cause is gone.
+- [AppShell](https://livery.enqop.com/md/components/app-shell.md): The frame of a tool: navigation at the side, work in the middle. On a phone the navigation moves into a sheet.
+- [Avatar](https://livery.enqop.com/md/components/avatar.md): A person's picture, or their initials.
+- [Badge](https://livery.enqop.com/md/components/badge.md): A short status or category beside the thing it describes.
+- [BlockChart](https://livery.enqop.com/md/components/block-chart.md): Numbers in two directions as blocks that stand on a floor. The value under the pointer or the arrow keys is written above it.
+- [Breadcrumb](https://livery.enqop.com/md/components/breadcrumb.md): Where this page sits, with a way back to each level above it.
+- [Button](https://livery.enqop.com/md/components/button.md): Does something on this page.
+- [Card](https://livery.enqop.com/md/components/card.md): A surface for one subject: its title, its content and what can be done with it.
+- [Carousel](https://livery.enqop.com/md/components/carousel.md): Cards with one in the middle. Drag them, press one at the side, or use the arrow keys.
+- [Checkbox](https://livery.enqop.com/md/components/checkbox.md): One thing that can be on or off, applied when the form is sent.
+- [CodeBlock](https://livery.enqop.com/md/components/code-block.md): Code to read or to copy, with an optional explanation for each line.
+- [Combobox](https://livery.enqop.com/md/components/combobox.md): One choice from a long list, found by typing.
+- [CommandPalette](https://livery.enqop.com/md/components/command-palette.md): Every page and action of the app, found by typing. Opens with ⌘K or Ctrl K.
+- [DescriptionList](https://livery.enqop.com/md/components/description-list.md): The facts about one thing: names on one side, values on the other.
+- [Dial](https://livery.enqop.com/md/components/dial.md): A number on a ring, with the digits in the middle. It can be a gauge or a control.
+- [Dialog](https://livery.enqop.com/md/components/dialog.md): A task or a question on top of the page, which waits until it is answered or closed.
+- [Dock](https://livery.enqop.com/md/components/dock.md): The main places of an app as icons on a floating bar. The current one is held, and the hold slides to the next.
+- [DropdownMenu](https://livery.enqop.com/md/components/dropdown-menu.md): A list of actions behind one button.
+- [Empty](https://livery.enqop.com/md/components/empty.md): What a list or a page shows when it has nothing in it.
+- [Field](https://livery.enqop.com/md/components/field.md): Gives one control its label, its hint and its error, and connects all three for screen readers.
+- [Folder](https://livery.enqop.com/md/components/folder.md): A folder with its papers looking out. They fan out under a pointer, on focus, and when it is pressed.
+- [Glass](https://livery.enqop.com/md/components/glass.md): A pane of glass over a picture. One side of it is dark, so that words on it can always be read. Everything inside uses the dark colours of the theme.
+- [IconButton](https://livery.enqop.com/md/components/icon-button.md): A square button with an icon and no visible text. Its `label` is required.
+- [Input](https://livery.enqop.com/md/components/input.md): One line of text.
+- [Journey](https://livery.enqop.com/md/components/journey.md): How far something is on its way between two places. The traveller follows the curve.
+- [Kbd](https://livery.enqop.com/md/components/kbd.md): A keyboard shortcut, written the way the reader's own keyboard writes it.
+- [Lens](https://livery.enqop.com/md/components/lens.md): A drop of glass that can be moved over a picture. It bends what is behind it, in browsers that can, and is clear glass in the others.
+- [LikeButton](https://livery.enqop.com/md/components/like-button.md): Says "I like this", with a small celebration.
+- [LineChart](https://livery.enqop.com/md/components/line-chart.md): How numbers change over time, with exact values under the pointer or the arrow keys.
+- [EnqopMark](https://livery.enqop.com/md/components/logo.md): The Enqop mark: what is left of "qop" when only the stems of q and p stay, holding the o.
+- [Meter](https://livery.enqop.com/md/components/meter.md): How full something is right now.
+- [Progress](https://livery.enqop.com/md/components/progress.md): How far a task has come.
+- [NumberField](https://livery.enqop.com/md/components/number-field.md): A number that can be typed or changed one step at a time.
+- [Orb](https://livery.enqop.com/md/components/orb.md): A small ball of dots that shows what an agent is doing, with the words beside it. It takes the colour of the text around it.
+- [OtpField](https://livery.enqop.com/md/components/otp-field.md): A short code from an email, a text message or an authenticator app.
+- [PageHeader](https://livery.enqop.com/md/components/page-header.md): The start of a page inside an app: its name, its state and its actions.
+- [Pagination](https://livery.enqop.com/md/components/pagination.md): Moves through a long list one page at a time, and says how long it is.
+- [Popover](https://livery.enqop.com/md/components/popover.md): A small panel tied to the control that opened it.
+- [LinkProvider](https://livery.enqop.com/md/components/provider.md): Makes every link that Livery renders use your router's link component. Without it, links are plain `<a>` elements and navigation reloads the page.
+- [RadioGroup](https://livery.enqop.com/md/components/radio-group.md): One choice from two to five, all visible.
+- [Receipt](https://livery.enqop.com/md/components/receipt.md): What was paid, on paper that comes out of a slot line by line.
+- [RollingNumber](https://livery.enqop.com/md/components/rolling-number.md): A number whose digits roll to their new place when it changes.
+- [Scrubber](https://livery.enqop.com/md/components/scrubber.md): A way through something long: a recording, a day, a history. The bars rise around the handle.
+- [Select](https://livery.enqop.com/md/components/select.md): One choice from a short list, in a popup.
+- [Separator](https://livery.enqop.com/md/components/separator.md): A thin line between two groups.
+- [Sheet](https://livery.enqop.com/md/components/sheet.md): A panel from the edge of the screen, for details or controls that go with the page.
+- [SiteHeader](https://livery.enqop.com/md/components/site-header.md): The bar at the top of a website: the name, the main pages and one or two actions. On a phone the links move into a sheet.
+- [Skeleton](https://livery.enqop.com/md/components/skeleton.md): A quiet placeholder in the shape of content that is still loading.
+- [Slider](https://livery.enqop.com/md/components/slider.md): A number chosen by feel, on a line between two ends.
+- [SortableList](https://livery.enqop.com/md/components/sortable-list.md): Rows that people put in their own order. A row is picked up like a card, and the others make room for it. The handle also works with the arrow keys.
+- [Sparkline](https://livery.enqop.com/md/components/sparkline.md): The shape of a number over time, small enough to sit beside it.
+- [Spinner](https://livery.enqop.com/md/components/spinner.md): A dot travelling between two stems. It takes the size and colour of the text around it.
+- [Stat](https://livery.enqop.com/md/components/stat.md): One number that matters, with its name and its direction.
+- [Steps](https://livery.enqop.com/md/components/steps.md): How far along someone is in a sequence with a known number of steps.
+- [Switch](https://livery.enqop.com/md/components/switch.md): A setting that takes effect the moment it is switched.
+- [Table](https://livery.enqop.com/md/components/table.md): Many records with the same facts, to compare or to scan.
+- [Tabs](https://livery.enqop.com/md/components/tabs.md): Different content in the same place, one panel at a time.
+- [Term](https://livery.enqop.com/md/components/term.md): A word in running text that explains itself when it is pressed.
+- [Textarea](https://livery.enqop.com/md/components/textarea.md): Several lines of text. It grows as people write.
+- [Theme](https://livery.enqop.com/md/components/theme.md): Shows one part of a page in another theme. Popups opened inside it stay in that theme.
+- [Timeline](https://livery.enqop.com/md/components/timeline.md): What happened, in order, with the time of each event.
+- [Toaster](https://livery.enqop.com/md/components/toast.md): Where toasts appear. Render it once, near the root of the app.
+- [ToggleGroup](https://livery.enqop.com/md/components/toggle-group.md): One choice from two to five short options, in one row. It takes effect right away.
+- [Tooltip](https://livery.enqop.com/md/components/tooltip.md): Names a control when someone hovers or focuses it.

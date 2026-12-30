@@ -8,7 +8,7 @@ The shape of a number over time, small enough to sit beside it.
 colours `chart-1` to `chart-5`.
 
 ```tsx
-import { Sparkline } from "@enqop/ui";
+import { Sparkline } from "@enqop/livery";
 ```
 
 | Prop | Type | |

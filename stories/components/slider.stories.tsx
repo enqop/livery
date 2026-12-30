@@ -1,4 +1,4 @@
-import { Slider } from "@enqop/ui";
+import { Slider } from "@enqop/livery";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import * as React from "react";
 import { expect } from "storybook/test";

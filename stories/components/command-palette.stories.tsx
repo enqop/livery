@@ -1,4 +1,4 @@
-import { Button, CommandPalette, Kbd } from "@enqop/ui";
+import { Button, CommandPalette, Kbd } from "@enqop/livery";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Activity, BookOpen, FilePlus2, House, LogOut, Moon, Rocket, Search, Settings } from "lucide-react";
 import * as React from "react";

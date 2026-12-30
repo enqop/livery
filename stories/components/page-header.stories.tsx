@@ -1,4 +1,4 @@
-import { Badge, Button, PageHeader } from "@enqop/ui";
+import { Badge, Button, PageHeader } from "@enqop/livery";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 const meta = {

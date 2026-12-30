@@ -1,4 +1,4 @@
-import { Button, cn, ToggleGroup } from "@enqop/ui";
+import { Button, cn, ToggleGroup } from "@enqop/livery";
 import { Laptop, Server, Store } from "lucide-react";
 import * as React from "react";
 

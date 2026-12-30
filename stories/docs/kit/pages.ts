@@ -24,7 +24,7 @@ export interface ComponentPage {
 function read(file: string, source: string): ComponentPage {
   const [, name = "", rest = ""] = /^# (.+)\n\n([\s\S]*)$/.exec(source) ?? [];
   const [about = ""] = rest.split(/```tsx\nimport /);
-  const names = /import \{ (.+) \} from "@enqop\/ui"/.exec(source)?.[1]?.split(", ") ?? [];
+  const names = /import \{ (.+) \} from "@enqop\/livery"/.exec(source)?.[1]?.split(", ") ?? [];
   const blocks = about.trim().split(/\n\n(?=\*\*|```|[A-Z])/);
   const starting = (word: string) => blocks.find((block) => block.startsWith(`**${word}**`));
   const use = starting("Use");

@@ -13,7 +13,7 @@ import {
   DropdownMenuSub,
   DropdownMenuTrigger,
   IconButton,
-} from "@enqop/ui";
+} from "@enqop/livery";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import {
   ChevronDown,

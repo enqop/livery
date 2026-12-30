@@ -6,7 +6,7 @@ A keyboard shortcut, written the way the reader's own keyboard writes it.
 them is up to you.
 
 ```tsx
-import { Kbd, useIsMac } from "@enqop/ui";
+import { Kbd, useIsMac } from "@enqop/livery";
 ```
 
 | Prop | Type | |

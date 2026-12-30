@@ -20,7 +20,7 @@ A surface for one subject: its title, its content and what can be done with it.
 heading group things too.
 
 ```tsx
-import { Card, CardHeader, CardTitle, CardDescription, CardAction, CardContent, CardFooter } from "@enqop/ui";
+import { Card, CardHeader, CardTitle, CardDescription, CardAction, CardContent, CardFooter } from "@enqop/livery";
 ```
 
 ## CardHeader

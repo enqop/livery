@@ -1,4 +1,4 @@
-import { Button, Glass } from "@enqop/ui";
+import { Button, Glass } from "@enqop/livery";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Coast } from "../examples/parts/coast";
 

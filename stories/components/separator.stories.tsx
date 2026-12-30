@@ -1,4 +1,4 @@
-import { Separator } from "@enqop/ui";
+import { Separator } from "@enqop/livery";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 const meta = { title: "Display/Separator", component: Separator } satisfies Meta<typeof Separator>;

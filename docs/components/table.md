@@ -25,7 +25,7 @@ record. On a narrow screen the table scrolls sideways inside its own frame.
 **Avoid** it for layout and for a single record (use `DescriptionList`).
 
 ```tsx
-import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell, TableCaption } from "@enqop/ui";
+import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell, TableCaption } from "@enqop/livery";
 ```
 
 | Prop | Type | |

@@ -1,4 +1,4 @@
-import { IconButton } from "@enqop/ui";
+import { IconButton } from "@enqop/livery";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Bold, Copy, Ellipsis, Italic, Link2, List, Pencil, Trash2 } from "lucide-react";
 import { expect, fn, screen } from "storybook/test";

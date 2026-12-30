@@ -7,7 +7,7 @@ Says "I like this", with a small celebration.
 **Avoid** it for settings and for anything with consequences: use `Switch` or `Button`.
 
 ```tsx
-import { LikeButton } from "@enqop/ui";
+import { LikeButton } from "@enqop/livery";
 ```
 
 | Prop | Type | |

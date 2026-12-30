@@ -22,7 +22,7 @@ A task or a question on top of the page, which waits until it is answered or clo
 A long form deserves a page of its own.
 
 ```tsx
-import { Dialog, DialogTrigger, DialogClose, DialogContent, DialogFooter } from "@enqop/ui";
+import { Dialog, DialogTrigger, DialogClose, DialogContent, DialogFooter } from "@enqop/livery";
 ```
 
 | Prop | Type | |

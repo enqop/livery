@@ -6,7 +6,7 @@
 @layer theme {
   @supports (color: light-dark(white, black)) {
     [data-theme="enamel"] {
-      /* This theme in one word. The studio and `enqop-ui theme` open it */
+      /* This theme in one word. The studio and `enqop-livery theme` open it */
       --recipe: "enamel.sf97316.b0d5c4d.t50.y5.n12.c60.mhard.eink.hfilled.vgrid.r30.oloud.xspecial-gothic.a60.q20";
 
       /* Colour: light-dark(light, dark) */

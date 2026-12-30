@@ -7,7 +7,7 @@
 @layer theme {
   @supports (color: light-dark(white, black)) {
     [data-theme="folio"] {
-      /* This theme in one word. The studio and `enqop-ui theme` open it */
+      /* This theme in one word. The studio and `enqop-livery theme` open it */
       --recipe: "folio.sc8402a.ba07848.t42.y62.n62.c60.mflat.r0.fnewsreader.xinstrument-sans.a80.d62.q35";
 
       /* Colour: light-dark(light, dark) */

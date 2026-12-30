@@ -1,7 +1,7 @@
 {
-  "name": "@enqop/ui",
+  "name": "@enqop/livery",
   "version": "0.1.0",
-  "description": "Enqop UI: a design system for React with themes that change everything, made for people and coding agents.",
+  "description": "Livery: a design system for React with themes that change everything, made for people and coding agents.",
   "keywords": [
     "react",
     "design-system",
@@ -12,11 +12,11 @@
     "accessibility",
     "ai"
   ],
-  "homepage": "https://ui.enqop.com",
-  "bugs": "https://github.com/enqop/ui/issues",
+  "homepage": "https://livery.enqop.com",
+  "bugs": "https://github.com/enqop/livery/issues",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/enqop/ui.git"
+    "url": "git+https://github.com/enqop/livery.git"
   },
   "license": "MIT",
   "author": "Enrique Jose Ortega",
@@ -43,7 +43,7 @@
     "./package.json": "./package.json"
   },
   "bin": {
-    "enqop-ui": "./dist/cli/index.js"
+    "enqop-livery": "./dist/cli/index.js"
   },
   "files": [
     "dist",

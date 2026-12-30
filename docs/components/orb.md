@@ -8,7 +8,7 @@ colour of the text around it.
 **Avoid** it for a wait that is always the same: use `Spinner`. Show one at a time.
 
 ```tsx
-import { Orb } from "@enqop/ui";
+import { Orb } from "@enqop/livery";
 ```
 
 | Prop | Type | |

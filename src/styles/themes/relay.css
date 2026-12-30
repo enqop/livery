@@ -6,7 +6,7 @@
 @layer theme {
   @supports (color: light-dark(white, black)) {
     [data-theme="relay"] {
-      /* This theme in one word. The studio and `enqop-ui theme` open it */
+      /* This theme in one word. The studio and `enqop-livery theme` open it */
       --recipe: "relay.sff5fae.b4d6f8a.t16.y55.n68.c60.mflat.r42.ktab.oloud.fmartian-mono.xfunnel-sans.zmartian-mono.a35.d12.q10";
 
       /* Colour: light-dark(light, dark) */

@@ -15,7 +15,7 @@ export interface LinkProviderProps {
 }
 
 /**
- * Makes every link that Enqop UI renders use your router's link component.
+ * Makes every link that Livery renders use your router's link component.
  * Without it, links are plain `<a>` elements and navigation reloads the page.
  *
  * **Use** once, near the root of an app that has a client-side router.

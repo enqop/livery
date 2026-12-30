@@ -8,7 +8,7 @@ import {
   SheetContent,
   SheetTrigger,
   Slider,
-} from "@enqop/ui";
+} from "@enqop/livery";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { SlidersHorizontal } from "lucide-react";
 import { expect, screen, waitFor } from "storybook/test";

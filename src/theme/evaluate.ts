@@ -121,7 +121,7 @@ function checkCharts(tokens: Tokens, mode: Mode): Finding[] {
 
 /**
  * Checks a theme: nothing required is missing, and every combination the components use has
- * enough contrast in light and in dark, and chart colours that touch can be told apart. `defaults` are the tokens from Enqop UI's `tokens.css`.
+ * enough contrast in light and in dark, and chart colours that touch can be told apart. `defaults` are the tokens from Livery's `tokens.css`.
  */
 export function checkTheme(theme: Tokens, defaults: Tokens): Finding[] {
   const findings: Finding[] = [];

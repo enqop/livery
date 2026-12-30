@@ -132,7 +132,7 @@ for (const page of pages) {
     [
       `${index === 0 ? "#" : "##"} ${part.displayName}`,
       part.description,
-      index === 0 ? `\`\`\`tsx\nimport { ${names.join(", ")} } from "@enqop/ui";\n\`\`\`` : "",
+      index === 0 ? `\`\`\`tsx\nimport { ${names.join(", ")} } from "@enqop/livery";\n\`\`\`` : "",
       table(part.props ?? {}),
     ]
       .filter(Boolean)
@@ -144,7 +144,7 @@ for (const page of pages) {
         `${page.parts.length === 0 && index === 0 ? "#" : "##"} ${extra.name}`,
         extra.description,
         page.parts.length === 0 && index === 0
-          ? `\`\`\`tsx\nimport { ${names.join(", ")} } from "@enqop/ui";\n\`\`\``
+          ? `\`\`\`tsx\nimport { ${names.join(", ")} } from "@enqop/livery";\n\`\`\``
           : "",
       ]
         .filter(Boolean)
@@ -179,7 +179,7 @@ const catalogue = order
 
 write(
   "docs/index.md",
-  `# Enqop UI
+  `# Livery
 
 React components on Base UI and Tailwind CSS 4, with themes that change everything. This folder describes the version you have installed.
 
@@ -199,7 +199,7 @@ React components on Base UI and Tailwind CSS 4, with themes that change everythi
 3. The signal colour marks what is current, selected or live. One \`default\` button per view.
 4. Every control has a name. \`label\` and \`title\` props are required for that reason.
 5. Icons come from \`lucide-react\`, without a size: components set it.
-6. Run \`npx enqop-ui check\` at the end and fix what it finds.
+6. Run \`npx enqop-livery check\` at the end and fix what it finds.
 
 ## Components
 
@@ -225,19 +225,19 @@ ${Object.entries(contract)
 
 ## What has to be readable
 
-\`enqop-ui check\` measures these, in light and in dark.
+\`enqop-livery check\` measures these, in light and in dark.
 
 | Text or mark | On | At least |
 | --- | --- | --- |
 ${pairs.map((pair) => `| \`${pair.text}\` | \`${pair.on}\` | ${pair.least}:1 |`).join("\n")}`,
 );
 
-const site = "https://ui.enqop.com";
+const site = "https://livery.enqop.com";
 write(
   ".storybook/public/llms.txt",
-  `# Enqop UI
+  `# Livery
 
-> React components on Base UI and Tailwind CSS 4, with themes that change everything. Install with \`bun add @enqop/ui\`, then \`bunx enqop-ui init\`. The same pages ship inside the package in \`node_modules/@enqop/ui/docs\`.
+> React components on Base UI and Tailwind CSS 4, with themes that change everything. Install with \`bun add @enqop/livery\`, then \`bunx enqop-livery init\`. The same pages ship inside the package in \`node_modules/@enqop/livery/docs\`.
 
 ## Guides
 

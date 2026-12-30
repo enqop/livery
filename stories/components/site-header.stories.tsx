@@ -1,4 +1,4 @@
-import { ButtonLink, ColorModeButton, EnqopWordmark, SiteHeader } from "@enqop/ui";
+import { ButtonLink, ColorModeButton, EnqopWordmark, SiteHeader } from "@enqop/livery";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 

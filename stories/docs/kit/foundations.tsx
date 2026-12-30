@@ -18,8 +18,8 @@ import {
   TabsList,
   TabsTrigger,
   ToggleGroup,
-} from "@enqop/ui";
-import { contrast, pairs, toHex } from "@enqop/ui/theme";
+} from "@enqop/livery";
+import { contrast, pairs, toHex } from "@enqop/livery/theme";
 import { Unstyled } from "@storybook/addon-docs/blocks";
 import { Check, Play, X } from "lucide-react";
 import * as React from "react";

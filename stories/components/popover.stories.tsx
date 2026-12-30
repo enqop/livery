@@ -7,7 +7,7 @@ import {
   PopoverClose,
   PopoverContent,
   PopoverTrigger,
-} from "@enqop/ui";
+} from "@enqop/livery";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { CircleHelp, Share2 } from "lucide-react";
 import { expect, screen, waitFor } from "storybook/test";

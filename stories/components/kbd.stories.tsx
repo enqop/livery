@@ -1,4 +1,4 @@
-import { Kbd } from "@enqop/ui";
+import { Kbd } from "@enqop/livery";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 const meta = {

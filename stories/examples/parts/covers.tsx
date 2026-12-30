@@ -1,6 +1,6 @@
 import type * as React from "react";
 
-// enqop-allow raw-color: pictures keep their colours in every theme
+// livery-allow raw-color: pictures keep their colours in every theme
 // biome-ignore format: one line, so the note above counts for all of it
 const inks = { dunes: ["#f6c79a", "#d9713c", "#8a3b22", "#4a1d1b"], tide: ["#bfe3e0", "#4d9da3", "#1d5c68", "#0b2d3a"], orchard: ["#eef0c8", "#a9bf5a", "#4f7a3a", "#1f3d28"], dusk: ["#f7b7a3", "#b85c8e", "#5a3576", "#241a44"], snow: ["#f3f6fa", "#b7c9dd", "#6b86a8", "#2b3f5e"], signal: ["#ffe08a", "#ff9d3c", "#e0452c", "#5b1220"], night: ["#7d8cff", "#3d43b8", "#1d1c63", "#0c0b2a"] } as const;
 

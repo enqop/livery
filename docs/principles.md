@@ -2,7 +2,7 @@
 
 ## The hold
 
-Take the letters q, o and p. Keep the two stems and the circle between them. That is the mark, and it is also how every interface built with Enqop UI says "this one": the current thing is held.
+Take the letters q, o and p from Enqop, who makes Livery. Keep the two stems and the circle between them. That is how every interface built with it says "this one": the current thing is held.
 
 You see it on the open tab, the page you are on, the chosen row and the step you have reached. When you choose something else, the hold slides there. It is always the same sign with the same meaning, so people learn it once.
 
@@ -46,4 +46,4 @@ Something moves because it came from somewhere or went somewhere: the hold slide
 
 ## Nobody is left out
 
-Every control works with a keyboard and has a name. Colour is never the only sign. Text reaches 4.5:1 and edges 3:1, in every theme, in light and in dark, and `enqop-ui check` fails when a theme doesn't. Chart colours stay apart for people with red or green colour blindness.
+Every control works with a keyboard and has a name. Colour is never the only sign. Text reaches 4.5:1 and edges 3:1, in every theme, in light and in dark, and `enqop-livery check` fails when a theme doesn't. Chart colours stay apart for people with red or green colour blindness.

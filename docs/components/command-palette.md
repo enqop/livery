@@ -12,7 +12,7 @@ Every page and action of the app, found by typing. Opens with ⌘K or Ctrl K.
 yours. Everything in it has to be reachable without it too.
 
 ```tsx
-import { CommandPalette } from "@enqop/ui";
+import { CommandPalette } from "@enqop/livery";
 ```
 
 | Prop | Type | |

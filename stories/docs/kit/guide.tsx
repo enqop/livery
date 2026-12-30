@@ -1,4 +1,4 @@
-import { CodeBlock, Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@enqop/ui";
+import { CodeBlock, Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@enqop/livery";
 import { Markdown, Unstyled } from "@storybook/addon-docs/blocks";
 import * as React from "react";
 import { renderLine } from "./code";
@@ -91,7 +91,7 @@ const overrides = {
   ),
 };
 
-/** Markdown from `docs`, set in Enqop UI. The same files ship in the package, where agents read them. */
+/** Markdown from `docs`, set in Livery. The same files ship in the package, where agents read them. */
 export function Prose({ children }: { children: string }) {
   return (
     <Unstyled>

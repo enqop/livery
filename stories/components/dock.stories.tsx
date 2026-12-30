@@ -1,4 +1,4 @@
-import { Dock } from "@enqop/ui";
+import { Dock } from "@enqop/livery";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { House, Library, Search, Settings, UserRound } from "lucide-react";
 import * as React from "react";

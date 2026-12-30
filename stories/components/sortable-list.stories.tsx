@@ -1,4 +1,4 @@
-import { type SortableItem, SortableList } from "@enqop/ui";
+import { type SortableItem, SortableList } from "@enqop/livery";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Anchor, Map as MapIcon, Tent, Waves } from "lucide-react";
 import * as React from "react";

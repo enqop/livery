@@ -8,7 +8,7 @@ Names a control when someone hovers or focuses it.
 that text on the page, or use `Popover`. `IconButton` already has one.
 
 ```tsx
-import { Tooltip } from "@enqop/ui";
+import { Tooltip } from "@enqop/livery";
 ```
 
 | Prop | Type | |

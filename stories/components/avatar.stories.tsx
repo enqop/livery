@@ -1,4 +1,4 @@
-import { Avatar } from "@enqop/ui";
+import { Avatar } from "@enqop/livery";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 const meta = {

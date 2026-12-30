@@ -23,7 +23,7 @@ import {
   TabsList,
   TabsTrigger,
   ToggleGroup,
-} from "@enqop/ui";
+} from "@enqop/livery";
 import { ArrowRight, Play } from "lucide-react";
 
 const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];

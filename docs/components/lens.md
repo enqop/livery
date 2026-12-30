@@ -8,7 +8,7 @@ can, and is clear glass in the others.
 **Avoid** it over text people have to read. It is an ornament and does nothing.
 
 ```tsx
-import { Lens } from "@enqop/ui";
+import { Lens } from "@enqop/livery";
 ```
 
 | Prop | Type | |

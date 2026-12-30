@@ -49,7 +49,7 @@ describe("check", () => {
     `// a comment about bg-blue-500 and <button>`,
     `<input type="hidden" name="token" />`,
     `const price = list[0] < button.length;`,
-    `{/* enqop-allow font-size: the price is the whole page */}\n<p className="text-[13rem]" />`,
+    `{/* livery-allow font-size: the price is the whole page */}\n<p className="text-[13rem]" />`,
   ];
   for (const source of right) test(`fine: ${source}`, () => expect(found(source)).toEqual([]));
 
@@ -59,7 +59,7 @@ describe("check", () => {
   });
 
   test("a reason for one rule doesn't excuse another", () => {
-    expect(found(`{/* enqop-allow depth: a photo */}\n<p className="rounded-2xl bg-blue-500" />`)).toEqual([
+    expect(found(`{/* livery-allow depth: a photo */}\n<p className="rounded-2xl bg-blue-500" />`)).toEqual([
       "palette",
     ]);
   });
@@ -87,7 +87,7 @@ describe("init", () => {
   };
 
   beforeAll(() => {
-    folder = mkdtempSync(join(tmpdir(), "enqop-ui-"));
+    folder = mkdtempSync(join(tmpdir(), "enqop-livery-"));
     kit = join(folder, "package");
     mkdirSync(join(kit, "dist"), { recursive: true });
     symlinkSync(join(repo, "src/styles"), join(kit, "dist/styles"));
@@ -99,12 +99,12 @@ describe("init", () => {
     const { root, read } = app("new", { "src/index.css": '@import "tailwindcss";\n\nbody { margin: 0; }\n' });
     expect(init(root, kit, { theme: "dusk", agents: true }).length).toBeGreaterThan(3);
     expect(read("src/index.css")).toBe(
-      '@import "tailwindcss";\n@import "@enqop/ui/styles.css";\n@import "@enqop/ui/themes/dusk.css";\n\nbody { margin: 0; }\n',
+      '@import "tailwindcss";\n@import "@enqop/livery/styles.css";\n@import "@enqop/livery/themes/dusk.css";\n\nbody { margin: 0; }\n',
     );
-    expect(read("AGENTS.md")).toContain("@enqop/ui/docs/index.md");
+    expect(read("AGENTS.md")).toContain("@enqop/livery/docs/index.md");
     expect(read("CLAUDE.md")).toBe("@AGENTS.md\n");
     for (const skills of [".agents/skills", ".claude/skills"]) {
-      expect(readdirSync(join(root, skills)).sort()).toEqual(["enqop-interface", "enqop-theme"]);
+      expect(readdirSync(join(root, skills)).sort()).toEqual(["livery-interface", "livery-theme"]);
     }
     expect(init(root, kit, { theme: "dusk", agents: true })).toEqual([]);
   });
@@ -112,16 +112,16 @@ describe("init", () => {
   test("keeps what a project already says, and replaces only its own section", () => {
     const { root, read } = app("old", {
       "app/globals.css": "@import 'tailwindcss';\n@import './print.css';\n",
-      "AGENTS.md": "# Atlas\n\nUse pnpm.\n\n<!-- enqop-ui -->\nold\n<!-- /enqop-ui -->\n\nThe end.\n",
+      "AGENTS.md": "# Atlas\n\nUse pnpm.\n\n<!-- enqop-livery -->\nold\n<!-- /enqop-livery -->\n\nThe end.\n",
       "CLAUDE.md": "Be brief.\n",
     });
     init(root, kit, { agents: true });
-    expect(read("AGENTS.md")).toStartWith("# Atlas\n\nUse pnpm.\n\n<!-- enqop-ui -->\n## Interface");
-    expect(read("AGENTS.md")).toEndWith("<!-- /enqop-ui -->\n\nThe end.\n");
+    expect(read("AGENTS.md")).toStartWith("# Atlas\n\nUse pnpm.\n\n<!-- enqop-livery -->\n## Interface");
+    expect(read("AGENTS.md")).toEndWith("<!-- /enqop-livery -->\n\nThe end.\n");
     expect(read("AGENTS.md")).not.toContain("\nold\n");
     expect(read("CLAUDE.md")).toBe("Be brief.\n\n@AGENTS.md\n");
     expect(read("app/globals.css")).toBe(
-      "@import 'tailwindcss';\n@import \"@enqop/ui/styles.css\";\n@import './print.css';\n",
+      "@import 'tailwindcss';\n@import \"@enqop/livery/styles.css\";\n@import './print.css';\n",
     );
   });
 
@@ -137,7 +137,7 @@ describe("init", () => {
 describe("theme", () => {
   let folder = "";
   beforeAll(() => {
-    folder = mkdtempSync(join(tmpdir(), "enqop-ui-theme-"));
+    folder = mkdtempSync(join(tmpdir(), "enqop-livery-theme-"));
   });
   afterAll(() => rmSync(folder, { recursive: true, force: true }));
 

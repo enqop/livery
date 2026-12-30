@@ -168,7 +168,7 @@ export function readExamples(source: string): Example[] {
 /** Formats all examples in one go. */
 export function format(examples: Example[]) {
   const root = fileURLToPath(new URL("../", import.meta.url));
-  const folder = mkdtempSync(join(tmpdir(), "enqop-ui-examples-"));
+  const folder = mkdtempSync(join(tmpdir(), "enqop-livery-examples-"));
   try {
     writeFileSync(
       join(folder, "biome.json"),
