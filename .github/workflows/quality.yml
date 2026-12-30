@@ -1,0 +1,45 @@
+name: Quality
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # New security notices appear without a change here, so look every Monday.
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quality-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: Quality
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: oven-sh/setup-bun@v2
+      - id: install
+        run: bun install --frozen-lockfile
+      # Every check runs, so that one push shows everything that is wrong.
+      - name: Known security problems
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: bun run audit
+      - name: Lint and format
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: bun run lint
+      - name: Types
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: bun run typecheck
+      - name: Unused files, exports and dependencies
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: bun run knip
+      - name: React Doctor
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: bun run doctor

@@ -3,7 +3,7 @@
 export const LIMIT = 600;
 const WORKER_SPEED = 40;
 
-export interface Entry {
+interface Entry {
   second: number;
   title: string;
   tone?: "signal" | "success" | "warning" | "destructive";

@@ -16,6 +16,8 @@ export interface PaginationProps {
   className?: string;
 }
 
+const number = new Intl.NumberFormat();
+
 /**
  * Moves through a long list one page at a time, and says how long it is.
  *
@@ -24,7 +26,6 @@ export interface PaginationProps {
 export function Pagination({ page, pageSize, total, onPageChange, noun = "", className }: PaginationProps) {
   const last = Math.max(1, Math.ceil(total / pageSize));
   const from = total === 0 ? 0 : (page - 1) * pageSize + 1;
-  const number = new Intl.NumberFormat();
   return (
     <nav aria-label="Pages" className={cn("flex items-center justify-between gap-4", className)}>
       <p aria-live="polite" className="type-small text-muted-foreground">

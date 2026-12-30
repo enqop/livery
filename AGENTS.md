@@ -30,6 +30,7 @@ bun run build          # dist and docs
 bun run themes         # writes src/styles/themes from the recipes
 bun run fix            # format and lint
 bun run check          # lint, types, and our own checker on our own code
+bun run quality        # security audit, lint, types, unused code, React Doctor
 bun test               # theme engine and command line tool
 bun run test:stories   # every story in every theme and mode, with accessibility
 ```

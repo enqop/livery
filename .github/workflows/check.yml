@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   package:
-    name: Lint, types, tests and package
+    name: Tests and package
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -23,7 +23,8 @@ jobs:
       - uses: oven-sh/setup-bun@v2
       - run: bun install --frozen-lockfile
       - run: bun run build
-      - run: bun run check
+      - name: Our own checker on our own code
+        run: bun run check:system
       - run: bun test
       - run: bunx publint --strict
       - name: The generated docs match the source

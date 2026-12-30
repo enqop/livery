@@ -16,7 +16,7 @@ const files: Record<string, () => Promise<unknown>> = {
 
 const asked = new Set<string>();
 
-export function loadFaces(names: Iterable<string>) {
+function loadFaces(names: Iterable<string>) {
   for (const name of names) {
     if (asked.has(name)) continue;
     asked.add(name);

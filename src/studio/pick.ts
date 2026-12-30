@@ -48,7 +48,7 @@ function collect(rules: CSSRuleList, element: Element, inside: boolean, found: S
 }
 
 /** The tokens that style an element, read from the page's own CSS. */
-export function tokensOf(element: Element): Set<string> {
+function tokensOf(element: Element): Set<string> {
   const found = new Set<string>();
   for (const sheet of document.styleSheets) {
     try {
@@ -87,7 +87,7 @@ const names: [selector: string, name: string][] = [
 ];
 
 /** What a person would call it. */
-export function nameOf(element: Element) {
+function nameOf(element: Element) {
   return names.find(([selector]) => element.matches(selector))?.[1] ?? "Area";
 }
 

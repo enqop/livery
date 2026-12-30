@@ -4,6 +4,7 @@ const SIDE = 64;
 
 /** Reads the colours of a picture here in the browser. It is sent nowhere. */
 export async function colorsOfPicture(file: Blob) {
+  // react-doctor-disable-next-line react-doctor/no-create-object-url-without-revoke -- `finally` gives it back
   const url = URL.createObjectURL(file);
   try {
     const image = new Image();

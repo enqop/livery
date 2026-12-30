@@ -179,6 +179,7 @@ const words = [
   "code",
   ...Object.keys(choices),
 ] as Setting[];
+const isNumber = new Set<Setting>(numbers);
 const settings = [...words, ...numbers];
 
 const { values, positionals } = (() => {
@@ -213,7 +214,7 @@ try {
     const look = Object.fromEntries(
       settings.map((name) => {
         const value = values[name];
-        return [name, value !== undefined && numbers.includes(name) ? Number(value) : value];
+        return [name, value !== undefined && isNumber.has(name) ? Number(value) : value];
       }),
     );
     theme(rest[0], look, { from, surprise, force, out });

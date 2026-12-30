@@ -2,7 +2,7 @@ import { chartDistance, chartLimits } from "./charts.js";
 import { type Color, contrast, mix, over, parseColor } from "./color.js";
 import { contract, type Pair, pairs } from "./contract.js";
 
-export type Mode = "light" | "dark";
+type Mode = "light" | "dark";
 export type Tokens = Record<string, string>;
 
 /** Splits on `separator`, but not inside parentheses. */

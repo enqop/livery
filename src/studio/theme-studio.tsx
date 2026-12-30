@@ -64,6 +64,7 @@ export function ThemeStudio(props: ThemeStudioProps) {
 
 type View = SectionId | "take" | "picked";
 
+// react-doctor-disable-next-line react-doctor/no-high-complexity-react-function -- the frame of the studio; each part of it is its own component
 function Panel({ start, defaultOpen = false }: ThemeStudioProps) {
   const studio = useStudio(start);
   const { recipe, set } = studio;

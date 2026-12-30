@@ -22,9 +22,7 @@ export interface OptionGroup {
 }
 
 /** Whether the list is split into titled groups. */
-export function isGrouped(
-  items: readonly Option[] | readonly OptionGroup[],
-): items is readonly OptionGroup[] {
+function isGrouped(items: readonly Option[] | readonly OptionGroup[]): items is readonly OptionGroup[] {
   const first = items[0];
   return first !== undefined && "items" in first;
 }

@@ -37,6 +37,7 @@ export function CodeBlock({
   className,
   ...props
 }: CodeBlockProps) {
+  const marked = new Set(highlight);
   const lines = code.replace(/\n$/, "").split("\n");
   const [open, setOpen] = React.useState<number | null>(null);
   const [copied, setCopied] = React.useState(false);
@@ -92,7 +93,7 @@ export function CodeBlock({
                   </span>
                 </>
               );
-              const row = cn("flex w-full px-4 text-start", highlight.includes(number) && "bg-hold-soft");
+              const row = cn("flex w-full px-4 text-start", marked.has(number) && "bg-hold-soft");
               return note ? (
                 <button
                   // biome-ignore lint/suspicious/noArrayIndexKey: a line is its position

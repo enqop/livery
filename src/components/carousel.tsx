@@ -65,7 +65,7 @@ export function Carousel({
   const [given, setGiven] = React.useState(value);
   if (value !== given) {
     setGiven(value);
-    if (value !== undefined && find(value) !== chosen) setAt(at + short(find(value), at));
+    if (value !== undefined && find(value) !== chosen) setAt((now) => now + short(find(value), now));
   }
   const settle = (next: number) => {
     const whole = Math.round(next);
