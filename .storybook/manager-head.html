@@ -69,6 +69,10 @@
     background: transparent !important;
     color: var(--on-hold) !important;
   }
+  /* Storybook puts a glow around the menu button, in the colour of the text. */
+  #storybook-explorer-tree .sidebar-item [data-testid="context-menu"] {
+    box-shadow: none !important;
+  }
   #storybook-explorer-tree .sidebar-item svg {
     color: inherit !important;
   }
