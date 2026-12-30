@@ -1,0 +1,120 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # New security notices appear without a change here, so look every Monday.
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: Code Quality
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: oven-sh/setup-bun@v2
+      - id: install
+        run: bun install --frozen-lockfile
+      # Every check runs, so that one push shows everything that is wrong.
+      - name: Known security problems
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: bun run audit
+      - name: Lint and format
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: bun run lint
+      - name: Types
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: bun run typecheck
+      - name: Unused files, exports and dependencies
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: bun run knip
+      - name: React Doctor
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: bun run doctor
+
+  commits:
+    name: Commit Messages
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+      # The title is asked for, not taken from the event: after an edit, running this again is enough.
+      - name: The next version can be read from them
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          PULL: repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}
+        run: |
+          set -o pipefail
+          {
+            gh api "$PULL" --jq .title
+            # A pull request with one commit is merged under the name of that commit.
+            if [ "$(git rev-list --count "$BASE..HEAD")" = 1 ]; then git log -1 --format=%s; fi
+          } | bun scripts/commit-format.ts
+
+  package:
+    name: Tests and Package
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: bun run build
+      - name: Our own checker on our own code
+        run: bun run check:system
+      - run: bun test
+      - run: bunx publint --strict
+      - name: The generated docs match the source
+        run: git diff --exit-code -- docs .storybook/public/llms.txt
+
+  stories:
+    name: Storybook (${{ matrix.theme }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        theme: [enqop, onyx, dusk, enamel, relay, folio]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: bunx playwright install --with-deps chromium-headless-shell
+      - run: bun run test:stories
+        env:
+          THEMES: ${{ matrix.theme }}
+
+  storybook:
+    name: Documentation Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: bun run build:storybook

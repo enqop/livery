@@ -1,0 +1,53 @@
+name: Release
+
+# After CI has passed on main. The commits since the last tag say what the next version is.
+on:
+  workflow_run:
+    workflows: [CI]
+    branches: [main]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Version and Tag
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    if: >
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'))
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || 'main' }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with: { node-version: 26 }
+      # Without a tag, semantic-release would start at 1.0.0. So the first one is the version we have.
+      - name: The first release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$(git tag --list 'v*')" ]; then
+            sed '1,/^## /d' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+            version="v$(node -p 'require("./package.json").version')"
+            gh release create "$version" --target "$(git rev-parse HEAD)" --title "$version" --notes-file "$RUNNER_TEMP/notes.md"
+            git fetch --tags origin
+          fi
+      - name: The next release
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: >
+          npx --yes
+          -p semantic-release@26.0.3
+          -p conventional-changelog-conventionalcommits@10.4.3
+          semantic-release

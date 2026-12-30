@@ -1,0 +1,120 @@
+{
+  "name": "@enqop/ui",
+  "version": "0.1.0",
+  "description": "Enqop UI: a design system for React with themes that change everything, made for people and coding agents.",
+  "keywords": [
+    "react",
+    "design-system",
+    "components",
+    "tailwindcss",
+    "base-ui",
+    "themes",
+    "accessibility",
+    "ai"
+  ],
+  "homepage": "https://ui.enqop.com",
+  "bugs": "https://github.com/enqop/ui/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/enqop/ui.git"
+  },
+  "license": "MIT",
+  "author": "Enrique Jose Ortega",
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./theme": {
+      "types": "./dist/theme/index.d.ts",
+      "default": "./dist/theme/index.js"
+    },
+    "./studio": {
+      "types": "./dist/studio/index.d.ts",
+      "default": "./dist/studio/index.js"
+    },
+    "./styles.css": "./dist/styles/index.css",
+    "./themes/*.css": "./dist/styles/themes/*.css",
+    "./fonts/*.css": "./dist/styles/fonts/*.css",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "enqop-ui": "./dist/cli/index.js"
+  },
+  "files": [
+    "dist",
+    "docs",
+    "skills"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "bun scripts/docs.ts && storybook dev -p 6006",
+    "build": "tsdown && bun scripts/docs.ts",
+    "build:storybook": "bun scripts/docs.ts && storybook build",
+    "themes": "bun scripts/themes.ts && biome check --write src/styles/themes",
+    "lint": "biome check .",
+    "typecheck": "tsc",
+    "check:system": "bun dist/cli/index.js check stories",
+    "check": "bun run lint && bun run typecheck && bun run check:system",
+    "knip": "knip",
+    "doctor": "react-doctor . --yes --no-telemetry --no-supply-chain --blocking warning",
+    "audit": "bun audit --audit-level=high",
+    "quality": "bun run audit && bun run lint && bun run typecheck && bun run knip && bun run doctor",
+    "fix": "biome check --write .",
+    "test": "bun test",
+    "test:stories": "vitest run",
+    "prepack": "bun run build"
+  },
+  "peerDependencies": {
+    "lucide-react": ">=0.500.0",
+    "react": ">=19.2.0",
+    "react-dom": ">=19.2.0",
+    "tailwindcss": ">=4.1.0"
+  },
+  "dependencies": {
+    "@base-ui/react": "^1.10.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^3.7.3"
+  },
+  "devDependencies": {
+    "@babel/parser": "^8.1.9",
+    "@babel/types": "^8.1.8",
+    "@biomejs/biome": "^2.6.12",
+    "@storybook/addon-a11y": "^11.1.2",
+    "@storybook/addon-docs": "^11.1.2",
+    "@storybook/addon-mcp": "^11.1.2",
+    "@storybook/addon-vitest": "^11.1.2",
+    "@storybook/react-vite": "^11.1.2",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/bun": "^1.5.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitest/browser-playwright": "^5.1.2",
+    "knip": "6.59.0",
+    "lightningcss": "^1.33.0",
+    "lucide-react": "^1.97.0",
+    "playwright": "1.63.0",
+    "publint": "^0.3.25",
+    "react": "^19.3.1",
+    "react-docgen": "^8.0.5",
+    "react-doctor": "0.9.23",
+    "react-dom": "^19.3.1",
+    "storybook": "^11.1.2",
+    "tailwindcss": "^4.3.5",
+    "tsdown": "^0.23.13",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

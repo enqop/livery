@@ -1,0 +1,12 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import source from "../../docs/motion.md?raw";
+import { Prose } from "./kit/guide";
+import { MotionStage } from "./kit/motion-stage";
+
+<Meta title="Start/Motion" />
+
+<Prose>{source.split("\n## ")[0]}</Prose>
+
+<MotionStage />
+
+<Prose>{source.slice(source.indexOf("\n## "))}</Prose>
