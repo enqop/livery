@@ -17,7 +17,7 @@ export interface ThemeProps extends React.ComponentProps<"div"> {
  * Shows one part of a page in another theme. Popups opened inside it stay in that theme.
  *
  * **Use** to show a product in its own identity on a page that belongs to another,
- * or to turn one section dark.
+ * or to turn one section light or dark.
  *
  * **Avoid** it for the theme of the whole app. Put `data-theme` on `<html>` instead,
  * so the first paint is already right.
@@ -44,11 +44,11 @@ const EVENT = "enqop:color-mode";
  * <script dangerouslySetInnerHTML={{ __html: colorModeScript }} />
  * ```
  */
-export const colorModeScript = `try{var m=localStorage.getItem("${KEY}");if(m==="light"||m==="dark")document.documentElement.dataset.mode=m}catch(e){}`;
+export const colorModeScript = `try{var m=localStorage.getItem("${KEY}");if(m==="light"||m==="dark"||m==="system")document.documentElement.dataset.mode=m}catch(e){}`;
 
 function read(): ColorMode {
   const mode = document.documentElement.dataset.mode;
-  return mode === "light" || mode === "dark" ? mode : "system";
+  return mode === "light" || mode === "system" ? mode : "dark";
 }
 
 function subscribe(onChange: () => void) {
@@ -56,36 +56,34 @@ function subscribe(onChange: () => void) {
   return () => window.removeEventListener(EVENT, onChange);
 }
 
-/** Reads and sets light, dark or system mode for the whole page. Remembers the choice. */
+/** Reads and sets dark, light or system mode for the whole page. Dark until set. Remembers the choice. */
 export function useColorMode(): [ColorMode, (mode: ColorMode) => void] {
-  const mode = React.useSyncExternalStore<ColorMode>(subscribe, read, () => "system");
+  const mode = React.useSyncExternalStore<ColorMode>(subscribe, read, () => "dark");
   const setMode = React.useCallback((next: ColorMode) => {
     const apply = () => {
-      if (next === "system") delete document.documentElement.dataset.mode;
-      else document.documentElement.dataset.mode = next;
+      document.documentElement.dataset.mode = next;
+      window.dispatchEvent(new Event(EVENT));
     };
     try {
-      if (next === "system") localStorage.removeItem(KEY);
-      else localStorage.setItem(KEY, next);
+      localStorage.setItem(KEY, next);
     } catch {
       // Storage can be blocked. The choice then lasts until the page closes.
     }
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (document.startViewTransition && !still) document.startViewTransition(apply);
     else apply();
-    window.dispatchEvent(new Event(EVENT));
   }, []);
   return [mode, setMode];
 }
 
 const modes = {
-  light: { next: "dark", icon: <Sun />, label: "Light" },
-  dark: { next: "system", icon: <Moon />, label: "Dark" },
-  system: { next: "light", icon: <Monitor />, label: "Same as device" },
+  dark: { next: "light", icon: <Moon />, label: "Dark" },
+  light: { next: "system", icon: <Sun />, label: "Light" },
+  system: { next: "dark", icon: <Monitor />, label: "Same as device" },
 } as const;
 
 /**
- * A button that steps through light, dark and the device's setting.
+ * A button that steps through dark, light and the device's setting.
  *
  * **Use** once per app, in the header or the sidebar footer. Add `colorModeScript` to
  * `<head>` too, or the page flashes in the wrong mode when it loads.

@@ -1,12 +1,14 @@
 @layer base {
-  :root {
-    color-scheme: light dark;
+  /* Dark, until something asks for light. */
+  :root,
+  [data-mode="dark"] {
+    color-scheme: dark;
   }
   [data-mode="light"] {
     color-scheme: light;
   }
-  [data-mode="dark"] {
-    color-scheme: dark;
+  [data-mode="system"] {
+    color-scheme: light dark;
   }
 
   *,

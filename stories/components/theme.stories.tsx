@@ -11,6 +11,7 @@ import {
   Theme,
 } from "@enqop/ui";
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect } from "storybook/test";
 
 const meta = {
   title: "Brand/Theme",
@@ -53,17 +54,48 @@ export const Playground: Story = {
   ),
 };
 
-/** One dark section on a light page. */
-export const DarkSection: Story = {
+/** One light section on a dark page. */
+export const LightSection: Story = {
   render: () => (
-    <Theme mode="dark" className="surface max-w-96 bg-background p-8">
-      <p className="type-heading">Work at night?</p>
+    <Theme mode="light" className="surface max-w-96 bg-background p-8">
+      <p className="type-heading">Reading in the sun?</p>
       <p className="mt-2 text-muted-foreground">
-        Every theme has a dark side, and the contrast is checked in both.
+        Every theme has a light side, and the contrast is checked in both.
       </p>
       <Button variant="signal" className="mt-6">
         Try it
       </Button>
     </Theme>
   ),
+};
+
+/** A page that says nothing is dark. The button steps to light, then to the device's setting. */
+export const ColorModes: Story = {
+  tags: ["!autodocs"],
+  parameters: { keepTheme: true },
+  render: () => <ColorModeButton />,
+  play: async ({ canvas, userEvent }) => {
+    const root = document.documentElement;
+    const before = { mode: root.dataset.mode, stored: localStorage.getItem("color-mode") };
+    const scheme = () => getComputedStyle(root).colorScheme;
+    try {
+      delete root.dataset.mode;
+      window.dispatchEvent(new Event("enqop:color-mode"));
+      await expect(await canvas.findByRole("button", { name: "Colour mode: dark" })).toBeVisible();
+      await expect(scheme()).toBe("dark");
+      await userEvent.click(canvas.getByRole("button"));
+      await canvas.findByRole("button", { name: "Colour mode: light" });
+      await expect(scheme()).toBe("light");
+      await userEvent.click(canvas.getByRole("button"));
+      await canvas.findByRole("button", { name: "Colour mode: same as device" });
+      await expect(scheme()).toBe("light dark");
+      await expect(localStorage.getItem("color-mode")).toBe("system");
+    } finally {
+      if (before.mode) root.dataset.mode = before.mode;
+      else delete root.dataset.mode;
+      if (before.stored) localStorage.setItem("color-mode", before.stored);
+      else localStorage.removeItem("color-mode");
+      window.dispatchEvent(new Event("enqop:color-mode"));
+    }
+  },
 };

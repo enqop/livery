@@ -32,7 +32,7 @@ Put it on `<html>`, so that the first paint is right. Without it you get Enqop.
 <html data-theme="dusk">
 ```
 
-The page follows the device's light or dark setting. To force one, add `data-mode="light"` or `data-mode="dark"`. To let people choose, render `ColorModeButton` and put `colorModeScript` in `<head>`:
+The page is dark. For light, add `data-mode="light"` to `<html>`. To follow the device, add `data-mode="system"`. To let people choose, render `ColorModeButton` and put `colorModeScript` in `<head>`:
 
 ```tsx
 import { colorModeScript } from "@enqop/ui";

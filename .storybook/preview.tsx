@@ -42,8 +42,8 @@ const preview: Preview = {
         icon: "mirror",
         dynamicTitle: true,
         items: [
-          { value: "light", title: "Light", icon: "sun" },
           { value: "dark", title: "Dark", icon: "moon" },
+          { value: "light", title: "Light", icon: "sun" },
         ],
       },
     },

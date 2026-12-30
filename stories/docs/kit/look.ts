@@ -4,12 +4,10 @@ import { addons } from "storybook/preview-api";
 
 const root = document.documentElement;
 
-/** What the toolbar starts with: each example in its own theme, light or dark like the device. */
+/** What the toolbar starts with: each example in its own theme, in dark. */
 export const initialGlobals = {
   theme: import.meta.env?.STORYBOOK_THEME ?? "auto",
-  mode:
-    import.meta.env?.STORYBOOK_MODE ??
-    (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"),
+  mode: import.meta.env?.STORYBOOK_MODE ?? "dark",
 };
 
 /** What the toolbar says. The address has it on the first load, and the channel from then on. */

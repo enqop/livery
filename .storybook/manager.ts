@@ -58,11 +58,10 @@ function frame(mode: Mode) {
   });
 }
 
-const device: Mode = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 const stems = (mode: Mode) => document.documentElement.style.setProperty("--stem", palettes[mode].ink);
-stems(device);
+stems("dark");
 addons.setConfig({
-  theme: frame(device),
+  theme: frame("dark"),
   sidebar: { showRoots: true },
   layoutCustomisations: {
     // A whole page has nothing to set, and needs the room.
@@ -72,9 +71,9 @@ addons.setConfig({
 
 /** The frame follows the light and dark button in the toolbar. */
 addons.register("enqop-ui", (api) => {
-  let mode = device;
+  let mode: Mode = "dark";
   const follow = ({ globals }: { globals: Record<string, unknown> }) => {
-    const next = globals.mode === "dark" ? "dark" : "light";
+    const next = globals.mode === "light" ? "light" : "dark";
     if (next === mode) return;
     mode = next;
     stems(mode);

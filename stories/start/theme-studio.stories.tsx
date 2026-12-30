@@ -155,7 +155,7 @@ function ColorField({
 
 function ThemeStudio() {
   const [options, setOptions] = React.useState(first);
-  const [mode, setMode] = React.useState("light");
+  const [mode, setMode] = React.useState("dark");
   const set = <Key extends keyof Options>(key: Key, value: Options[Key]) =>
     setOptions((now) => ({ ...now, [key]: value }));
 

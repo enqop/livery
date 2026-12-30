@@ -1,11 +1,11 @@
 /* Maps the contract onto Tailwind, so `bg-card`, `rounded-control` or `border`
    follow whichever theme is active. */
 @custom-variant dark {
-  &:where([data-mode="dark"], [data-mode="dark"] *) {
+  &:where([data-mode="dark"], [data-mode="dark"] *, :not([data-mode], [data-mode] *)) {
     @slot;
   }
   @media (prefers-color-scheme: dark) {
-    &:where(:not([data-mode] *, [data-mode])) {
+    &:where([data-mode="system"], [data-mode="system"] *) {
       @slot;
     }
   }
