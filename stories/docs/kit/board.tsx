@@ -2,13 +2,20 @@ import {
   ActionButton,
   Button,
   Card,
+  Carousel,
   Checkbox,
   cn,
   Dial,
   Dock,
+  Folder,
+  Glass,
   IconButton,
+  Journey,
   Lens,
   LikeButton,
+  Orb,
+  type OrbState,
+  Receipt,
   RollingNumber,
   Scrubber,
   Slider,
@@ -24,7 +31,9 @@ import {
   Library,
   NotebookPen,
   Pause,
+  Plane,
   Play,
+  Plus,
   Search,
   Send as SendIcon,
   Sprout,
@@ -33,6 +42,7 @@ import {
 } from "lucide-react";
 import * as React from "react";
 import { Coast } from "../../examples/parts/coast";
+import { Cover, type CoverName } from "../../examples/parts/covers";
 import { MotionCurve } from "./motion-curve";
 import { pageFor } from "./pages";
 
@@ -87,11 +97,14 @@ function Player() {
     return () => clearInterval(timer);
   }, [playing]);
   return (
-    <div className="flex flex-1 flex-col justify-between gap-5 p-6">
+    <Glass
+      ink="bottom"
+      className="m-3 mb-12 flex sm:m-4 sm:mb-12 flex-1 flex-col justify-end gap-5 p-5 pt-14"
+    >
       <div className="flex items-center gap-5">
         <span
           aria-hidden="true"
-          className="relative size-24 shrink-0 animate-[spin_7s_linear_infinite] rounded-full bg-[repeating-radial-gradient(circle,oklch(0.24_0.02_165)_0_2px,oklch(0.31_0.02_165)_2px_3px)] shadow-overlay [corner-shape:round]"
+          className="relative size-24 shrink-0 max-sm:hidden animate-[spin_7s_linear_infinite] rounded-full bg-[repeating-radial-gradient(circle,oklch(0.24_0.02_165)_0_2px,oklch(0.31_0.02_165)_2px_3px)] shadow-overlay [corner-shape:round]"
           style={{ animationPlayState: playing ? "running" : "paused" }}
         >
           <span className="absolute inset-7 rounded-full bg-grip [corner-shape:round]" />
@@ -122,7 +135,7 @@ function Player() {
         />
         <span className="type-caption w-8 shrink-0 text-end text-muted-foreground">{clock(at)}</span>
       </div>
-    </div>
+    </Glass>
   );
 }
 
@@ -229,6 +242,117 @@ function Send() {
   );
 }
 
+const covers: { id: CoverName; title: string; description: string }[] = [
+  { id: "dunes", title: "Shaped by wind", description: "Nine days, one ridge, no footprints." },
+  { id: "tide", title: "Low water", description: "What a harbour keeps when the sea goes out." },
+  { id: "orchard", title: "Orchard rows", description: "Counted from above, picked by hand." },
+  { id: "dusk", title: "Slow evenings", description: "The sun takes an hour here. So did we." },
+  { id: "snow", title: "First snow", description: "Everything loud is under it." },
+  { id: "signal", title: "Warning light", description: "A lamp that has worked since 1911." },
+  { id: "night", title: "Open late", description: "Three streets that never close." },
+];
+const albums = covers.map((cover) => ({ ...cover, media: <Cover name={cover.id} /> }));
+const papers = (...names: CoverName[]) =>
+  covers
+    .filter((cover) => names.includes(cover.id))
+    .map((cover) => ({ label: cover.title, media: <Cover name={cover.id} /> }));
+
+function Stories() {
+  const [layout, setLayout] = React.useState("arc");
+  return (
+    <div className="flex flex-1 flex-col items-center gap-2 p-5">
+      <ToggleGroup
+        label="Layout"
+        size="sm"
+        value={layout}
+        onValueChange={setLayout}
+        items={[
+          { value: "arc", label: "Arc" },
+          { value: "spotlight", label: "Spotlight" },
+          { value: "ring", label: "Ring" },
+        ]}
+      />
+      <Carousel
+        label="Photo stories"
+        layout={layout as "arc"}
+        defaultValue="dusk"
+        items={albums}
+        className="my-auto"
+      />
+    </div>
+  );
+}
+
+function Flight() {
+  const [way, setWay] = React.useState(38);
+  const left = Math.round((1 - way / 100) * 770);
+  return (
+    <div className="flex flex-1 flex-col justify-center p-6 pb-3">
+      <Journey
+        label="Flight to Tokyo"
+        from={{ name: "LIS", note: "Lisbon" }}
+        to={{ name: "HND", note: "Tokyo" }}
+        value={way}
+        onValueChange={setWay}
+        icon={<Plane className="rotate-45 fill-current" />}
+        figure={`${Math.floor(left / 60)}h ${String(left % 60).padStart(2, "0")}m`}
+        caption="until landing"
+      />
+    </div>
+  );
+}
+
+const jobs: { value: OrbState; label: string; says: string }[] = [
+  { value: "reading", label: "Read", says: "Reading the brief" },
+  { value: "searching", label: "Search", says: "Searching your library" },
+  { value: "writing", label: "Write", says: "Writing a first draft" },
+  { value: "listening", label: "Listen", says: "Listening" },
+];
+
+function Agent() {
+  const [job, setJob] = React.useState<string>("searching");
+  const now = jobs.find((one) => one.value === job);
+  return (
+    <div className="flex flex-1 flex-col items-center justify-between gap-5 p-6 pb-4">
+      <Orb state={now?.value} label={now?.says} size={148} className="type-subheading flex-col gap-3" />
+      <ToggleGroup label="What the agent does" size="sm" value={job} onValueChange={setJob} items={jobs} />
+    </div>
+  );
+}
+
+function Printer() {
+  const [table, setTable] = React.useState(9);
+  const [there, setThere] = React.useState(true);
+  return (
+    <div className="flex min-h-112 flex-1 flex-col items-center p-6 pb-3">
+      {there ? (
+        <Receipt
+          title="Night Kitchen"
+          note={`Table ${table}, 22:14`}
+          lines={[
+            { count: 2, label: "Miso ramen", amount: "28.00" },
+            { count: 1, label: "Gyoza, six", amount: "8.50" },
+            { count: 2, label: "Yuzu soda", amount: "9.00" },
+          ]}
+          total="45.50"
+          code={`NK-2214-${table}`}
+          onTake={() => setThere(false)}
+        />
+      ) : (
+        <Button
+          className="enter my-auto"
+          onClick={() => {
+            setTable((n) => (n % 12) + 1);
+            setThere(true);
+          }}
+        >
+          Print the next one
+        </Button>
+      )}
+    </div>
+  );
+}
+
 /** The components as one surface that can be touched. Every tile works. */
 export function Board({ look }: { look: string }) {
   const [focus, setFocus] = React.useState(72);
@@ -237,18 +361,21 @@ export function Board({ look }: { look: string }) {
     <div className="flex flex-col gap-4 sm:gap-5">
       <div className="breathe">
         <Tile
-          data-mode="dark"
           names={[
+            ["Glass", "components/glass.md"],
             ["Scrubber", "components/scrubber.md"],
             ["LikeButton", "components/like-button.md"],
           ]}
-          className="bg-card text-foreground [--share:1.45]"
+          over
+          className="[--share:1.45]"
         >
+          <Cover name="dunes" className="absolute inset-0 size-full" />
           <Player />
         </Tile>
         <Tile names={[["Dial", "components/dial.md"]]}>
           <div className="flex flex-1 items-center justify-center p-6 pb-2">
             <Dial
+              look="knob"
               label="Focus"
               value={focus}
               onValueChange={setFocus}
@@ -265,6 +392,35 @@ export function Board({ look }: { look: string }) {
           ]}
         >
           <Rooms />
+        </Tile>
+      </div>
+
+      <div className="breathe">
+        <Tile names={[["Carousel", "components/carousel.md"]]} className="[--share:2.1]">
+          <Stories />
+        </Tile>
+        <Tile names={[["Receipt", "components/receipt.md"]]}>
+          <Printer />
+        </Tile>
+      </div>
+
+      <div className="breathe">
+        <Tile names={[["Folder", "components/folder.md"]]} className="[--share:1.7]">
+          <div className="flex flex-1 flex-wrap items-end justify-center gap-x-10 gap-y-12 p-8 pt-14">
+            <Folder
+              name="Field studies"
+              items={papers("dunes", "tide", "orchard", "snow")}
+              action={<IconButton label="Add a study" icon={<Plus />} variant="default" size="sm" />}
+              className="w-52"
+            />
+            <Folder name="Night reels" items={papers("dusk", "signal", "night")} className="w-52" />
+          </div>
+        </Tile>
+        <Tile names={[["Orb", "components/orb.md"]]}>
+          <Agent />
+        </Tile>
+        <Tile names={[["Journey", "components/journey.md"]]}>
+          <Flight />
         </Tile>
       </div>
 

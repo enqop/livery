@@ -24,6 +24,7 @@
 - [Breadcrumb](https://ui.enqop.com/md/components/breadcrumb.md): Where this page sits, with a way back to each level above it.
 - [Button](https://ui.enqop.com/md/components/button.md): Does something on this page.
 - [Card](https://ui.enqop.com/md/components/card.md): A surface for one subject: its title, its content and what can be done with it.
+- [Carousel](https://ui.enqop.com/md/components/carousel.md): Cards with one in the middle. Drag them, press one at the side, or use the arrow keys.
 - [Checkbox](https://ui.enqop.com/md/components/checkbox.md): One thing that can be on or off, applied when the form is sent.
 - [CodeBlock](https://ui.enqop.com/md/components/code-block.md): Code to read or to copy, with an optional explanation for each line.
 - [Combobox](https://ui.enqop.com/md/components/combobox.md): One choice from a long list, found by typing.
@@ -35,8 +36,11 @@
 - [DropdownMenu](https://ui.enqop.com/md/components/dropdown-menu.md): A list of actions behind one button.
 - [Empty](https://ui.enqop.com/md/components/empty.md): What a list or a page shows when it has nothing in it.
 - [Field](https://ui.enqop.com/md/components/field.md): Gives one control its label, its hint and its error, and connects all three for screen readers.
+- [Folder](https://ui.enqop.com/md/components/folder.md): A folder with its papers looking out. They fan out under a pointer, on focus, and when it is pressed.
+- [Glass](https://ui.enqop.com/md/components/glass.md): A pane of glass over a picture. One side of it is dark, so that words on it can always be read. Everything inside uses the dark colours of the theme.
 - [IconButton](https://ui.enqop.com/md/components/icon-button.md): A square button with an icon and no visible text. Its `label` is required.
 - [Input](https://ui.enqop.com/md/components/input.md): One line of text.
+- [Journey](https://ui.enqop.com/md/components/journey.md): How far something is on its way between two places. The traveller follows the curve.
 - [Kbd](https://ui.enqop.com/md/components/kbd.md): A keyboard shortcut, written the way the reader's own keyboard writes it.
 - [Lens](https://ui.enqop.com/md/components/lens.md): A drop of glass that can be moved over a picture. It bends what is behind it, in browsers that can, and is clear glass in the others.
 - [LikeButton](https://ui.enqop.com/md/components/like-button.md): Says "I like this", with a small celebration.
@@ -45,12 +49,14 @@
 - [Meter](https://ui.enqop.com/md/components/meter.md): How full something is right now.
 - [Progress](https://ui.enqop.com/md/components/progress.md): How far a task has come.
 - [NumberField](https://ui.enqop.com/md/components/number-field.md): A number that can be typed or changed one step at a time.
+- [Orb](https://ui.enqop.com/md/components/orb.md): A small ball of dots that shows what an agent is doing, with the words beside it. It takes the colour of the text around it.
 - [OtpField](https://ui.enqop.com/md/components/otp-field.md): A short code from an email, a text message or an authenticator app.
 - [PageHeader](https://ui.enqop.com/md/components/page-header.md): The start of a page inside an app: its name, its state and its actions.
 - [Pagination](https://ui.enqop.com/md/components/pagination.md): Moves through a long list one page at a time, and says how long it is.
 - [Popover](https://ui.enqop.com/md/components/popover.md): A small panel tied to the control that opened it.
 - [LinkProvider](https://ui.enqop.com/md/components/provider.md): Makes every link that Enqop UI renders use your router's link component. Without it, links are plain `<a>` elements and navigation reloads the page.
 - [RadioGroup](https://ui.enqop.com/md/components/radio-group.md): One choice from two to five, all visible.
+- [Receipt](https://ui.enqop.com/md/components/receipt.md): What was paid, on paper that comes out of a slot line by line.
 - [RollingNumber](https://ui.enqop.com/md/components/rolling-number.md): A number whose digits roll to their new place when it changes.
 - [Scrubber](https://ui.enqop.com/md/components/scrubber.md): A way through something long: a recording, a day, a history. The bars rise around the handle.
 - [Select](https://ui.enqop.com/md/components/select.md): One choice from a short list, in a popup.

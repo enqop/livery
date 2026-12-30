@@ -80,3 +80,15 @@ export const Playground: Story = {
 
 /** The navigation moves behind a menu button. */
 export const Phone: Story = { globals: { viewport: { value: "mobile1" } } };
+
+/** `foldable` adds a button that folds the sidebar to a rail of icons. */
+export const Foldable: Story = {
+  args: { foldable: true, defaultFolded: true },
+  play: async ({ canvas, userEvent }) => {
+    const nav = canvas.getByRole("navigation", { name: "Main" });
+    await expect(nav.querySelectorAll("a")).toHaveLength(6);
+    await userEvent.click(canvas.getByRole("button", { name: "Unfold the sidebar" }));
+    await expect(canvas.getByText("Workspace")).toBeVisible();
+    await userEvent.click(canvas.getByRole("button", { name: "Fold the sidebar" }));
+  },
+};

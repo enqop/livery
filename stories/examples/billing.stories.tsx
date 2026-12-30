@@ -27,6 +27,7 @@ import {
   NumberField,
   PageHeader,
   RadioGroup,
+  Receipt,
   Select,
   Separator,
   Switch,
@@ -74,6 +75,7 @@ function PlanTab() {
   const [plan, setPlan] = React.useState<Plan>(saved.plan);
   const [seats, setSeats] = React.useState(saved.seats);
   const [saving, setSaving] = React.useState(false);
+  const [paid, setPaid] = React.useState<{ plan: Plan; seats: number }>();
   const total = plans[plan] * (plan === "solo" ? 1 : seats);
   const before = plans[saved.plan] * (saved.plan === "solo" ? 1 : saved.seats);
   const changed = plan !== saved.plan || seats !== saved.seats;
@@ -123,6 +125,7 @@ function PlanTab() {
                 setTimeout(() => {
                   setSaving(false);
                   setSaved({ plan, seats });
+                  setPaid({ plan, seats: plan === "solo" ? 1 : seats });
                   toast.success("Plan changed", { description: `The next invoice is $${total}.` });
                 }, 700);
               }}
@@ -172,6 +175,26 @@ function PlanTab() {
       </div>
 
       <div className="flex flex-col gap-5">
+        {paid && (
+          <Receipt
+            key={`${paid.plan}-${paid.seats}`}
+            className="mx-auto"
+            title="Plan changed"
+            note="Studio Norte, 14 March 2027"
+            lines={[
+              {
+                count: paid.seats,
+                label: paid.plan === "team" ? "Team seat" : paid.plan === "pro" ? "Pro seat" : "Solo",
+                amount: `$${plans[paid.plan] * paid.seats}.00`,
+              },
+            ]}
+            total={`$${plans[paid.plan] * paid.seats}.00`}
+            totalLabel="A month"
+            code={`SN-2027-${paid.seats}`}
+            onTake={() => setPaid(undefined)}
+            takeLabel="Take it away"
+          />
+        )}
         <Card>
           <CardHeader>
             <CardTitle as="h2">This month</CardTitle>
@@ -354,6 +377,7 @@ function Billing() {
     <>
       <AppShell
         brand="Studio Norte"
+        foldable
         currentPath="/settings"
         nav={[
           {

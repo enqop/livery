@@ -74,7 +74,19 @@ Do it at once. Then `toast.success("Project archived", { action: { label: "Undo"
 
 ## One thing to play with
 
-A page someone opens for pleasure, or to feel a value change, can have one large control: a `Dial`, a `Scrubber`, a `SortableList`. Give it the most room and keep the rest quiet. In a tool, use `Slider` and `NumberField`.
+A page someone opens for pleasure, or to feel a value change, can have one large control: a `Dial`, a `Scrubber`, a `Carousel`, a `SortableList`. Give it the most room and keep the rest quiet. In a tool, use `Slider` and `NumberField`.
+
+## An agent at work
+
+`Orb` with one short line that says what it is doing now: "Reading the logs". Change its `state` when the kind of work changes. When the work is done, put the answer in the same place. Don't keep a history of every step on the page.
+
+## Words on a picture
+
+`Glass` over the picture, with the words on the dark side. Never set words on a picture without it, because the next picture will be a light one.
+
+## A sidebar people can put away
+
+`AppShell foldable`. Give every link an icon, and remember the choice with `onFoldedChange`.
 
 ## A page that arrives
 
@@ -82,4 +94,4 @@ A page someone opens for pleasure, or to feel a value change, can have one large
 
 ## Numbers
 
-`Stat` for the two to four numbers someone opens the page for. `Dial` when there is only one. `RollingNumber` for a number that changes while people look at it. `LineChart` for how one changed. `Meter` for how full something is. `Table` for everything else.
+`Stat` for the two to four numbers someone opens the page for. `Dial` when there is only one. `RollingNumber` for a number that changes while people look at it. `LineChart` for how one changed. `Meter` for how full something is. `Journey` for one thing on its way. `Table` for everything else.

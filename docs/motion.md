@@ -1,6 +1,6 @@
 # Motion
 
-Do you need a library for this? No. Everything here is CSS that the browser runs by itself, so it stays smooth while your JavaScript is busy. It adds about two kilobytes to your styles and nothing to your bundle.
+Do you need a library for this? No. Everything here is CSS that the browser runs by itself, so it stays smooth while your JavaScript is busy. The one exception is `Orb`, which draws its dots on a canvas. It adds about four kilobytes to your styles and nothing to your bundle.
 
 The theme decides how it feels. One number in the recipe, `motion`, sets how long things take, how far they travel and whether they swing a little at the end. Relay is short and dry. Enqop has some spring in it. You write the same classes in both.
 
@@ -11,6 +11,7 @@ The theme decides how it feels. One number in the recipe, `motion`, sets how lon
 | `enter` | The element comes up into its place when it is added to the page |
 | `enter-list` | Its children do that one after another |
 | `reveal` | The element arrives while people scroll to it |
+| `shimmer` | A light goes over words, while something is being worked on |
 
 ```tsx
 <ul className="enter-list flex flex-col gap-3">
@@ -33,6 +34,12 @@ These components move by themselves:
 | `ActionButton` | The button closes to a ring and opens again with the result |
 | `SortableList` | A row is picked up, and the others make room |
 | `LikeButton` | A small burst, once |
+| `Switch`, `Tabs` | The side in front leaves first, so the key stretches like a drop |
+| `Folder` | The papers fan out |
+| `Carousel` | The cards follow the finger, and then settle |
+| `Journey` | The traveller follows the curve |
+| `Receipt` | It is printed line by line, and falls when it is torn off |
+| `Orb` | The dots flow from one kind of work to the next |
 | `Dialog`, `Sheet`, `DropdownMenu` and other popups | They come from the place that opened them |
 
 ## One view becomes the next

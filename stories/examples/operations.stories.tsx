@@ -22,9 +22,12 @@ import {
   DropdownMenuTrigger,
   IconButton,
   Input,
+  Journey,
   Kbd,
   LineChart,
   Meter,
+  Orb,
+  type OrbState,
   PageHeader,
   Sheet,
   SheetContent,
@@ -45,6 +48,7 @@ import {
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import {
   Activity,
+  ArrowRight,
   BellOff,
   BookText,
   Boxes,
@@ -124,6 +128,47 @@ const start: TimelineItem[] = [
   { time: "02:58", title: "Deploy 8f2c1a finished", description: "Move card tokens to the new vault" },
 ];
 
+const steps: readonly [OrbState, string][] = [
+  ["reading", "Reading the logs of checkout"],
+  ["searching", "Comparing with 38 old incidents"],
+  ["writing", "Writing down what it found"],
+];
+
+/** An agent that works beside the people. It says what it does, and then what it knows. */
+function Assistant() {
+  const [step, setStep] = React.useState(0);
+  React.useEffect(() => {
+    if (step >= steps.length) return;
+    const timer = setTimeout(() => setStep(step + 1), 3200);
+    return () => clearTimeout(timer);
+  }, [step]);
+  const [state, label] = steps[step] ?? [];
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle as="h2">Assistant</CardTitle>
+        {!state && (
+          <CardAction>
+            <Button size="sm" variant="ghost" onClick={() => setStep(0)}>
+              Look again
+            </Button>
+          </CardAction>
+        )}
+      </CardHeader>
+      <CardContent className="min-h-20">
+        {state ? (
+          <Orb state={state} label={label} size={32} />
+        ) : (
+          <p className="enter">
+            Deploy 8f2c1a reads card tokens from the new vault, and the vault refuses 31% of them. A rollback
+            would stop it.
+          </p>
+        )}
+      </CardContent>
+    </Card>
+  );
+}
+
 function Operations() {
   const [events, setEvents] = React.useState(start);
   const [owner, setOwner] = React.useState<string>();
@@ -157,6 +202,7 @@ function Operations() {
     <>
       <AppShell
         brand="Nightdesk"
+        foldable
         currentPath="/incidents/214"
         nav={[
           {
@@ -351,6 +397,23 @@ function Operations() {
           </div>
 
           <div className="flex flex-col gap-5">
+            {rolling ? (
+              <Card className="enter">
+                <CardContent>
+                  <Journey
+                    label="Rollback of checkout"
+                    from={{ name: "8f2c1a", note: "Failing" }}
+                    to={{ name: "7e90b1", note: "Yesterday" }}
+                    value={33}
+                    icon={<ArrowRight />}
+                    figure="4 of 12"
+                    caption="machines are back"
+                  />
+                </CardContent>
+              </Card>
+            ) : (
+              <Assistant />
+            )}
             <Card>
               <CardHeader>
                 <CardTitle as="h2">What happened</CardTitle>

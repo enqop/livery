@@ -84,12 +84,17 @@ React components on Base UI and Tailwind CSS 4, with themes that change everythi
 | [Avatar](components/avatar.md) | A person's picture, or their initials. |
 | [Badge](components/badge.md) | A short status or category beside the thing it describes. |
 | [Card](components/card.md) | A surface for one subject: its title, its content and what can be done with it. |
+| [Carousel](components/carousel.md) | Cards with one in the middle. Drag them, press one at the side, or use the arrow keys. |
 | [CodeBlock](components/code-block.md) | Code to read or to copy, with an optional explanation for each line. |
 | [DescriptionList](components/description-list.md) | The facts about one thing: names on one side, values on the other. |
 | [Dial](components/dial.md) | A number on a ring, with the digits in the middle. It can be a gauge or a control. |
+| [Folder](components/folder.md) | A folder with its papers looking out. They fan out under a pointer, on focus, and when it is pressed. |
+| [Glass](components/glass.md) | A pane of glass over a picture. One side of it is dark, so that words on it can always be read. Everything inside uses the dark colours of the theme. |
+| [Journey](components/journey.md) | How far something is on its way between two places. The traveller follows the curve. |
 | [Kbd](components/kbd.md) | A keyboard shortcut, written the way the reader's own keyboard writes it. |
 | [Lens](components/lens.md) | A drop of glass that can be moved over a picture. It bends what is behind it, in browsers that can, and is clear glass in the others. |
 | [LineChart](components/line-chart.md) | How numbers change over time, with exact values under the pointer or the arrow keys. |
+| [Receipt](components/receipt.md) | What was paid, on paper that comes out of a slot line by line. |
 | [RollingNumber](components/rolling-number.md) | A number whose digits roll to their new place when it changes. |
 | [Separator](components/separator.md) | A thin line between two groups. |
 | [Sparkline](components/sparkline.md) | The shape of a number over time, small enough to sit beside it. |
@@ -105,6 +110,7 @@ React components on Base UI and Tailwind CSS 4, with themes that change everythi
 | [Empty](components/empty.md) | What a list or a page shows when it has nothing in it. |
 | [Meter](components/meter.md) | How full something is right now. |
 | [Progress](components/progress.md) | How far a task has come. |
+| [Orb](components/orb.md) | A small ball of dots that shows what an agent is doing, with the words beside it. It takes the colour of the text around it. |
 | [Skeleton](components/skeleton.md) | A quiet placeholder in the shape of content that is still loading. |
 | [Spinner](components/spinner.md) | A dot travelling between two stems. It takes the size and colour of the text around it. |
 | [Toaster](components/toast.md) | Where toasts appear. Render it once, near the root of the app. |

@@ -20,6 +20,7 @@ import { Dial } from "@enqop/ui";
 | `unit` | `string` | Set smaller, after the number. Default: `"%"`. |
 | `caption` | `React.ReactNode` | A few words under the number. |
 | `onValueChange` | `(value: number) => void` | Makes it a control: the end of the ring can be dragged, and the arrow keys work. |
+| `look` | `"ring" \| "knob"` | `ring` shows how full something is. `knob` is a metal knob to turn, for a control. Default: `"ring"`. |
 | `className` | `string` | Sets the size: `w-56`. Default: `"w-48"`. |
 
 ## Examples
@@ -48,6 +49,29 @@ function Temperature() {
       unit="°"
       caption={value > 24 ? "Warm" : value < 17 ? "Cool" : "Comfortable"}
       className="w-60"
+    />
+  );
+}
+```
+
+### Knob
+
+A metal knob, for a value people set by hand. The mark on it is what they turn.
+
+```tsx
+function Heating() {
+  const [value, setValue] = React.useState(21);
+  return (
+    <Dial
+      look="knob"
+      label="Heating"
+      value={value}
+      onValueChange={setValue}
+      min={10}
+      max={30}
+      unit="°"
+      caption="Living room"
+      className="w-64"
     />
   );
 }

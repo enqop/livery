@@ -1,5 +1,6 @@
 import {
   ButtonLink,
+  Carousel,
   ColorModeButton,
   DescriptionList,
   EnqopWordmark,
@@ -14,6 +15,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import * as React from "react";
 import { expect } from "storybook/test";
+import { Cover } from "./parts/covers";
 import { DrillPreview, IncidentPreview } from "./parts/previews";
 import { RequestPath } from "./parts/request-path";
 
@@ -49,6 +51,16 @@ const writing = [
   { date: "20 Feb", title: "A rollback is not a defeat", minutes: 7 },
   { date: "3 Jan", title: "Explaining a cache with a corner shop", minutes: 5 },
 ];
+
+const walks = [
+  { id: "dunes", title: "Shaped by wind", description: "Nine days, one ridge, no footprints." },
+  { id: "tide", title: "Low water", description: "What a harbour keeps when the sea goes out." },
+  { id: "orchard", title: "Orchard rows", description: "Counted from above, picked by hand." },
+  { id: "dusk", title: "Slow evenings", description: "The sun takes an hour here. So did I." },
+  { id: "snow", title: "First snow", description: "Everything loud is under it." },
+  { id: "signal", title: "Warning light", description: "A lamp that has worked since 1911." },
+  { id: "night", title: "Open late", description: "Three streets that never close." },
+] as const;
 
 /** Two stems and what they hold. The disc follows the pointer, but it can't leave. */
 function Held() {
@@ -175,9 +187,22 @@ function Portfolio() {
           </ul>
         </section>
 
+        <section className="border-separator border-y bg-card py-16 lg:py-24">
+          <div className="page">
+            <h2 className="type-title text-center">Away from the screen</h2>
+            <Carousel
+              label="Pictures from walks"
+              layout="arc"
+              defaultValue="dusk"
+              className="mt-8"
+              items={walks.map((walk) => ({ ...walk, media: <Cover name={walk.id} /> }))}
+            />
+          </div>
+        </section>
+
         <section
           id="about"
-          className="page scroll-mt-16 grid gap-x-16 gap-y-8 pb-20 lg:grid-cols-[22rem_minmax(0,1fr)] lg:pb-32"
+          className="page scroll-mt-16 grid gap-x-16 gap-y-8 py-16 lg:grid-cols-[22rem_minmax(0,1fr)] lg:py-24"
         >
           <h2 className="type-title">About</h2>
           <div className="grid gap-x-16 gap-y-10 md:grid-cols-2">

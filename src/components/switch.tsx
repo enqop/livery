@@ -47,7 +47,7 @@ export function Switch({
         )}
       >
         <Base.Root
-          className="group/switch relative flex h-7 w-12.5 shrink-0 items-center rounded-(--track) bg-input p-[3px] transition-[background-color,filter] duration-(--duration-base) [--track:min(var(--control-radius),0.875rem)] hover:brightness-105 data-checked:bg-signal"
+          className="group/switch relative flex h-7 w-12.5 shrink-0 items-center rounded-(--track) bg-input shadow-[inset_0_1px_3px_oklch(0.2_0.02_160/0.28)] transition-[background-color,filter] duration-(--duration-base) [--track:min(var(--control-radius),0.875rem)] hover:brightness-105 data-checked:bg-signal"
           {...props}
         >
           {/* A line for on and a ring for off, so the colour is not the only sign. */}
@@ -59,7 +59,8 @@ export function Switch({
             aria-hidden
             className="absolute end-2.5 size-2 rounded-full border-[1.5px] border-background transition-opacity duration-(--duration-base) group-data-checked/switch:opacity-0"
           />
-          <Base.Thumb className="knob relative block h-full w-[calc(var(--spacing)*7-6px)] rounded-[max(0px,calc(var(--track)-3px))] transition-[translate,width] duration-(--duration-slow) ease-(--ease-settle) group-active/switch:w-[calc(var(--spacing)*8.5-6px)] data-checked:translate-x-[calc(var(--spacing)*5.5)] group-active/switch:data-checked:translate-x-[calc(var(--spacing)*4)]" />
+          {/* The side in front leaves first and the other follows, so the key stretches like a drop. */}
+          <Base.Thumb className="knob switch-key absolute inset-y-[3px] rounded-[max(0px,calc(var(--track)-3px))]" />
         </Base.Root>
         <span className={cn("min-w-0", hideLabel && "sr-only")}>
           <span className="block text-ui leading-7">{label}</span>

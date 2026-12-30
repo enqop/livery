@@ -133,6 +133,37 @@
   }
 }
 
+/* Where the direction is known, the side in front leaves first, and the hold stretches on its way. */
+.hold-list:is([data-activation-direction="right"], [data-activation-direction="down"])::before {
+  transition-duration: var(--duration-slow), var(--duration-base), var(--duration-base), var(--duration-slow);
+  transition-property: top, right, bottom, left;
+}
+.hold-list:is([data-activation-direction="left"], [data-activation-direction="up"])::before {
+  transition-duration: var(--duration-base), var(--duration-slow), var(--duration-slow), var(--duration-base);
+  transition-property: top, right, bottom, left;
+}
+
+/* The key of a switch. */
+.switch-key {
+  --key: calc(var(--spacing) * 7 - 6px);
+  inset-inline: 3px calc(100% - 3px - var(--key));
+  transition:
+    inset-inline-start var(--duration-base) var(--ease-settle),
+    inset-inline-end var(--duration-slow) var(--ease-settle);
+  .group\/switch:active & {
+    inset-inline-end: calc(100% - 9px - var(--key));
+  }
+  &[data-checked] {
+    inset-inline: calc(100% - 3px - var(--key)) 3px;
+    transition:
+      inset-inline-start var(--duration-slow) var(--ease-settle),
+      inset-inline-end var(--duration-base) var(--ease-settle);
+    .group\/switch:active & {
+      inset-inline: calc(100% - 9px - var(--key)) 3px;
+    }
+  }
+}
+
 /* ---- Gauge ----
    The track of a meter or a progress bar, and the part of it that is filled. */
 @utility gauge {

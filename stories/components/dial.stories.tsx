@@ -37,3 +37,27 @@ export const Control: Story = {
     await expect(canvas.getByRole("slider")).toHaveAttribute("aria-valuetext", "21.5°");
   },
 };
+
+/** A metal knob, for a value people set by hand. The mark on it is what they turn. */
+export const Knob: Story = {
+  render: function Heating() {
+    const [value, setValue] = React.useState(21);
+    return (
+      <Dial
+        look="knob"
+        label="Heating"
+        value={value}
+        onValueChange={setValue}
+        min={10}
+        max={30}
+        unit="°"
+        caption="Living room"
+        className="w-64"
+      />
+    );
+  },
+  play: async ({ canvas }) => {
+    await fireEvent.change(canvas.getByRole("slider"), { target: { value: "26" } });
+    await expect(canvas.getByRole("slider")).toHaveAttribute("aria-valuetext", "26°");
+  },
+};

@@ -20,6 +20,8 @@ export interface DialProps {
   caption?: React.ReactNode;
   /** Makes it a control: the end of the ring can be dragged, and the arrow keys work. */
   onValueChange?: (value: number) => void;
+  /** `ring` shows how full something is. `knob` is a metal knob to turn, for a control. @default "ring" */
+  look?: "ring" | "knob";
   /** Sets the size: `w-56`. @default "w-48" */
   className?: string;
 }
@@ -75,6 +77,7 @@ export function Dial({
   unit = "%",
   caption,
   onValueChange,
+  look = "ring",
   className,
 }: DialProps) {
   const [held, setHeld] = React.useState(false);
@@ -84,7 +87,11 @@ export function Dial({
     const box = event.currentTarget.getBoundingClientRect();
     const x = event.clientX - (box.left + box.width / 2);
     const y = event.clientY - (box.top + box.height / 2);
-    const angle = (Math.atan2(x, -y) / (2 * Math.PI) + 1) % 1;
+    const angle =
+      look === "knob"
+        ? // A knob starts at the lower left and leaves the lowest quarter free.
+          Math.min(1, ((Math.atan2(x, -y) / (2 * Math.PI) + 1.375) % 1) / 0.75)
+        : (Math.atan2(x, -y) / (2 * Math.PI) + 1) % 1;
     // Past the top it stops at the end, and doesn't start again from zero.
     const next = Math.abs(angle - share) > 0.5 ? (share > 0.5 ? 1 : 0) : angle;
     const stepped = Math.round((min + next * (max - min)) / step) * step;
@@ -108,26 +115,50 @@ export function Dial({
       style={{ "--dial": share } as React.CSSProperties}
       {...semantics}
     >
-      <Ticks />
-      <Ticks passed />
-      <div className="dial-track" />
-      <div className="dial-arc" />
-      <div className="dial-start" />
-      <div className="dial-end" />
+      {look === "knob" ? (
+        <>
+          <div className="dial-scale" />
+          <div className="dial-body" />
+          <div className="dial-mark" />
+          <div className="dial-face" />
+        </>
+      ) : (
+        <>
+          <Ticks />
+          <Ticks passed />
+          <div className="dial-track" />
+          <div className="dial-arc" />
+          <div className="dial-start" />
+          <div className="dial-end" />
+        </>
+      )}
       <div
         aria-hidden="true"
-        className="inset-0 flex flex-col items-center justify-center gap-[2cqw] text-center"
+        className={cn(
+          "inset-0 flex flex-col items-center justify-center gap-[2cqw] text-center",
+          look === "knob" && "text-white",
+        )}
       >
-        <span className="flex items-baseline font-(--display-weight) font-heading text-[21cqw] leading-none tracking-(--display-tracking)">
+        <span
+          className={cn(
+            "flex items-baseline font-(--display-weight) font-heading leading-none tracking-(--display-tracking)",
+            look === "knob" ? "text-[14cqw]" : "text-[21cqw]",
+          )}
+        >
           <RollingNumber value={value} />
           <span className="ms-[0.08em] text-[0.5em]">{unit}</span>
         </span>
-        {caption && (
+        {caption && look === "ring" && (
           <span className="max-w-[52cqw] text-balance text-[max(0.75rem,5.6cqw)] text-muted-foreground leading-tight">
             {caption}
           </span>
         )}
       </div>
+      {caption && look === "knob" && (
+        <span className="inset-x-0 bottom-0 text-center text-[max(0.75rem,5.6cqw)] text-muted-foreground leading-tight">
+          {caption}
+        </span>
+      )}
       {onValueChange && (
         <input
           type="range"
