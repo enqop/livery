@@ -1,0 +1,72 @@
+# Patterns
+
+How the components fit together. Each pattern is a start, not a rule.
+
+## Which frame
+
+| You are making | Start with |
+| --- | --- |
+| A tool people work in all day | `AppShell`, and a `PageHeader` on every page |
+| A website, documentation, a course | `SiteHeader`, then sections with the `page` class |
+| One task, such as sign in or a lesson | No navigation. One narrow column, and a way out |
+
+## A page in a tool
+
+```tsx
+<AppShell brand="Atlas" currentPath={pathname} nav={nav}>
+  <PageHeader title="Deploys" actions={<Button><Plus /> New deploy</Button>} />
+  <div className="grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1fr)_21rem]">
+    <div className="flex flex-col gap-5">{/* what people came for */}</div>
+    <div className="flex flex-col gap-5">{/* facts and history */}</div>
+  </div>
+</AppShell>
+```
+
+Start every grid with `grid-cols-1`. Without it a wide table can push the page sideways on a phone.
+
+## A section on a website
+
+```tsx
+<section className="page grid gap-x-16 gap-y-8 py-16 lg:grid-cols-[22rem_minmax(0,1fr)] lg:py-24">
+  <h2 className="type-title">Writing</h2>
+  <div>…</div>
+</section>
+```
+
+Set the first line of a site in `type-display` and give it room. Let one thing on the page be large.
+
+## A form
+
+- `Form` around everything, `Field` around each control, and the same `name` on the field and in the errors from your server.
+- One column. Two fields share a row only when they are read as one, such as a date and a time.
+- Put the button at the start of the last line and name what it does.
+- Keep it enabled. Pressing it shows what is missing.
+
+## A setting that saves itself
+
+`Switch position="end"` in a card, one per line. Save on change. If saving fails, switch it back and say so with `toast.error`.
+
+## A list that can be long
+
+`Table` in a `Card`, `Pagination` below it. Details of a row open in a `Sheet`, so the list keeps its place.
+
+## The four states of everything
+
+| State | Show |
+| --- | --- |
+| Loading | `Skeleton` in the shape of what comes, for more than half a second |
+| Empty | `Empty` with the first step |
+| Failed | `Alert tone="destructive"` where the content would be, with a way to try again |
+| There | The content |
+
+## Doing something that can be undone
+
+Do it at once. Then `toast.success("Project archived", { action: { label: "Undo", onClick: restore } })`.
+
+## Doing something that can't
+
+`AlertDialog`. Name the thing in the title and what goes with it in the description.
+
+## Numbers
+
+`Stat` for the two to four numbers someone opens the page for. `LineChart` for how one changed. `Meter` for how full something is. `Table` for everything else.
