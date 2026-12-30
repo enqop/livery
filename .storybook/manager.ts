@@ -1,22 +1,22 @@
 import { addons } from "storybook/manager-api";
 import { frame, LOOK, type Look } from "../stories/docs/kit/frame";
 
-/** Enqop in dark, for the moment before the page has said what it looks like. */
+/** Enqop in light, for the moment before the page has said what it looks like. */
 const first: Look = {
-  mode: "dark",
-  page: "#080706",
-  card: "#11100f",
-  ink: "#eeedec",
-  quiet: "#969592",
-  line: "#222221",
-  edge: "#6f6e6c",
-  muted: "#1e1e1c",
-  signal: "#ffd026",
-  hold: "#1c1c1b",
-  onHold: "#eeedec",
-  stem: "#ffd026",
-  stemWidth: "2px",
-  stemHeight: "44%",
+  mode: "light",
+  page: "#f5f7f6",
+  card: "#ffffff",
+  ink: "#0e1a15",
+  quiet: "#575e5b",
+  line: "#eaedec",
+  edge: "#828a86",
+  muted: "#eef1ef",
+  signal: "#0e855c",
+  hold: "#162b24",
+  onHold: "#fdfefd",
+  stem: "#0e855c",
+  stemWidth: "0px",
+  stemHeight: "100%",
   holdRadius: "0.875rem",
   fontBase: '"Mona Sans", ui-sans-serif, system-ui, sans-serif',
   fontCode: '"Commit Mono", ui-monospace, Menlo, Consolas, monospace',
@@ -38,6 +38,7 @@ function dress(look: Look) {
   const { style } = document.documentElement;
   style.setProperty("--hold", look.hold);
   style.setProperty("--on-hold", look.onHold);
+  style.setProperty("--hover", `color-mix(in oklab, ${look.ink} 7%, transparent)`);
   style.setProperty("--stem", look.stem);
   style.setProperty("--stem-width", look.stemWidth);
   style.setProperty("--stem-height", look.stemHeight);
