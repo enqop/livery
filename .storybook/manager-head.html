@@ -1,0 +1,30 @@
+<style>
+  @font-face {
+    font-family: "Instrument Sans";
+    src: url("./fonts/instrument-sans.woff2") format("woff2");
+    font-weight: 400 700;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Commit Mono";
+    src: url("./fonts/commit-mono.woff2") format("woff2");
+    font-weight: 200 700;
+    font-display: swap;
+  }
+  /* The page you are on, held between two stems, as in the design system itself. */
+  #storybook-explorer-tree .sidebar-item[data-selected="true"] {
+    color: #23122d !important;
+  }
+  #storybook-explorer-tree .sidebar-item[data-selected="true"]::before {
+    border-radius: 0 !important;
+    background: #ffd026 !important;
+    box-shadow: inset 3px 0 var(--stem), inset -3px 0 var(--stem);
+  }
+  #storybook-explorer-tree .sidebar-item[data-selected="true"] :is(button, a) {
+    background: transparent !important;
+    color: #23122d !important;
+  }
+  #storybook-explorer-tree .sidebar-item svg {
+    color: inherit !important;
+  }
+</style>

@@ -1,0 +1,22 @@
+@import "tailwindcss";
+@import "../src/styles/index.css";
+@import "../src/styles/themes/dusk.css";
+@import "../src/styles/themes/enamel.css";
+@import "../src/styles/themes/relay.css";
+@source "../src";
+@source "../stories";
+
+/* Storybook's own frame around the documentation. */
+.sbdocs.sbdocs-wrapper {
+  padding: clamp(1.5rem, 5vw, 4.5rem) clamp(1rem, 4vw, 3rem) 6rem;
+  background: transparent;
+}
+.sbdocs.sbdocs-content {
+  max-width: 66rem;
+}
+.docblock-argstable {
+  background: var(--card);
+}
+.docblock-argstable a {
+  text-decoration: underline;
+}
