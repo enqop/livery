@@ -5,6 +5,7 @@ export * from "./components/alert-dialog.js";
 export * from "./components/app-shell.js";
 export * from "./components/avatar.js";
 export * from "./components/badge.js";
+export * from "./components/block-chart.js";
 export * from "./components/breadcrumb.js";
 export * from "./components/button.js";
 export * from "./components/card.js";

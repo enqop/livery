@@ -21,6 +21,7 @@
 - [AppShell](https://ui.enqop.com/md/components/app-shell.md): The frame of a tool: navigation at the side, work in the middle. On a phone the navigation moves into a sheet.
 - [Avatar](https://ui.enqop.com/md/components/avatar.md): A person's picture, or their initials.
 - [Badge](https://ui.enqop.com/md/components/badge.md): A short status or category beside the thing it describes.
+- [BlockChart](https://ui.enqop.com/md/components/block-chart.md): Numbers in two directions as blocks that stand on a floor. The value under the pointer or the arrow keys is written above it.
 - [Breadcrumb](https://ui.enqop.com/md/components/breadcrumb.md): Where this page sits, with a way back to each level above it.
 - [Button](https://ui.enqop.com/md/components/button.md): Does something on this page.
 - [Card](https://ui.enqop.com/md/components/card.md): A surface for one subject: its title, its content and what can be done with it.

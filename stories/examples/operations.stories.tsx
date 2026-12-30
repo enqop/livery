@@ -6,6 +6,7 @@ import {
   AppShell,
   Avatar,
   Badge,
+  BlockChart,
   Button,
   Card,
   CardAction,
@@ -115,6 +116,13 @@ const services = [
     load: [0, 0, 1, 0, 0, 0, 0],
   },
 ] as const;
+
+/** Failed requests of checkout, by zone and machine. The new version is on all of them. */
+const failing = [
+  [31, 28, 34, 30],
+  [29, 36, 33, 27],
+  [32, 30, 38, 29],
+];
 
 const start: TimelineItem[] = [
   { time: "03:06", title: "Yuki Mori was called", description: "Second in line, no answer yet" },
@@ -349,6 +357,25 @@ function Operations() {
                   limit={{ value: 500, label: "Objective" }}
                   events={[{ at: 29 - from, label: "Deploy 8f2c1a" }]}
                   height="15rem"
+                />
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle as="h2">Machines of checkout</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <BlockChart
+                  hideLabel
+                  label="Failed requests by zone and machine"
+                  rows={["Zone A", "Zone B", "Zone C"]}
+                  columns={["01", "02", "03", "04"]}
+                  values={rolling ? [...failing.slice(0, 2), [1, 0, 2, 1]] : failing}
+                  max={40}
+                  rise={1.8}
+                  limit={{ value: 5, label: "the limit of" }}
+                  format={(value) => `${value}%`}
                 />
               </CardContent>
             </Card>

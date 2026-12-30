@@ -94,4 +94,4 @@ A page someone opens for pleasure, or to feel a value change, can have one large
 
 ## Numbers
 
-`Stat` for the two to four numbers someone opens the page for. `Dial` when there is only one. `RollingNumber` for a number that changes while people look at it. `LineChart` for how one changed. `Meter` for how full something is. `Journey` for one thing on its way. `Table` for everything else.
+`Stat` for the two to four numbers someone opens the page for. `Dial` when there is only one. `RollingNumber` for a number that changes while people look at it. `LineChart` for how one changed. `BlockChart` for where the peaks are in two directions, such as day and hour. `Meter` for how full something is. `Journey` for one thing on its way. `Table` for everything else.

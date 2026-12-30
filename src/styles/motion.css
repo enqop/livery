@@ -730,3 +730,50 @@
     0 0 0 1cqw oklch(0.72 0 0);
   color: white;
 }
+
+/* ---- BlockChart ---- */
+@property --high {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+.blocks-floor {
+  fill: color-mix(in oklab, var(--foreground) 5%, transparent);
+}
+.blocks-one {
+  --tone: color-mix(in oklab, var(--foreground) calc(14% + var(--share) * 52%), var(--card));
+  /* A wave that starts at the back. */
+  transition: --high calc(var(--duration-slow) * 1.4) var(--ease-settle) calc(var(--turn) * 16ms);
+  @starting-style {
+    --high: 0;
+  }
+  &[data-over] {
+    --tone: var(--destructive);
+  }
+  &[data-lit] {
+    --tone: var(--signal);
+  }
+  & > * {
+    transition:
+      fill var(--duration-fast),
+      opacity var(--duration-fast);
+  }
+  &[data-front] > * {
+    opacity: 0.22;
+  }
+}
+.blocks-top {
+  fill: var(--tone);
+  stroke: color-mix(in oklab, var(--foreground) 45%, var(--tone));
+  stroke-width: 0.5px;
+  stroke-linejoin: round;
+  transform: translateY(calc(var(--high) * -1px));
+}
+.blocks-left {
+  fill: color-mix(in oklab, var(--tone) 80%, black);
+  transform: translateY(calc(var(--foot) * 1px)) skewY(26.565deg) scaleY(var(--high));
+}
+.blocks-right {
+  fill: color-mix(in oklab, var(--tone) 60%, black);
+  transform: translateY(calc(var(--foot) * 1px)) skewY(-26.565deg) scaleY(var(--high));
+}

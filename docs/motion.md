@@ -38,6 +38,7 @@ These components move by themselves:
 | `Folder` | The papers fan out |
 | `Carousel` | The cards follow the finger, and then settle |
 | `Journey` | The traveller follows the curve |
+| `BlockChart` | Blocks rise and sink with their numbers, in a wave from the back |
 | `Receipt` | It is printed line by line, and falls when it is torn off |
 | `Orb` | The dots flow from one kind of work to the next |
 | `Dialog`, `Sheet`, `DropdownMenu` and other popups | They come from the place that opened them |

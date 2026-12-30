@@ -1,5 +1,6 @@
 import {
   ActionButton,
+  BlockChart,
   Button,
   Card,
   Carousel,
@@ -320,6 +321,48 @@ function Agent() {
   );
 }
 
+const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+const hours = Array.from({ length: 12 }, (_, index) => `${String(index * 2).padStart(2, "0")}:00`);
+const crowds = {
+  library: [5, 5, 560, 120],
+  bar: [11, 2, 90, 620],
+} as const;
+
+function Visits() {
+  const [place, setPlace] = React.useState<string>("library");
+  const [peak, wide, week, weekend] = crowds[place as keyof typeof crowds];
+  return (
+    <div className="flex flex-1 flex-col gap-4 p-6 pb-2">
+      <ToggleGroup
+        label="Place"
+        size="sm"
+        value={place}
+        onValueChange={setPlace}
+        items={[
+          { value: "library", label: "Library" },
+          { value: "bar", label: "Night bar" },
+        ]}
+      />
+      <BlockChart
+        className="my-auto"
+        label="Visits by day and hour"
+        rows={days}
+        columns={hours}
+        max={720}
+        values={days.map((_, day) =>
+          hours.map((_, slot) =>
+            Math.round(
+              20 +
+                Math.exp(-((slot - peak) ** 2) / wide) * (day < 5 ? week : weekend) +
+                ((day * 37 + slot * 53) % 90),
+            ),
+          ),
+        )}
+      />
+    </div>
+  );
+}
+
 function Printer() {
   const [table, setTable] = React.useState(9);
   const [there, setThere] = React.useState(true);
@@ -425,10 +468,16 @@ export function Board({ look }: { look: string }) {
       </div>
 
       <div className="breathe">
+        <Tile names={[["BlockChart", "components/block-chart.md"]]} className="[--share:1.6]">
+          <Visits />
+        </Tile>
         <Tile names={[["RollingNumber", "components/rolling-number.md"]]}>
           <Price />
         </Tile>
-        <Tile names={[["Lens", "components/lens.md"]]} over className="[--share:1.6]">
+      </div>
+
+      <div className="breathe">
+        <Tile names={[["Lens", "components/lens.md"]]} over>
           <div className="relative flex-1 overflow-clip">
             <Coast className="absolute inset-0 size-full" />
             <Lens at={{ x: 0.76, y: 0.42 }} />

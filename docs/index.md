@@ -83,6 +83,7 @@ React components on Base UI and Tailwind CSS 4, with themes that change everythi
 | --- | --- |
 | [Avatar](components/avatar.md) | A person's picture, or their initials. |
 | [Badge](components/badge.md) | A short status or category beside the thing it describes. |
+| [BlockChart](components/block-chart.md) | Numbers in two directions as blocks that stand on a floor. The value under the pointer or the arrow keys is written above it. |
 | [Card](components/card.md) | A surface for one subject: its title, its content and what can be done with it. |
 | [Carousel](components/carousel.md) | Cards with one in the middle. Drag them, press one at the side, or use the arrow keys. |
 | [CodeBlock](components/code-block.md) | Code to read or to copy, with an optional explanation for each line. |
