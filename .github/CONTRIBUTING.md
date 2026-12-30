@@ -14,11 +14,11 @@ Nobody picks a version or makes a tag by hand. Every pull request becomes one co
 | `docs:`, `test:`, `ci:`, `build:`, `chore:`, `style:`, `refactor:` | no release       |                |
 
 1. A pull request is merged into `main`, and CI passes.
-2. The Release workflow finds the next version, and makes the tag and the GitHub release with what is new.
+2. The Release workflow finds the next version, makes the tag and the GitHub release with what is new, and publishes the package to npm.
 
-The workflow never pushes to `main`, so the version in `package.json` stays as it is. The tag is the real one.
+The workflow never pushes to `main`, so `package.json` always says `0.0.0-development` there. The right version is written in the package just before it is published.
 
-Nothing goes to npm yet. For that, add `@semantic-release/npm` to `.releaserc.json` and set up trusted publishing on npm. It writes the version of the tag in the package before it is published.
+npm trusts the file `release.yml` in this repository, so there is no token. If you rename that file, change it in the [settings of the package](https://www.npmjs.com/package/@enqop/livery/access) too.
 
 ### Version 1.0.0
 

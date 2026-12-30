@@ -1,6 +1,6 @@
 {
   "name": "@enqop/livery",
-  "version": "0.1.0",
+  "version": "0.0.0-development",
   "description": "Livery: a design system for React with themes that change everything, made for people and coding agents.",
   "keywords": [
     "react",
@@ -43,7 +43,7 @@
     "./package.json": "./package.json"
   },
   "bin": {
-    "enqop-livery": "./dist/cli/index.js"
+    "enqop-livery": "dist/cli/index.js"
   },
   "files": [
     "dist",

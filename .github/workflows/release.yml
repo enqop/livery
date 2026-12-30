@@ -10,6 +10,8 @@ on:
 
 permissions:
   contents: write
+  # npm knows this workflow by its identity, so there is no token to keep.
+  id-token: write
 
 concurrency:
   group: release
@@ -17,7 +19,7 @@ concurrency:
 
 jobs:
   release:
-    name: Version and Tag
+    name: Version, Tag and npm
     runs-on: ubuntu-latest
     timeout-minutes: 10
     if: >
@@ -32,22 +34,15 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@v7
         with: { node-version: 26 }
-      # Without a tag, semantic-release would start at 1.0.0. So the first one is the version we have.
-      - name: The first release
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          if [ -z "$(git tag --list 'v*')" ]; then
-            sed '1,/^## /d' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
-            version="v$(node -p 'require("./package.json").version')"
-            gh release create "$version" --target "$(git rev-parse HEAD)" --title "$version" --notes-file "$RUNNER_TEMP/notes.md"
-            git fetch --tags origin
-          fi
+      # The package is built on the way to npm, after its version is written.
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
       - name: The next release
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: >
           npx --yes
           -p semantic-release@26.0.3
+          -p @semantic-release/npm@14.0.1
           -p conventional-changelog-conventionalcommits@10.4.3
           semantic-release
