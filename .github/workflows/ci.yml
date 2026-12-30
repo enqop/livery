@@ -1,4 +1,4 @@
-name: Quality
+name: CI
 
 on:
   push:
@@ -13,12 +13,12 @@ permissions:
   contents: read
 
 concurrency:
-  group: quality-${{ github.ref }}
+  group: ci-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   quality:
-    name: Quality
+    name: Code Quality
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -45,7 +45,7 @@ jobs:
         run: bun run doctor
 
   package:
-    name: Tests and package
+    name: Tests and Package
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -62,7 +62,7 @@ jobs:
         run: git diff --exit-code -- docs .storybook/public/llms.txt
 
   stories:
-    name: Stories in ${{ matrix.theme }}
+    name: Storybook (${{ matrix.theme }})
     runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:
@@ -80,7 +80,7 @@ jobs:
           THEMES: ${{ matrix.theme }}
 
   storybook:
-    name: Documentation site
+    name: Documentation Build
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
