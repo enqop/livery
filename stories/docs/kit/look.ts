@@ -1,8 +1,10 @@
 import { parseColor, toHex } from "@enqop/ui/theme";
 import * as React from "react";
 import { addons } from "storybook/preview-api";
+import { LOOK, type Look } from "./frame";
 
 const root = document.documentElement;
+const attributes = { attributes: true, attributeFilter: ["data-theme", "data-mode"] };
 
 /** What the toolbar starts with: each example in its own theme, in dark. */
 export const initialGlobals = {
@@ -20,6 +22,10 @@ addons.ready().then((channel) => {
   channel.on("globalsUpdated", ({ globals }: { globals: Record<string, string> }) => {
     Object.assign(toolbar, globals);
   });
+  // The sidebar and the bars around the page wear the page's theme.
+  const tell = () => channel.emit(LOOK, readLook());
+  new MutationObserver(tell).observe(root, attributes);
+  if (root.dataset.theme) tell();
 });
 
 /** Puts the toolbar's theme on the page. Pages without stories have no decorator to do it. */
@@ -33,7 +39,7 @@ export function useLook() {
   return React.useSyncExternalStore(
     (changed) => {
       const observer = new MutationObserver(changed);
-      observer.observe(root, { attributes: true, attributeFilter: ["data-theme", "data-mode"] });
+      observer.observe(root, attributes);
       return () => observer.disconnect();
     },
     () => `${root.dataset.theme} ${root.dataset.mode}`,
@@ -51,3 +57,22 @@ export function readColor(value: string) {
 }
 
 export const readHex = (value: string) => toHex(readColor(value));
+
+/** The page's theme, as Storybook's own frame needs it. */
+export function readLook(): Look {
+  const style = getComputedStyle(root);
+  return {
+    mode: root.dataset.mode === "light" ? "light" : "dark",
+    page: readHex("var(--background)"),
+    card: readHex("var(--card)"),
+    ink: readHex("var(--foreground)"),
+    quiet: readHex("var(--muted-foreground)"),
+    line: readHex("var(--border)"),
+    edge: readHex("var(--input)"),
+    muted: readHex("var(--muted)"),
+    signal: readHex("var(--signal)"),
+    onSignal: readHex("var(--signal-foreground)"),
+    fontBase: style.getPropertyValue("--font-body"),
+    fontCode: style.getPropertyValue("--font-code"),
+  };
+}

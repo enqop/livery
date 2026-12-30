@@ -1,67 +1,50 @@
 import { addons } from "storybook/manager-api";
-import { create } from "storybook/theming/create";
+import { frame, LOOK, type Look } from "../stories/docs/kit/frame";
 
-/** The colours of the Enqop theme, as hex because Storybook can't read CSS variables. */
-const palettes = {
-  light: {
-    page: "#f7f4f8",
-    card: "#ffffff",
-    ink: "#23122d",
-    quiet: "#64566e",
-    line: "#dfd9e4",
-    edge: "#8e8298",
-    muted: "#eeeaf2",
-  },
-  dark: {
-    page: "#150a1b",
-    card: "#201327",
-    ink: "#f3eef6",
-    quiet: "#b4a9bd",
-    line: "#3c2d45",
-    edge: "#7d6d88",
-    muted: "#2c1f35",
-  },
+/** Enqop in dark, for the moment before the page has said what it looks like. */
+const first: Look = {
+  mode: "dark",
+  page: "#080808",
+  card: "#101010",
+  ink: "#f3f3f3",
+  quiet: "#a4a4a4",
+  line: "#2a2a2a",
+  edge: "#6d6d6d",
+  muted: "#1e1e1e",
+  signal: "#ffd026",
+  onSignal: "#0d0d0d",
+  fontBase: '"Instrument Sans", ui-sans-serif, system-ui, sans-serif',
+  fontCode: '"Commit Mono", ui-monospace, Menlo, Consolas, monospace',
 };
-type Mode = keyof typeof palettes;
 
-function frame(mode: Mode) {
-  const { page, card, ink, quiet, line, edge, muted } = palettes[mode];
-  return create({
-    base: mode,
+/** The last look of this tab, so that a reload starts with it. */
+function remembered(): Look {
+  try {
+    return { ...first, ...JSON.parse(sessionStorage.getItem(LOOK) ?? "{}") };
+  } catch {
+    return first;
+  }
+}
+
+let wordmark = "";
+
+/** Dresses the sidebar and the bars in the theme of the page they surround. */
+function dress(look: Look) {
+  const { style } = document.documentElement;
+  style.setProperty("--stem", look.ink);
+  style.setProperty("--signal", look.signal);
+  style.setProperty("--on-signal", look.onSignal);
+  const drawing = wordmark.replaceAll("#f3f3f3", look.ink).replaceAll("#ffd026", look.signal);
+  return frame(look, {
     brandTitle: "Enqop UI",
-    brandImage: `./wordmark-${mode}.svg`,
     brandUrl: "./",
-    fontBase: '"Instrument Sans", ui-sans-serif, system-ui, sans-serif',
-    fontCode: '"Commit Mono", ui-monospace, Menlo, Consolas, monospace',
-    colorPrimary: ink,
-    colorSecondary: mode === "light" ? "#5b3a70" : "#c9a7dd",
-    appBg: page,
-    appContentBg: card,
-    appPreviewBg: page,
-    appBorderColor: line,
-    appBorderRadius: 10,
-    textColor: ink,
-    textInverseColor: page,
-    textMutedColor: quiet,
-    barBg: card,
-    barTextColor: quiet,
-    barHoverColor: ink,
-    barSelectedColor: ink,
-    buttonBg: card,
-    buttonBorder: edge,
-    booleanBg: muted,
-    booleanSelectedBg: card,
-    inputBg: card,
-    inputBorder: edge,
-    inputTextColor: ink,
-    inputBorderRadius: 8,
+    brandImage: drawing ? `data:image/svg+xml,${encodeURIComponent(drawing)}` : `./wordmark-${look.mode}.svg`,
   });
 }
 
-const stems = (mode: Mode) => document.documentElement.style.setProperty("--stem", palettes[mode].ink);
-stems("dark");
+let look = remembered();
 addons.setConfig({
-  theme: frame("dark"),
+  theme: dress(look),
   sidebar: { showRoots: true },
   layoutCustomisations: {
     // A whole page has nothing to set, and needs the room.
@@ -69,16 +52,23 @@ addons.setConfig({
   },
 });
 
-/** The frame follows the light and dark button in the toolbar. */
 addons.register("enqop-ui", (api) => {
-  let mode: Mode = "dark";
-  const follow = ({ globals }: { globals: Record<string, unknown> }) => {
-    const next = globals.mode === "light" ? "light" : "dark";
-    if (next === mode) return;
-    mode = next;
-    stems(mode);
-    api.setOptions({ theme: frame(mode) });
-  };
-  api.on("setGlobals", follow);
-  api.on("globalsUpdated", follow);
+  const update = () => api.setOptions({ theme: dress(look) });
+  api.on(LOOK, (next: Look) => {
+    if (JSON.stringify(next) === JSON.stringify(look)) return;
+    look = next;
+    try {
+      sessionStorage.setItem(LOOK, JSON.stringify(look));
+    } catch {
+      // Storage can be blocked. A reload then starts in Enqop.
+    }
+    update();
+  });
+  fetch("./wordmark-dark.svg")
+    .then((response) => (response.ok ? response.text() : ""))
+    .then((drawing) => {
+      wordmark = drawing;
+      update();
+    })
+    .catch(() => {});
 });

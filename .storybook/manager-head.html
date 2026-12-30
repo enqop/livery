@@ -11,18 +11,37 @@
     font-weight: 200 700;
     font-display: swap;
   }
+  @font-face {
+    font-family: "Atkinson Hyperlegible Next";
+    src: url("./fonts/atkinson-hyperlegible-next.woff2") format("woff2");
+    font-weight: 200 800;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Special Gothic";
+    src: url("./fonts/special-gothic.woff2") format("woff2");
+    font-weight: 400 700;
+    font-stretch: 75% 125%;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Funnel Sans";
+    src: url("./fonts/funnel-sans.woff2") format("woff2");
+    font-weight: 300 800;
+    font-display: swap;
+  }
   /* The page you are on, held between two stems, as in the design system itself. */
   #storybook-explorer-tree .sidebar-item[data-selected="true"] {
-    color: #23122d !important;
+    color: var(--on-signal) !important;
   }
   #storybook-explorer-tree .sidebar-item[data-selected="true"]::before {
     border-radius: 0 !important;
-    background: #ffd026 !important;
+    background: var(--signal) !important;
     box-shadow: inset 3px 0 var(--stem), inset -3px 0 var(--stem);
   }
   #storybook-explorer-tree .sidebar-item[data-selected="true"] :is(button, a) {
     background: transparent !important;
-    color: #23122d !important;
+    color: var(--on-signal) !important;
   }
   #storybook-explorer-tree .sidebar-item svg {
     color: inherit !important;

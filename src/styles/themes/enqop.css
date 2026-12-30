@@ -1,4 +1,4 @@
-/* enqop: aubergine ink and lamp yellow. Superellipse corners, square type.
+/* enqop: lamp yellow on black, or on paper with aubergine ink. Superellipse corners, square type.
    Yellow means "now": what is current, focused or live. Nothing else is yellow. */
 @font-face {
   font-family: "Anybody";
@@ -30,23 +30,23 @@
   @supports (color: light-dark(white, black)) {
     :root:not([data-theme]),
     [data-theme="enqop"] {
-      --background: light-dark(oklch(0.971 0.006 310), oklch(0.17 0.036 312));
-      --foreground: light-dark(oklch(0.22 0.055 312), oklch(0.955 0.012 310));
-      --card: light-dark(oklch(1 0 0), oklch(0.215 0.042 312));
-      --popover: light-dark(oklch(1 0 0), oklch(0.245 0.044 312));
-      --muted: light-dark(oklch(0.943 0.011 308), oklch(0.265 0.044 312));
-      --muted-foreground: light-dark(oklch(0.475 0.042 312), oklch(0.75 0.03 310));
-      --border: light-dark(oklch(0.893 0.016 310), oklch(0.325 0.045 312));
-      --input: light-dark(oklch(0.625 0.035 310), oklch(0.56 0.045 311));
+      --background: light-dark(oklch(0.971 0.006 310), oklch(0.135 0 0));
+      --foreground: light-dark(oklch(0.22 0.055 312), oklch(0.965 0 0));
+      --card: light-dark(oklch(1 0 0), oklch(0.175 0 0));
+      --popover: light-dark(oklch(1 0 0), oklch(0.205 0 0));
+      --muted: light-dark(oklch(0.943 0.011 308), oklch(0.235 0 0));
+      --muted-foreground: light-dark(oklch(0.475 0.042 312), oklch(0.72 0 0));
+      --border: light-dark(oklch(0.893 0.016 310), oklch(0.285 0 0));
+      --input: light-dark(oklch(0.625 0.035 310), oklch(0.535 0 0));
 
       --primary: var(--foreground);
       --primary-foreground: var(--background);
-      --secondary: light-dark(oklch(0.918 0.021 308), oklch(0.31 0.05 312));
+      --secondary: light-dark(oklch(0.918 0.021 308), oklch(0.275 0 0));
       --signal: oklch(0.876 0.172 91);
-      --signal-foreground: oklch(0.22 0.055 312);
+      --signal-foreground: light-dark(oklch(0.22 0.055 312), oklch(0.16 0 0));
 
       --destructive: light-dark(oklch(0.55 0.21 24), oklch(0.7 0.18 22));
-      --destructive-foreground: light-dark(oklch(1 0 0), oklch(0.18 0.05 312));
+      --destructive-foreground: light-dark(oklch(1 0 0), oklch(0.15 0 0));
       --success: light-dark(oklch(0.55 0.13 158), oklch(0.77 0.15 158));
       --warning: light-dark(oklch(0.7 0.17 55), oklch(0.76 0.15 58));
       --info: light-dark(oklch(0.53 0.16 255), oklch(0.75 0.12 245));

@@ -1,37 +1,7 @@
 import { DocsContainer, type DocsContainerProps } from "@storybook/addon-docs/blocks";
 import * as React from "react";
-import { create } from "storybook/theming/create";
-import { applyToolbar, readHex, useLook } from "./look";
-
-/** Storybook's own blocks can't read CSS variables, so they get a theme made from them. */
-function storybookTheme(mode: "light" | "dark") {
-  return create({
-    base: mode,
-    fontBase: "var(--font-body)",
-    fontCode: "var(--font-code)",
-    colorPrimary: readHex("var(--primary)"),
-    colorSecondary: readHex("var(--link)"),
-    appBg: readHex("var(--background)"),
-    appContentBg: readHex("var(--background)"),
-    appPreviewBg: readHex("var(--background)"),
-    appBorderColor: readHex("var(--border)"),
-    appBorderRadius: 0,
-    textColor: readHex("var(--foreground)"),
-    textMutedColor: readHex("var(--muted-foreground)"),
-    barBg: readHex("var(--card)"),
-    barTextColor: readHex("var(--muted-foreground)"),
-    barSelectedColor: readHex("var(--foreground)"),
-    barHoverColor: readHex("var(--foreground)"),
-    buttonBg: readHex("var(--card)"),
-    buttonBorder: readHex("var(--input)"),
-    booleanBg: readHex("var(--muted)"),
-    booleanSelectedBg: readHex("var(--card)"),
-    inputBg: readHex("var(--field)"),
-    inputBorder: readHex("var(--input)"),
-    inputTextColor: readHex("var(--foreground)"),
-    inputBorderRadius: 6,
-  });
-}
+import { frame } from "./frame";
+import { applyToolbar, readLook, useLook } from "./look";
 
 export function Container({ children, ...props }: React.PropsWithChildren<DocsContainerProps>) {
   React.useInsertionEffect(applyToolbar);
@@ -42,8 +12,12 @@ export function Container({ children, ...props }: React.PropsWithChildren<DocsCo
     return () => channel.off("globalsUpdated", applyToolbar);
   }, [props.context]);
 
-  const look = useLook();
-  const theme = React.useMemo(() => storybookTheme(look.endsWith("dark") ? "dark" : "light"), [look]);
+  const name = useLook();
+  // biome-ignore lint/correctness/useExhaustiveDependencies: the colours are read from the page when its look changes.
+  const theme = React.useMemo(() => {
+    const look = readLook();
+    return frame(look, { appContentBg: look.page, appBorderRadius: 0, inputBorderRadius: 6 });
+  }, [name]);
   return (
     <DocsContainer {...props} theme={theme}>
       {children}

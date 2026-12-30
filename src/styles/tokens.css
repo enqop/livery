@@ -22,7 +22,7 @@
       --separator: var(--border);
       --field: var(--card);
       --link: var(--foreground);
-      --scrim: light-dark(oklch(0.2 0.03 300 / 0.45), oklch(0.08 0.02 300 / 0.65));
+      --scrim: light-dark(oklch(0.2 0.03 300 / 0.45), oklch(0.05 0 0 / 0.7));
 
       /* Text and wash for each tone. Mixing toward the foreground darkens the
          tone in light mode and lightens it in dark mode. */

@@ -6,7 +6,7 @@ Four themes come with the package.
 
 | Theme | Looks like | Made for |
 | --- | --- | --- |
-| `enqop` | Aubergine ink, lamp yellow, square type, soft square corners | The default, and Enqop's own site |
+| `enqop` | Black and lamp yellow, aubergine ink in light, square type, soft square corners | The default, and Enqop's own site |
 | `dusk` | Indigo and peach, pills, round geometric type, a lot of room | Reading, learning, anything calm |
 | `enamel` | Mint tiles, ink outlines, buttons that travel, condensed type | Practice, tools with character |
 | `relay` | Graphite and hot pink, one cut corner, mono headings, dense | Operations, data, long sessions |
