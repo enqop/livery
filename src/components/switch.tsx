@@ -63,7 +63,7 @@ export function Switch({
           <Base.Thumb className="knob switch-key absolute inset-y-[3px] rounded-[max(0px,calc(var(--track)-3px))]" />
         </Base.Root>
         <span className={cn("min-w-0", hideLabel && "sr-only")}>
-          <span className="block text-ui leading-7">{label}</span>
+          <span className="block py-[calc((1.75rem-1lh)/2)] text-ui">{label}</span>
           {description && end && (
             <Field.Description render={<span />} className={cn(fieldHint, "block")}>
               {description}

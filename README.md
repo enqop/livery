@@ -14,8 +14,6 @@
 
 ## Start
 
-The package is not on npm yet. When it is, this is all it takes:
-
 ```sh
 bun add @enqop/livery lucide-react
 bunx enqop-livery init --theme dusk
