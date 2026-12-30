@@ -9,7 +9,7 @@ Without it, links are plain `<a>` elements and navigation reloads the page.
 - React Router: pass a wrapper that maps `href` to `to`.
 
 ```tsx
-import { LinkProvider, useLink } from "@enqop/livery";
+import { LinkProvider, useLink } from "@/components/ui/provider";
 ```
 
 | Prop | Type | |

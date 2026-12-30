@@ -1,3 +1,6 @@
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { SlidersHorizontal } from "lucide-react";
+import { expect, screen, waitFor } from "storybook/test";
 import {
   Badge,
   Button,
@@ -8,10 +11,7 @@ import {
   SheetContent,
   SheetTrigger,
   Slider,
-} from "@enqop/livery";
-import type { Meta, StoryObj } from "@storybook/react-vite";
-import { SlidersHorizontal } from "lucide-react";
-import { expect, screen, waitFor } from "storybook/test";
+} from "@/components/ui";
 
 const meta = {
   title: "Overlays/Sheet",

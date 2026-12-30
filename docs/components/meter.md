@@ -8,7 +8,7 @@ How full something is right now.
 **Avoid** it for work that moves toward an end: use `Progress`.
 
 ```tsx
-import { Meter } from "@enqop/livery";
+import { Meter } from "@/components/ui/meter";
 ```
 
 | Prop | Type | |

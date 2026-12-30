@@ -1,4 +1,4 @@
-import { blend, type Recipe, recipes, type ShippedTheme } from "./recipe.js";
+import { blend, type Recipe, recipes, type ShippedTheme } from "./recipe";
 
 /**
  * Where each theme lies on the map: from calm on the left to loud on the right, and from roomy at

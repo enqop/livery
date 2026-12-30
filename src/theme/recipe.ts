@@ -1,5 +1,5 @@
-import { type Color, mix, parseColor, toGamut, toHex } from "./color.js";
-import type { TypefaceName } from "./typefaces.js";
+import { type Color, mix, parseColor, toGamut, toHex } from "./color";
+import type { TypefaceName } from "./typefaces";
 
 /**
  * A whole theme as a few decisions. Colour, light, shape, type and rhythm are worked out from it

@@ -14,11 +14,9 @@ Nobody picks a version or makes a tag by hand. Every pull request becomes one co
 | `docs:`, `test:`, `ci:`, `build:`, `chore:`, `style:`, `refactor:` | no release       |                |
 
 1. A pull request is merged into `main`, and CI passes.
-2. The Release workflow finds the next version, makes the tag and the GitHub release with what is new, and publishes the package to npm.
+2. The Release workflow finds the next version, and makes the tag and the GitHub release with what is new.
 
-The workflow never pushes to `main`, so `package.json` always says `0.0.0-development` there. The right version is written in the package just before it is published.
-
-npm trusts the file `release.yml` in this repository, so there is no token. If you rename that file, change it in the [settings of the package](https://www.npmjs.com/package/@enqop/livery/access) too.
+Livery isn't on npm. People copy it from this repository with shadcn, from `main` or from a tag: `enqop/livery/button#v0.4.0`. So a merge into `main` is what people get next.
 
 ### Version 1.0.0
 

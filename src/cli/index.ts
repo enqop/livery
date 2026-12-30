@@ -1,4 +1,3 @@
-#!/usr/bin/env node
 import { existsSync, globSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -8,6 +7,7 @@ import {
   checkTheme,
   choices,
   createTheme,
+  fontsOf,
   fromCode,
   invent,
   type Recipe,
@@ -16,23 +16,16 @@ import {
   type ShippedTheme,
   toCode,
   typefaces,
-} from "../theme/index.js";
-import { init } from "./init.js";
-import { checkFile, rules } from "./rules.js";
+} from "../theme/index";
+import { checkFile, rules } from "./rules";
 
-const help = `enqop-livery: set up, theme and check a project that uses @enqop/livery
+const help = `Makes themes for Livery, and checks the code that uses it
 
-  enqop-livery init [--theme dusk] [--no-agents]
-      Adds the CSS import, a section in AGENTS.md and the skills for coding agents.
-
-  enqop-livery docs [component]
-      Prints the list of components, or the page of one: enqop-livery docs button
-
-  enqop-livery theme <name> --signal "#ffb238" [settings]     a new theme
-  enqop-livery theme <name> --from relay [settings]           one of ours, changed
-  enqop-livery theme <code or link> [settings]                what the theme studio copied
-  enqop-livery theme <file.css> [settings]                    changes a theme you have
-  enqop-livery theme <name> --surprise                        one by chance, that belongs together
+  bun scripts/livery/cli theme <name> --signal "#ffb238" [settings]     a new theme
+  bun scripts/livery/cli theme <name> --from relay [settings]           one of ours, changed
+  bun scripts/livery/cli theme <code or link> [settings]                what the theme studio copied
+  bun scripts/livery/cli theme <file.css> [settings]                    changes a theme you have
+  bun scripts/livery/cli theme <name> --surprise                        one by chance, that belongs together
       Writes a whole theme that is readable in light and in dark.
       --out <file>        default: <name>.css
       --force             writes over a file that is there
@@ -51,32 +44,19 @@ const help = `enqop-livery: set up, theme and check a project that uses @enqop/l
                 --scale  0 to 1    --weight, --width
       Pace      --density, --motion                 0 to 1
 
-  enqop-livery check [paths] [--json]
+  bun scripts/livery/cli check [paths] [--json]
       Finds code that goes around the design system, and themes that can't be read.
       Exits with 1 when it finds something. To keep a line, write a comment above it:
       livery-allow <rule>: <reason>
 `;
 
-const packageRoot = join(dirname(fileURLToPath(import.meta.url)), "../..");
 const read = (path: string) => readFileSync(path, "utf8");
-const defaults = () => readTokens(read(join(packageRoot, "dist/styles/tokens.css")), () => true);
+const defaults = () =>
+  readTokens(read(fileURLToPath(new URL("../styles/tokens.css", import.meta.url))), () => true);
 
 function fail(message: string): never {
   console.error(styleText("red", message));
   process.exit(1);
-}
-
-function docs(name?: string) {
-  const folder = join(packageRoot, "docs");
-  if (!name) return console.log(read(join(folder, "index.md")));
-  const wanted = name.toLowerCase().replaceAll(/[^a-z]/g, "");
-  const pages = globSync("**/*.md", { cwd: folder });
-  const plain = (page: string) => page.replace(/^.*\//, "").replace(".md", "").replaceAll("-", "");
-  const page =
-    pages.find((page) => plain(page) === wanted) ??
-    pages.find((page) => new RegExp(`^## ${wanted}$`, "im").test(read(join(folder, page))));
-  if (!page) fail(`There is no page for "${name}". Run \`enqop-livery docs\` for the list.`);
-  console.log(read(join(folder, page)));
 }
 
 type Look = Partial<Record<Exclude<keyof Recipe, "name">, string | number | undefined>>;
@@ -86,7 +66,7 @@ function open(file: string) {
   const css = read(file);
   const code = readTokens(css, () => true).recipe?.replace(/^["']|["']$/g, "");
   if (!code)
-    fail(`${file} doesn't say how it was made. Only files from enqop-livery can be changed this way.`);
+    fail(`${file} doesn't say how it was made. Only files made by this command can be changed this way.`);
   const recipe = fromCode(code);
   const plain = (text: string) => text.replace(/\s+/g, "");
   return { recipe, touched: plain(css) !== plain(createTheme(recipe)) };
@@ -118,7 +98,7 @@ function theme(
     const base = surprise ? invent() : from ? recipes[from as ShippedTheme] : undefined;
     if (base || given.signal) start = { ...base, ...(given as Partial<Recipe>), name: what } as Recipe;
   }
-  if (!start) fail('A theme needs a name and one colour: enqop-livery theme moss --signal "#ffb238"');
+  if (!start) fail('A theme needs a name and one colour: theme moss --signal "#ffb238"');
 
   const recipe = { ...start, ...(given as Partial<Recipe>) };
   const css = createTheme(recipe);
@@ -132,7 +112,9 @@ function theme(
     defaults(),
   ))
     console.log(`  ${message}`);
-  console.log(`Import it after @enqop/livery/styles.css and put data-theme="${recipe.name}" on <html>.`);
+  console.log(`Import it after the styles of Livery and put data-theme="${recipe.name}" on <html>.`);
+  const packages = [...new Set(fontsOf(recipe))].map((name) => `@fontsource-variable/${name}`);
+  if (packages.length) console.log(`It uses these typefaces: npm install ${packages.join(" ")}`);
 }
 
 function check(paths: string[], json: boolean) {
@@ -145,10 +127,12 @@ function check(paths: string[], json: boolean) {
         /^(?:node_modules|dist|build|out|coverage|\..+)$/.test(String(entry).replace(/^.*[\\/]/, "")),
     }).map((file) => join(path, file));
   });
+  // The copies of Livery itself are where native controls belong.
+  const own = /(?:^|\/)components\/(?:ui|studio|styles)\//;
   const tokens = defaults();
-  const problems = files.flatMap((file) =>
-    checkFile(relative(process.cwd(), resolve(file)), read(file), tokens),
-  );
+  const problems = files
+    .filter((file) => !own.test(file.replaceAll("\\", "/")))
+    .flatMap((file) => checkFile(relative(process.cwd(), resolve(file)), read(file), tokens));
   if (json) {
     console.log(JSON.stringify({ files: files.length, problems }, null, 2));
   } else {
@@ -192,10 +176,8 @@ const { values, positionals } = (() => {
       options: {
         help: { type: "boolean", short: "h" },
         json: { type: "boolean", default: false },
-        agents: { type: "boolean", default: true },
         surprise: { type: "boolean", default: false },
         force: { type: "boolean", default: false },
-        theme: text,
         from: text,
         out: text,
         ...(Object.fromEntries(settings.map((name) => [name, text])) as Record<Setting, typeof text>),
@@ -208,9 +190,8 @@ const { values, positionals } = (() => {
 
 const [command, ...rest] = positionals;
 try {
-  const { help: wantsHelp, json, agents, theme: themeName, from, surprise, force, out } = values;
+  const { help: wantsHelp, json, from, surprise, force, out } = values;
   if (wantsHelp || !command) console.log(help);
-  else if (command === "docs") docs(rest[0]);
   else if (command === "theme") {
     const look = Object.fromEntries(
       settings.map((name) => {
@@ -220,14 +201,7 @@ try {
     );
     theme(rest[0], look, { from, surprise, force, out });
   } else if (command === "check") check(rest.length ? rest : ["."], json);
-  else if (command === "init") {
-    const changes = init(process.cwd(), packageRoot, { theme: themeName, agents });
-    for (const { file, what } of changes)
-      console.log(`${styleText("green", "Changed")} ${file} ${styleText("dim", what)}`);
-    if (changes.length === 0) console.log("Everything is in place already.");
-    if (themeName && themeName !== "enqop") console.log(`Now put data-theme="${themeName}" on <html>.`);
-    if (agents) console.log("Agents find the component docs in node_modules/@enqop/livery/docs/index.md.");
-  } else fail(`There is no command "${command}".\n\n${help}`);
+  else fail(`There is no command "${command}".\n\n${help}`);
 } catch (error) {
   fail((error as Error).message);
 }

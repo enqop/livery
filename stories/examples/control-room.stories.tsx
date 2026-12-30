@@ -1,3 +1,7 @@
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { Pause, Play, RotateCcw, RotateCw } from "lucide-react";
+import * as React from "react";
+import { expect, waitFor } from "storybook/test";
 import {
   Alert,
   Badge,
@@ -14,11 +18,7 @@ import {
   Switch,
   Term,
   Timeline,
-} from "@enqop/livery";
-import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Pause, Play, RotateCcw, RotateCw } from "lucide-react";
-import * as React from "react";
-import { expect, waitFor } from "storybook/test";
+} from "@/components/ui";
 import { type Action, act, initial, LIMIT, type Plant, rates, tick } from "./parts/simulation";
 
 type Move = { type: "tick" } | { type: "reset" } | { type: "act"; action: Action };

@@ -5,7 +5,7 @@ Several lines of text. It grows as people write.
 **Use** inside `Field`, for answers longer than a sentence.
 
 ```tsx
-import { Textarea } from "@enqop/livery";
+import { Textarea } from "@/components/ui/textarea";
 ```
 
 | Prop | Type | |

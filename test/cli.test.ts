@@ -1,17 +1,7 @@
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
-import {
-  existsSync,
-  mkdirSync,
-  mkdtempSync,
-  readdirSync,
-  readFileSync,
-  rmSync,
-  symlinkSync,
-  writeFileSync,
-} from "node:fs";
+import { mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { init } from "../src/cli/init.js";
 import { checkFile, type Rule } from "../src/cli/rules.js";
 import { createTheme, fromCode, readTokens, toCode } from "../src/theme/index.js";
 
@@ -71,66 +61,6 @@ describe("check", () => {
       "theme",
     );
     expect(found(`[data-theme="dusk"] { --surface-radius: 1rem; }`, "app.css")).toEqual([]);
-  });
-});
-
-describe("init", () => {
-  let folder = "";
-  let kit = "";
-  const app = (name: string, files: Record<string, string>) => {
-    const root = join(folder, name);
-    for (const [path, text] of Object.entries(files)) {
-      mkdirSync(join(root, path, ".."), { recursive: true });
-      writeFileSync(join(root, path), text);
-    }
-    return { root, read: (path: string) => readFileSync(join(root, path), "utf8") };
-  };
-
-  beforeAll(() => {
-    folder = mkdtempSync(join(tmpdir(), "enqop-livery-"));
-    kit = join(folder, "package");
-    mkdirSync(join(kit, "dist"), { recursive: true });
-    symlinkSync(join(repo, "src/styles"), join(kit, "dist/styles"));
-    symlinkSync(join(repo, "skills"), join(kit, "skills"));
-  });
-  afterAll(() => rmSync(folder, { recursive: true, force: true }));
-
-  test("sets a new project up, and changes nothing the second time", () => {
-    const { root, read } = app("new", { "src/index.css": '@import "tailwindcss";\n\nbody { margin: 0; }\n' });
-    expect(init(root, kit, { theme: "dusk", agents: true }).length).toBeGreaterThan(3);
-    expect(read("src/index.css")).toBe(
-      '@import "tailwindcss";\n@import "@enqop/livery/styles.css";\n@import "@enqop/livery/themes/dusk.css";\n\nbody { margin: 0; }\n',
-    );
-    expect(read("AGENTS.md")).toContain("@enqop/livery/docs/index.md");
-    expect(read("CLAUDE.md")).toBe("@AGENTS.md\n");
-    for (const skills of [".agents/skills", ".claude/skills"]) {
-      expect(readdirSync(join(root, skills)).sort()).toEqual(["livery-interface", "livery-theme"]);
-    }
-    expect(init(root, kit, { theme: "dusk", agents: true })).toEqual([]);
-  });
-
-  test("keeps what a project already says, and replaces only its own section", () => {
-    const { root, read } = app("old", {
-      "app/globals.css": "@import 'tailwindcss';\n@import './print.css';\n",
-      "AGENTS.md": "# Atlas\n\nUse pnpm.\n\n<!-- enqop-livery -->\nold\n<!-- /enqop-livery -->\n\nThe end.\n",
-      "CLAUDE.md": "Be brief.\n",
-    });
-    init(root, kit, { agents: true });
-    expect(read("AGENTS.md")).toStartWith("# Atlas\n\nUse pnpm.\n\n<!-- enqop-livery -->\n## Interface");
-    expect(read("AGENTS.md")).toEndWith("<!-- /enqop-livery -->\n\nThe end.\n");
-    expect(read("AGENTS.md")).not.toContain("\nold\n");
-    expect(read("CLAUDE.md")).toBe("Be brief.\n\n@AGENTS.md\n");
-    expect(read("app/globals.css")).toBe(
-      "@import 'tailwindcss';\n@import \"@enqop/livery/styles.css\";\n@import './print.css';\n",
-    );
-  });
-
-  test("leaves agents alone when asked, and explains what is missing", () => {
-    const { root } = app("quiet", { "a.css": '@import "tailwindcss";' });
-    init(root, kit, { agents: false });
-    expect(existsSync(join(root, "AGENTS.md"))).toBe(false);
-    expect(() => init(root, kit, { theme: "nope", agents: false })).toThrow("enamel");
-    expect(() => init(app("bare", { "a.css": "" }).root, kit, { agents: false })).toThrow("Tailwind");
   });
 });
 

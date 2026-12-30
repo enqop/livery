@@ -14,20 +14,20 @@ import {
   X,
 } from "lucide-react";
 import * as React from "react";
-import { Button } from "../components/button.js";
-import { IconButton } from "../components/icon-button.js";
-import { ColorModeButton, Theme } from "../components/theme.js";
-import { ToggleGroup } from "../components/toggle-group.js";
-import { invent, type Recipe } from "../theme/index.js";
-import { Control } from "./controls.js";
-import { loadAllFaces } from "./faces.js";
-import { type Picked, pickedFrom } from "./pick.js";
-import { colorsOfPicture, pictureIn } from "./picture.js";
-import { type SectionId, sections } from "./sections.js";
-import { OWN, StudioStyle } from "./style.js";
-import { TakeHome, useFile } from "./take-home.js";
-import { ThemeMap } from "./theme-map.js";
-import { useStudio } from "./use-studio.js";
+import { invent, type Recipe } from "../theme/index";
+import { Button } from "../ui/button";
+import { IconButton } from "../ui/icon-button";
+import { ColorModeButton, Theme } from "../ui/theme";
+import { ToggleGroup } from "../ui/toggle-group";
+import { Control } from "./controls";
+import { loadAllFaces } from "./faces";
+import { type Picked, pickedFrom } from "./pick";
+import { colorsOfPicture, pictureIn } from "./picture";
+import { type SectionId, sections } from "./sections";
+import { OWN, StudioStyle } from "./style";
+import { TakeHome, useFile } from "./take-home";
+import { ThemeMap } from "./theme-map";
+import { useStudio } from "./use-studio";
 
 export interface ThemeStudioProps {
   /** The theme to start from. Left out, the one the page wears. */
@@ -43,7 +43,7 @@ const never = () => () => {};
  * result can be saved to a CSS file.
  *
  * ```tsx
- * const ThemeStudio = import.meta.env.DEV && React.lazy(() => import("@enqop/livery/studio"));
+ * const ThemeStudio = import.meta.env.DEV && React.lazy(() => import("@/components/studio"));
  *
  * {ThemeStudio && <React.Suspense><ThemeStudio /></React.Suspense>}
  * ```

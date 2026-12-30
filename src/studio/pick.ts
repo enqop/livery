@@ -1,5 +1,5 @@
-import { contract } from "../theme/index.js";
-import { type Setting, settingsOf } from "./sections.js";
+import { contract } from "../theme/index";
+import { type Setting, settingsOf } from "./sections";
 
 const known = new Set([
   ...Object.values(contract)

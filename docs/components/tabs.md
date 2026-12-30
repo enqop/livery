@@ -19,7 +19,7 @@ Different content in the same place, one panel at a time.
 the pages of a site (use links).
 
 ```tsx
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "@enqop/livery";
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 ```
 
 | Prop | Type | |

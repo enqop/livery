@@ -1,5 +1,5 @@
-import { Alert, Button } from "@enqop/livery";
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { Alert, Button } from "@/components/ui";
 
 const meta = {
   title: "Feedback/Alert",

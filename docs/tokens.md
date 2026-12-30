@@ -129,7 +129,7 @@ Set these in a `[data-theme="…"]` block. The ones marked with * are needed; th
 
 ## What has to be readable
 
-`enqop-livery check` measures these, in light and in dark.
+The `check` command measures these, in light and in dark.
 
 | Text or mark | On | At least |
 | --- | --- | --- |

@@ -1,7 +1,7 @@
-import { Button, Receipt } from "@enqop/livery";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import * as React from "react";
 import { expect, waitFor } from "storybook/test";
+import { Button, Receipt } from "@/components/ui";
 
 const meta = {
   title: "Display/Receipt",

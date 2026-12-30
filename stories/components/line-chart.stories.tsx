@@ -1,6 +1,6 @@
-import { Card, CardContent, LineChart } from "@enqop/livery";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
+import { Card, CardContent, LineChart } from "@/components/ui";
 
 const x = Array.from(
   { length: 25 },

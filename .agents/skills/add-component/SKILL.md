@@ -17,7 +17,7 @@ Say so when the answer is no.
 
 ## Write it
 
-1. One file in `src/components`, exported from `src/index.ts`. Start from the closest neighbour. Behaviour comes from Base UI; read its docs for the part before you write your own.
+1. One file in `src/ui`, exported from `src/ui/index.ts`. Start from the closest neighbour. Behaviour comes from Base UI; read its docs for the part before you write your own.
 2. `"use client"` only when the file needs state, effects or context.
 3. Required props for what people forget: a `label`, a `title`. Data in, such as `items`, when the parts always come in the same shape.
 4. Only tokens. If two themes need a different value, it is a new token: add it to `src/styles/tokens.css` and to `src/theme/contract.ts`, with one line on what it is for.

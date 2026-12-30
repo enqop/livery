@@ -5,7 +5,7 @@ A person's picture, or their initials.
 **Use** next to the person's name or in a list of people.
 
 ```tsx
-import { Avatar } from "@enqop/livery";
+import { Avatar } from "@/components/ui/avatar";
 ```
 
 | Prop | Type | |

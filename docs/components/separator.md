@@ -5,7 +5,7 @@ A thin line between two groups.
 **Use** when space alone doesn't separate them. Try space first.
 
 ```tsx
-import { Separator } from "@enqop/livery";
+import { Separator } from "@/components/ui/separator";
 ```
 
 | Prop | Type | |

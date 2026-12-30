@@ -9,7 +9,7 @@ top of a canvas.
 **Avoid** it for more places, or for ones that need a word: use `AppShell`.
 
 ```tsx
-import { Dock } from "@enqop/livery";
+import { Dock } from "@/components/ui/dock";
 ```
 
 | Prop | Type | |

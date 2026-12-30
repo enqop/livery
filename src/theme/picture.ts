@@ -1,5 +1,5 @@
-import { distance, fromLab, type Lab, parseColor, toGamut, toHex, toLab } from "./color.js";
-import type { Recipe } from "./recipe.js";
+import { distance, fromLab, type Lab, parseColor, toGamut, toHex, toLab } from "./color";
+import type { Recipe } from "./recipe";
 
 interface Group {
   color: Lab;

@@ -1,7 +1,7 @@
-import { ActionButton } from "@enqop/livery";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Copy, Send } from "lucide-react";
 import { expect, waitFor } from "storybook/test";
+import { ActionButton } from "@/components/ui";
 
 const later = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 

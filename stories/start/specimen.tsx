@@ -1,3 +1,4 @@
+import { ArrowRight, Play } from "lucide-react";
 import {
   Alert,
   Avatar,
@@ -23,8 +24,7 @@ import {
   TabsList,
   TabsTrigger,
   ToggleGroup,
-} from "@enqop/livery";
-import { ArrowRight, Play } from "lucide-react";
+} from "@/components/ui";
 
 const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 

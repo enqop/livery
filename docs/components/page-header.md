@@ -5,7 +5,7 @@ The start of a page inside an app: its name, its state and its actions.
 **Use** once at the top of every page inside `AppShell`.
 
 ```tsx
-import { PageHeader } from "@enqop/livery";
+import { PageHeader } from "@/components/ui/page-header";
 ```
 
 | Prop | Type | |

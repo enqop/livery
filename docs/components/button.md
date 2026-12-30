@@ -10,7 +10,7 @@ text when it helps people find the action again. One `default` button per view.
 and show what is missing.
 
 ```tsx
-import { Button, ButtonLink } from "@enqop/livery";
+import { Button, ButtonLink } from "@/components/ui/button";
 ```
 
 | Prop | Type | |

@@ -1,5 +1,5 @@
-import { Lens } from "@enqop/livery";
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { Lens } from "@/components/ui";
 import { Coast } from "../examples/parts/coast";
 
 const meta = {

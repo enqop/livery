@@ -1,5 +1,5 @@
-import { Timeline } from "@enqop/livery";
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { Timeline } from "@/components/ui";
 
 const meta = {
   title: "Display/Timeline",

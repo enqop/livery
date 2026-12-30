@@ -6,7 +6,7 @@ One line of text.
 keyboard and browsers can fill it in. Make it as wide as the answer is long.
 
 ```tsx
-import { Input, PasswordInput } from "@enqop/livery";
+import { Input, PasswordInput } from "@/components/ui/input";
 ```
 
 | Prop | Type | |

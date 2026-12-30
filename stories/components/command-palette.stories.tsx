@@ -1,8 +1,8 @@
-import { Button, CommandPalette, Kbd } from "@enqop/livery";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Activity, BookOpen, FilePlus2, House, LogOut, Moon, Rocket, Search, Settings } from "lucide-react";
 import * as React from "react";
 import { expect, fn, screen, waitFor } from "storybook/test";
+import { Button, CommandPalette, Kbd } from "@/components/ui";
 
 const deploy = fn();
 

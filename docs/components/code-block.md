@@ -8,7 +8,7 @@ Code to read or to copy, with an optional explanation for each line.
 **Avoid** it for a name inside a sentence: write `<code>` there. It doesn't edit code.
 
 ```tsx
-import { CodeBlock } from "@enqop/livery";
+import { CodeBlock } from "@/components/ui/code-block";
 ```
 
 | Prop | Type | |
@@ -66,5 +66,5 @@ Lines that explain themselves when they are pressed.
 ### One line
 
 ```tsx
-<CodeBlock code="bun add @enqop/livery" />
+<CodeBlock code="npx shadcn@latest add enqop/livery/button" />
 ```

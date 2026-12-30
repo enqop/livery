@@ -1,6 +1,6 @@
 # Livery
 
-React components on Base UI and Tailwind CSS 4, with themes that change everything. This folder describes the version you have installed.
+React components on Base UI and Tailwind CSS 4, with themes that change everything. People copy them into their project with shadcn, and own the code.
 
 ## Read first
 
@@ -18,7 +18,7 @@ React components on Base UI and Tailwind CSS 4, with themes that change everythi
 3. The signal colour marks what is current, selected or live. One `default` button per view.
 4. Every control has a name. `label` and `title` props are required for that reason.
 5. Icons come from `lucide-react`, without a size: components set it.
-6. Run `npx enqop-livery check` at the end and fix what it finds.
+6. Run `bun scripts/livery/cli check src` at the end and fix what it finds.
 
 ## Components
 

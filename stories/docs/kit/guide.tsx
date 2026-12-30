@@ -1,6 +1,6 @@
-import { CodeBlock, Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@enqop/livery";
 import { Markdown, Unstyled } from "@storybook/addon-docs/blocks";
 import * as React from "react";
+import { CodeBlock, Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui";
 import { renderLine } from "./code";
 import { pageFor } from "./pages";
 

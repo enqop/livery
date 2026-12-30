@@ -1,8 +1,8 @@
-/* Livery. Import after Tailwind:
+/* Livery. Import it after Tailwind, with the path from your own CSS file:
  *
  *   @import "tailwindcss";
- *   @import "@enqop/livery/styles.css";
- *   @import "@enqop/livery/themes/dusk.css";   (optional, then <html data-theme="dusk">)
+ *   @import "./components/styles/index.css";
+ *   @import "./components/styles/themes/dusk.css";   (optional, then <html data-theme="dusk">)
  */
 @import "./tokens.css";
 @import "./themes/enqop.css";
@@ -11,5 +11,5 @@
 @import "./utilities.css";
 @import "./motion.css";
 
-@source "../components/*.js";
-@source "../lib/*.js";
+@source "../ui";
+@source "../lib";

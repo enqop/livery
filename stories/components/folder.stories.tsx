@@ -1,7 +1,7 @@
-import { Folder, IconButton } from "@enqop/livery";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Lock, Plus } from "lucide-react";
 import { expect } from "storybook/test";
+import { Folder, IconButton } from "@/components/ui";
 import { Cover } from "../examples/parts/covers";
 
 const meta = {

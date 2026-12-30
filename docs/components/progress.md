@@ -6,7 +6,7 @@ How far a task has come.
 a course. Pass `value={null}` until the length is known.
 
 ```tsx
-import { Progress } from "@enqop/livery";
+import { Progress } from "@/components/ui/meter";
 ```
 
 | Prop | Type | |

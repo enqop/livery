@@ -5,7 +5,7 @@ Moves through a long list one page at a time, and says how long it is.
 **Use** under a `Table`. Keep the page in the address, so it can be shared.
 
 ```tsx
-import { Pagination } from "@enqop/livery";
+import { Pagination } from "@/components/ui/pagination";
 ```
 
 | Prop | Type | |

@@ -1,6 +1,6 @@
-import { chartDistance, chartLimits } from "./charts.js";
-import { type Color, contrast, mix, over, parseColor } from "./color.js";
-import { contract, type Pair, pairs } from "./contract.js";
+import { chartDistance, chartLimits } from "./charts";
+import { type Color, contrast, mix, over, parseColor } from "./color";
+import { contract, type Pair, pairs } from "./contract";
 
 type Mode = "light" | "dark";
 export type Tokens = Record<string, string>;

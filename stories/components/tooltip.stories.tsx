@@ -1,6 +1,6 @@
-import { Button, Tooltip } from "@enqop/livery";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, screen, waitFor } from "storybook/test";
+import { Button, Tooltip } from "@/components/ui";
 
 const meta = {
   title: "Overlays/Tooltip",

@@ -3,7 +3,7 @@
 Where toasts appear. Render it once, near the root of the app.
 
 ```tsx
-import { Toaster, toast } from "@enqop/livery";
+import { Toaster, toast } from "@/components/ui/toast";
 ```
 
 | Prop | Type | |

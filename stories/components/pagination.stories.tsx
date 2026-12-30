@@ -1,7 +1,7 @@
-import { Pagination } from "@enqop/livery";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import * as React from "react";
 import { expect, fn } from "storybook/test";
+import { Pagination } from "@/components/ui";
 
 const meta = {
   title: "Navigation/Pagination",

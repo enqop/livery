@@ -9,7 +9,7 @@ or to turn one section light or dark.
 so the first paint is already right.
 
 ```tsx
-import { Theme, ColorModeButton, colorModeScript, useColorMode } from "@enqop/livery";
+import { Theme, ColorModeButton, colorModeScript, useColorMode } from "@/components/ui/theme";
 ```
 
 | Prop | Type | |

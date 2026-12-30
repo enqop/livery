@@ -1,5 +1,5 @@
-import { Badge } from "@enqop/livery";
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { Badge } from "@/components/ui";
 
 const meta = {
   title: "Display/Badge",

@@ -1,5 +1,5 @@
-import { inGamut, parseColor, toGamut, toHex } from "./color.js";
-import type { Recipe } from "./recipe.js";
+import { inGamut, parseColor, toGamut, toHex } from "./color";
+import type { Recipe } from "./recipe";
 
 type Range = readonly [number, number];
 

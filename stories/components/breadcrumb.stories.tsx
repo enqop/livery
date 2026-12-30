@@ -1,6 +1,6 @@
-import { Breadcrumb } from "@enqop/livery";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
+import { Breadcrumb } from "@/components/ui";
 
 const meta = {
   title: "Navigation/Breadcrumb",

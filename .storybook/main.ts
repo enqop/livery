@@ -1,6 +1,17 @@
 import type { StorybookConfig } from "@storybook/react-vite";
 import tailwindcss from "@tailwindcss/vite";
 
+/** The typefaces that the sidebar can wear. `manager-head.html` names their files. */
+const typefaces = [
+  "mona-sans",
+  "instrument-sans",
+  "figtree",
+  "atkinson-hyperlegible-next",
+  "special-gothic",
+  "funnel-sans",
+  "commit-mono",
+];
+
 export default {
   framework: "@storybook/react-vite",
   stories: ["../stories/docs/*.mdx", "../stories/**/*.stories.tsx"],
@@ -31,16 +42,21 @@ export default {
   ],
   core: { disableTelemetry: true, disableWhatsNewNotifications: true },
   features: { sidebarOnboardingChecklist: false, menuOnboardingChecklist: false, backgrounds: false },
-  staticDirs: ["./public", { from: "../docs", to: "/md" }, { from: "../src/styles/fonts", to: "/fonts" }],
+  staticDirs: [
+    "./public",
+    { from: "../docs", to: "/md" },
+    ...typefaces.map((name) => ({
+      from: `../node_modules/@fontsource-variable/${name}/files`,
+      to: `/fonts/${name}`,
+    })),
+  ],
   viteFinal(config) {
     config.plugins = [...(config.plugins ?? []), tailwindcss()];
     config.resolve = {
       ...config.resolve,
       alias: {
         ...config.resolve?.alias,
-        "@enqop/livery/theme": new URL("../src/theme/index.ts", import.meta.url).pathname,
-        "@enqop/livery/studio": new URL("../src/studio/index.ts", import.meta.url).pathname,
-        "@enqop/livery": new URL("../src/index.ts", import.meta.url).pathname,
+        "@/components": new URL("../src", import.meta.url).pathname,
       },
     };
     return config;

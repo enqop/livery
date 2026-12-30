@@ -5,7 +5,7 @@ The facts about one thing: names on one side, values on the other.
 **Use** for details of a single record. For many records with the same facts use `Table`.
 
 ```tsx
-import { DescriptionList } from "@enqop/livery";
+import { DescriptionList } from "@/components/ui/description-list";
 ```
 
 | Prop | Type | |

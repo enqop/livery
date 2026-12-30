@@ -13,8 +13,8 @@ import {
   toHex,
   typeface,
   typefaces,
-} from "../theme/index.js";
-import type { Setting } from "./sections.js";
+} from "../theme/index";
+import type { Setting } from "./sections";
 
 interface ControlProps {
   recipe: Recipe;

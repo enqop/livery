@@ -1,24 +1,27 @@
 # For coding agents
 
-Livery is written to be used by Claude Code, Codex and others without a long prompt. After `enqop-livery init`, "make a settings page" is enough.
+Livery is written to be used by Claude Code, Codex and others without a long prompt. Give your project the skills and the tools, and "make a settings page" is enough:
+
+```sh
+npx shadcn@latest add enqop/livery/skills enqop/livery/tools
+```
 
 ## What an agent finds
 
 | Where | What |
 | --- | --- |
-| `AGENTS.md` | Four rules and where to look. `init` writes it |
-| `node_modules/@enqop/livery/docs/index.md` | Every component with one line on when to use it |
-| `node_modules/@enqop/livery/docs/components/*.md` | Rules, props and working examples for each one |
 | `.agents/skills` and `.claude/skills` | `livery-interface` to build a page, `livery-theme` to make a theme |
-| `npx enqop-livery theme` | A whole theme from one colour, or from the code or link that the theme studio copied |
-| `npx enqop-livery docs button` | The same page in the terminal |
-| `npx enqop-livery check` | What went around the design system, with what to write instead |
+| `components/ui/*.tsx` | The components. The comment on each one says when to use it, and when not to |
+| [`docs/index.md`](https://raw.githubusercontent.com/enqop/livery/main/docs/index.md) | Every component with one line on when to use it |
+| [`docs/components/*.md`](https://github.com/enqop/livery/tree/main/docs/components) | Rules, props and working examples for each one |
+| `bun scripts/livery/cli theme` | A whole theme from one colour, or from the code or link that the theme studio copied |
+| `bun scripts/livery/cli check src` | What went around the design system, with what to write instead |
 
-The docs are inside the package, so they always describe the version that is installed. They are generated from the source: the comment above a component is what the editor shows, what the documentation shows and what an agent reads.
+The docs are generated from the source: the comment above a component is what the editor shows, what the documentation shows and what an agent reads.
 
 ## The check
 
-Most of what makes an interface look generated is measurable: colours that aren't in the theme, a bare `<button>`, a font size nobody chose. `enqop-livery check` finds it and says what to write instead. Give an agent the command and it corrects itself.
+Most of what makes an interface look generated is measurable: colours that aren't in the theme, a bare `<button>`, a font size nobody chose. `bun scripts/livery/cli check src` finds it and says what to write instead. Give an agent the command and it corrects itself.
 
 | Rule | Finds |
 | --- | --- |
@@ -32,7 +35,7 @@ Most of what makes an interface look generated is measurable: colours that aren'
 | `depth` | `shadow-md`, `rounded-2xl` and other fixed shadows and corners |
 | `theme` | A theme with missing tokens, unreadable text or chart colours that look alike |
 
-Run it in CI next to your linter. `--json` gives the result as data. When a line has a good reason to be different, write the reason above it:
+It runs with [Bun](https://bun.sh) and leaves the copied components alone. Run it in CI next to your linter. `--json` gives the result as data. When a line has a good reason to be different, write the reason above it:
 
 ```tsx
 {/* livery-allow font-size: the price is the whole page */}

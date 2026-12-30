@@ -8,7 +8,7 @@ room for it. The handle also works with the arrow keys.
 **Avoid** it for long lists, and for an order that a rule can make: sort those.
 
 ```tsx
-import { SortableList } from "@enqop/livery";
+import { SortableList } from "@/components/ui/sortable-list";
 ```
 
 | Prop | Type | |

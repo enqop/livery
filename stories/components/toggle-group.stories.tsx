@@ -1,7 +1,7 @@
-import { ToggleGroup } from "@enqop/livery";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { AlignCenter, AlignLeft, AlignRight, Columns3, List } from "lucide-react";
 import { expect, fn } from "storybook/test";
+import { ToggleGroup } from "@/components/ui";
 
 const meta = {
   title: "Forms/ToggleGroup",

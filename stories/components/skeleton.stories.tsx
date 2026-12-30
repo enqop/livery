@@ -1,5 +1,5 @@
-import { Card, CardContent, Skeleton } from "@enqop/livery";
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { Card, CardContent, Skeleton } from "@/components/ui";
 
 const meta = { title: "Feedback/Skeleton", component: Skeleton } satisfies Meta<typeof Skeleton>;
 export default meta;

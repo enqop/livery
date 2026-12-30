@@ -6,7 +6,7 @@ What happened, in order, with the time of each event.
 everywhere in the app.
 
 ```tsx
-import { Timeline } from "@enqop/livery";
+import { Timeline } from "@/components/ui/timeline";
 ```
 
 | Prop | Type | |

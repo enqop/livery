@@ -7,7 +7,7 @@ A number chosen by feel, on a line between two ends.
 **Avoid** it when the exact number matters: use `NumberField`.
 
 ```tsx
-import { Slider } from "@enqop/livery";
+import { Slider } from "@/components/ui/slider";
 ```
 
 | Prop | Type | |

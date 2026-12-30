@@ -9,7 +9,7 @@ most people want, if there is one.
 `ToggleGroup` or `Tabs`.
 
 ```tsx
-import { RadioGroup } from "@enqop/livery";
+import { RadioGroup } from "@/components/ui/radio-group";
 ```
 
 | Prop | Type | |

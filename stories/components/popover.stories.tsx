@@ -1,3 +1,6 @@
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { CircleHelp, Share2 } from "lucide-react";
+import { expect, screen, waitFor } from "storybook/test";
 import {
   Button,
   Field,
@@ -7,10 +10,7 @@ import {
   PopoverClose,
   PopoverContent,
   PopoverTrigger,
-} from "@enqop/livery";
-import type { Meta, StoryObj } from "@storybook/react-vite";
-import { CircleHelp, Share2 } from "lucide-react";
-import { expect, screen, waitFor } from "storybook/test";
+} from "@/components/ui";
 
 const meta = {
   title: "Overlays/Popover",

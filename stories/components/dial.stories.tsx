@@ -1,7 +1,7 @@
-import { Dial } from "@enqop/livery";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import * as React from "react";
 import { expect, fireEvent } from "storybook/test";
+import { Dial } from "@/components/ui";
 
 const meta = {
   title: "Display/Dial",

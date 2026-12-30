@@ -1,3 +1,7 @@
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { Download, Files, FolderKanban, House, Settings, UserPlus } from "lucide-react";
+import * as React from "react";
+import { expect, screen, waitFor } from "storybook/test";
 import {
   AlertDialog,
   AlertDialogContent,
@@ -43,11 +47,7 @@ import {
   TabsTrigger,
   Toaster,
   toast,
-} from "@enqop/livery";
-import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Download, Files, FolderKanban, House, Settings, UserPlus } from "lucide-react";
-import * as React from "react";
-import { expect, screen, waitFor } from "storybook/test";
+} from "@/components/ui";
 
 const plans = { solo: 0, pro: 12, team: 20 } as const;
 type Plan = keyof typeof plans;

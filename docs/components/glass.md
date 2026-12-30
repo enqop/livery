@@ -9,7 +9,7 @@ Everything inside uses the dark colours of the theme.
 text: use `Card`.
 
 ```tsx
-import { Glass } from "@enqop/livery";
+import { Glass } from "@/components/ui/glass";
 ```
 
 | Prop | Type | |

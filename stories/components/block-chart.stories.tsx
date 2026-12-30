@@ -1,7 +1,7 @@
-import { BlockChart, Button, Card, CardContent } from "@enqop/livery";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import * as React from "react";
 import { expect } from "storybook/test";
+import { BlockChart, Button, Card, CardContent } from "@/components/ui";
 
 const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 const hours = Array.from({ length: 12 }, (_, index) => `${String(index * 2).padStart(2, "0")}:00`);

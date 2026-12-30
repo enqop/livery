@@ -1,4 +1,21 @@
 import {
+  ArrowUpRight,
+  Compass,
+  House,
+  Library,
+  NotebookPen,
+  Pause,
+  Plane,
+  Play,
+  Plus,
+  Search,
+  Send as SendIcon,
+  Sprout,
+  UserRound,
+  Waves,
+} from "lucide-react";
+import * as React from "react";
+import {
   ActionButton,
   BlockChart,
   Button,
@@ -24,24 +41,7 @@ import {
   SortableList,
   Switch,
   ToggleGroup,
-} from "@enqop/livery";
-import {
-  ArrowUpRight,
-  Compass,
-  House,
-  Library,
-  NotebookPen,
-  Pause,
-  Plane,
-  Play,
-  Plus,
-  Search,
-  Send as SendIcon,
-  Sprout,
-  UserRound,
-  Waves,
-} from "lucide-react";
-import * as React from "react";
+} from "@/components/ui";
 import { Coast } from "../../examples/parts/coast";
 import { Cover, type CoverName } from "../../examples/parts/covers";
 import { MotionCurve } from "./motion-curve";

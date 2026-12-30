@@ -1,13 +1,13 @@
 /* enqop: White shapes that float, green ink, emerald and a touch of orange. For products people touch.
  * Made by `bun run themes` from src/theme/recipe.ts. Change it there. */
-@import "../fonts/mona-sans.css";
-@import "../fonts/commit-mono.css";
+@import "@fontsource-variable/mona-sans/wdth.css";
+@import "@fontsource-variable/commit-mono/index.css";
 
 @layer theme {
   @supports (color: light-dark(white, black)) {
     :root:not([data-theme]),
     [data-theme="enqop"] {
-      /* This theme in one word. The studio and `enqop-livery theme` open it */
+      /* This theme in one word. The studio and the `theme` command open it */
       --recipe: "enqop.s0e855c.p162b24.jee7c4b.b1f7a5c.t20.n62.msoft.l65.g50.enone.vlight.r100.osolid.w680.u100.a62.d62.q86";
 
       /* Colour: light-dark(light, dark) */
@@ -77,9 +77,9 @@
       --border-width: 1px;
 
       /* Type */
-      --font-body: "Mona Sans", ui-sans-serif, system-ui, sans-serif;
-      --font-display: "Mona Sans", ui-sans-serif, system-ui, sans-serif;
-      --font-code: "Commit Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      --font-body: "Mona Sans Variable", ui-sans-serif, system-ui, sans-serif;
+      --font-display: "Mona Sans Variable", ui-sans-serif, system-ui, sans-serif;
+      --font-code: "Commit Mono Variable", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
       --display-weight: 680;
       --display-stretch: 100%;
       --display-tracking: -0.036em;

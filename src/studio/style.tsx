@@ -1,4 +1,4 @@
-import { createTheme, recipes } from "../theme/index.js";
+import { createTheme, recipes } from "../theme/index";
 
 /** The studio keeps its own look, whatever happens to the page around it. */
 export const OWN = "enqop-studio";

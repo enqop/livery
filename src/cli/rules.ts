@@ -1,5 +1,5 @@
-import { checkTheme, readTokens, themeNames } from "../theme/evaluate.js";
-import { blankComments, openTags, position } from "./scan.js";
+import { checkTheme, readTokens, themeNames } from "../theme/evaluate";
+import { blankComments, openTags, position } from "./scan";
 
 export interface Problem {
   file: string;
@@ -151,7 +151,7 @@ export function checkFile(file: string, source: string, defaults: Record<string,
       !/type=["'{]+(?:hidden|file|color)/.test(tag.text) &&
       !/\bhidden\b(?!=)/.test(tag.text)
     ) {
-      add("native-control", tag.index, `<${tag.name}>`, `Use ${swaps[tag.name]} from @enqop/livery.`);
+      add("native-control", tag.index, `<${tag.name}>`, `Use ${swaps[tag.name]} from components/ui.`);
     }
     const plain = /^(?:div|span|li|p|section|article|td|tr|img|svg)$/.test(tag.name);
     if (plain && /\bonClick=/.test(tag.text) && !/\brole=/.test(tag.text)) {
