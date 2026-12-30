@@ -1,4 +1,4 @@
-import { Badge, RadioGroup } from "@enqop/ui";
+import { Badge, RadioGroup } from "@enqop/livery";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn } from "storybook/test";
 

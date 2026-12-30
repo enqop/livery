@@ -1,4 +1,4 @@
-import { Lens } from "@enqop/ui";
+import { Lens } from "@enqop/livery";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Coast } from "../examples/parts/coast";
 

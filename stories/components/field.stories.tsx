@@ -9,7 +9,7 @@ import {
   RadioGroup,
   Select,
   Textarea,
-} from "@enqop/ui";
+} from "@enqop/livery";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { AtSign } from "lucide-react";
 import * as React from "react";

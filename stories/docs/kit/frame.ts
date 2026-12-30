@@ -20,7 +20,7 @@ export interface Look {
 }
 
 /** The page tells the frame around it what it looks like now. */
-export const LOOK = "enqop-ui/look";
+export const LOOK = "enqop-livery/look";
 
 /** A Storybook theme made from one of ours. */
 export function frame(look: Look, more: Partial<Parameters<typeof create>[0]> = {}) {

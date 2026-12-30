@@ -10,7 +10,7 @@ import {
   TabsList,
   TabsTrigger,
   Theme,
-} from "@enqop/ui";
+} from "@enqop/livery";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import * as React from "react";
@@ -106,7 +106,7 @@ function Portfolio() {
       <main>
         <section className="page grid items-center gap-x-16 gap-y-14 pt-14 pb-20 lg:grid-cols-[minmax(0,1fr)_24rem] lg:pt-24 lg:pb-32">
           <div>
-            {/* enqop-allow font-size: the first line of a portfolio can be larger than any app needs */}
+            {/* livery-allow font-size: the first line of a portfolio can be larger than any app needs */}
             <h1 className="type-display text-[clamp(3rem,1.2rem+7vw,6.5rem)]">
               Software that shows its work
             </h1>
@@ -214,7 +214,7 @@ function Portfolio() {
               <p>
                 Everything here is made with{" "}
                 <a className="link" href="#ui">
-                  Enqop UI
+                  Livery
                 </a>
                 , my own design system. Its source is open.
               </p>

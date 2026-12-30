@@ -39,7 +39,7 @@ function dress(look: Look) {
   style.setProperty("--hold-radius", look.holdRadius);
   const drawing = wordmark.replaceAll("#f3f3f3", look.ink).replaceAll("#ffd026", look.signal);
   return frame(look, {
-    brandTitle: "Enqop UI",
+    brandTitle: "Livery",
     brandUrl: "./",
     brandImage: drawing ? `data:image/svg+xml,${encodeURIComponent(drawing)}` : `./wordmark-${look.mode}.svg`,
   });
@@ -55,7 +55,7 @@ addons.setConfig({
   },
 });
 
-addons.register("enqop-ui", (api) => {
+addons.register("enqop-livery", (api) => {
   const update = () => api.setOptions({ theme: dress(look) });
   api.on(LOOK, (next: Look) => {
     if (JSON.stringify(next) === JSON.stringify(look)) return;

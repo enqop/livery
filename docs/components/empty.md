@@ -6,7 +6,7 @@ What a list or a page shows when it has nothing in it.
 say what was searched for and offer to clear it.
 
 ```tsx
-import { Empty } from "@enqop/ui";
+import { Empty } from "@enqop/livery";
 ```
 
 | Prop | Type | |

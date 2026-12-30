@@ -1,4 +1,4 @@
-import { Card, CardContent, Meter, Sparkline, Stat } from "@enqop/ui";
+import { Card, CardContent, Meter, Sparkline, Stat } from "@enqop/livery";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 const meta = {

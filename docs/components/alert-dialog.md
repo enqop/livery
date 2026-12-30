@@ -20,7 +20,7 @@ verb again in `action`.
 **Avoid** it for anything that can be undone. Do it, then offer "Undo" in a `toast`.
 
 ```tsx
-import { AlertDialog, AlertDialogTrigger, AlertDialogContent } from "@enqop/ui";
+import { AlertDialog, AlertDialogTrigger, AlertDialogContent } from "@enqop/livery";
 ```
 
 | Prop | Type | |

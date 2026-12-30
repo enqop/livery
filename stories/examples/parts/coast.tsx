@@ -1,4 +1,4 @@
-// enqop-allow raw-color: a picture keeps its colours in every theme
+// livery-allow raw-color: a picture keeps its colours in every theme
 // biome-ignore format: one line, so the note above counts for all of it
 const paint = ["#5fa9c4", "#f3d9b8", "#f0a070", "#e9b48c", "#4f9a97", "#123f43", "#fff4dc", "#7fa6a6", "#3f7772", "#2b5c56", "#1d4a42", "#0f2f2a"];
 

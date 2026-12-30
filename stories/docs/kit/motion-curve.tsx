@@ -1,4 +1,4 @@
-import { cn } from "@enqop/ui";
+import { cn } from "@enqop/livery";
 import { Play } from "lucide-react";
 import * as React from "react";
 
@@ -37,7 +37,7 @@ export function MotionCurve({ look, className }: { look: string; className?: str
     .map((y, step) => `${step ? "L" : "M"}${((step / STEPS) * 100).toFixed(2)} ${(75 - y * 50).toFixed(2)}`)
     .join("");
   return (
-    // enqop-allow native-control: the whole drawing is the button
+    // livery-allow native-control: the whole drawing is the button
     <button
       type="button"
       aria-label="Play the motion of this theme"

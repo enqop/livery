@@ -7,7 +7,7 @@ A setting that takes effect the moment it is switched.
 **Avoid** it in a form with a save button: use `Checkbox`.
 
 ```tsx
-import { Switch } from "@enqop/ui";
+import { Switch } from "@enqop/livery";
 ```
 
 | Prop | Type | |

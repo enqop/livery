@@ -19,7 +19,7 @@ moves into a sheet.
 **Avoid** it for websites: use `SiteHeader`.
 
 ```tsx
-import { AppShell } from "@enqop/ui";
+import { AppShell } from "@enqop/livery";
 ```
 
 | Prop | Type | |

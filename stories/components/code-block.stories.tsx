@@ -1,4 +1,4 @@
-import { CodeBlock } from "@enqop/ui";
+import { CodeBlock } from "@enqop/livery";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
@@ -40,4 +40,4 @@ export const WithNotes: Story = {
 
 export const Highlighted: Story = { args: { highlight: [4, 5] } };
 
-export const OneLine: Story = { args: { title: undefined, code: "bun add @enqop/ui" } };
+export const OneLine: Story = { args: { title: undefined, code: "bun add @enqop/livery" } };

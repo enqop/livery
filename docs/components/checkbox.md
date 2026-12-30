@@ -8,7 +8,7 @@ One thing that can be on or off, applied when the form is sent.
 options use `CheckboxGroup`.
 
 ```tsx
-import { Checkbox, CheckboxGroup } from "@enqop/ui";
+import { Checkbox, CheckboxGroup } from "@enqop/livery";
 ```
 
 | Prop | Type | |

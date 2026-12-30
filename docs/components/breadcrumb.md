@@ -5,7 +5,7 @@ Where this page sits, with a way back to each level above it.
 **Use** from the third level down. `PageHeader` has a place for it.
 
 ```tsx
-import { Breadcrumb } from "@enqop/ui";
+import { Breadcrumb } from "@enqop/livery";
 ```
 
 | Prop | Type | |

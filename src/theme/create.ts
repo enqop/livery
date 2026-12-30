@@ -553,7 +553,7 @@ export function fontsOf(recipe: Recipe): string[] {
 export interface CreateOptions {
   /** What the block applies to. @default `[data-theme="name"]` */
   selector?: string;
-  /** Where the font files are. `false` leaves the imports out. @default "@enqop/ui/fonts" */
+  /** Where the font files are. `false` leaves the imports out. @default "@enqop/livery/fonts" */
   fonts?: string | false;
 }
 
@@ -567,7 +567,10 @@ export function createTheme(recipe: Recipe, options: CreateOptions = {}): string
   const { held } = palette;
   const { values: corners, drawn } = shape(full, palette.stroke);
   const groups: [string, Values][] = [
-    ["This theme in one word. The studio and `enqop-ui theme` open it", [["recipe", `"${toCode(recipe)}"`]]],
+    [
+      "This theme in one word. The studio and `enqop-livery theme` open it",
+      [["recipe", `"${toCode(recipe)}"`]],
+    ],
     ["Colour: light-dark(light, dark)", palette.values],
     [
       "The hold",
@@ -586,7 +589,7 @@ export function createTheme(recipe: Recipe, options: CreateOptions = {}): string
   ];
   const selector = options.selector ?? `[data-theme="${full.name}"]`;
   const body = groups.map(([title, values]) => `    /* ${title} */\n${list(values, "    ")}`).join("\n\n");
-  const folder = options.fonts ?? "@enqop/ui/fonts";
+  const folder = options.fonts ?? "@enqop/livery/fonts";
   const imports = folder ? fontsOf(full).map((name) => `@import "${folder}/${name}.css";\n`) : [];
   const shaped = drawn.length
     ? `\n  @supports (corner-shape: squircle) {\n    ${selector} {\n${list(drawn, "      ")}\n    }\n  }\n`

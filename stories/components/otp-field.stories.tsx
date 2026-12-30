@@ -1,4 +1,4 @@
-import { Field, OtpField } from "@enqop/ui";
+import { Field, OtpField } from "@enqop/livery";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn } from "storybook/test";
 

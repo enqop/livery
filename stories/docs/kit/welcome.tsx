@@ -1,6 +1,6 @@
-import { ButtonLink, Card, CodeBlock } from "@enqop/ui";
-import { type Point, previewTheme, rememberTheme, ThemeMap } from "@enqop/ui/studio";
-import { places, type Recipe, type ShippedTheme } from "@enqop/ui/theme";
+import { ButtonLink, Card, CodeBlock } from "@enqop/livery";
+import { type Point, previewTheme, rememberTheme, ThemeMap } from "@enqop/livery/studio";
+import { places, type Recipe, type ShippedTheme } from "@enqop/livery/theme";
 import { Unstyled } from "@storybook/addon-docs/blocks";
 import { ArrowRight } from "lucide-react";
 import * as React from "react";
@@ -55,13 +55,13 @@ export function Welcome() {
     <Unstyled>
       <header className="grid grid-cols-1 gap-x-12 gap-y-10 pb-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.12fr)]">
         <div className="enter-list flex flex-col items-start lg:pt-6 lg:pb-8">
-          {/* enqop-allow font-size: the first line of a site can be larger than any app needs */}
+          {/* livery-allow font-size: the first line of a site can be larger than any app needs */}
           <h1 className="type-display max-w-[11ch] text-[clamp(2.75rem,1.4rem+4vw,4.5rem)] leading-[0.98]">
             Components you want to touch
           </h1>
           <p className="type-lead mt-5 max-w-[36ch] text-muted-foreground">
-            Enqop UI is for React, and every tile here is made of it. Move the handle on the map, and the
-            whole page changes character.
+            Livery is for React, and every tile here is made of it. Move the handle on the map, and the whole
+            page changes character.
           </p>
           <div className="mt-7 flex flex-wrap gap-2.5">
             <ButtonLink size="lg" href={pageFor("install.md")} target="_top">
@@ -90,7 +90,7 @@ export function Welcome() {
         </div>
         <CodeBlock
           className="self-end"
-          code={"bun add @enqop/ui lucide-react\nbunx enqop-ui init\n\nbunx enqop-ui check"}
+          code={"bun add @enqop/livery lucide-react\nbunx enqop-livery init\n\nbunx enqop-livery check"}
         />
       </section>
 

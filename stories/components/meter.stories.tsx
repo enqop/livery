@@ -1,4 +1,4 @@
-import { Meter } from "@enqop/ui";
+import { Meter } from "@enqop/livery";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 const meta = {

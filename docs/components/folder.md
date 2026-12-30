@@ -8,7 +8,7 @@ pressed.
 **Avoid** it for more than about eight, or when people look for a name: use `Table` or a list.
 
 ```tsx
-import { Folder } from "@enqop/ui";
+import { Folder } from "@enqop/livery";
 ```
 
 | Prop | Type | |

@@ -7,7 +7,7 @@ A number on a ring, with the digits in the middle. It can be a gauge or a contro
 **Avoid** more than two on a page: rows of rings are hard to compare. Use `Meter` for those.
 
 ```tsx
-import { Dial } from "@enqop/ui";
+import { Dial } from "@enqop/livery";
 ```
 
 | Prop | Type | |

@@ -9,7 +9,7 @@ with the answer.
 few seconds: use `Button` with `loading`, and `Progress`.
 
 ```tsx
-import { ActionButton } from "@enqop/ui";
+import { ActionButton } from "@enqop/livery";
 ```
 
 | Prop | Type | |

@@ -1,4 +1,4 @@
-import { Button, ButtonLink } from "@enqop/ui";
+import { Button, ButtonLink } from "@enqop/livery";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { ArrowRight, Download, Play, Plus, Trash2 } from "lucide-react";
 import * as React from "react";

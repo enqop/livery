@@ -7,7 +7,7 @@ A way through something long: a recording, a day, a history. The bars rise aroun
 **Avoid** it for an ordinary setting: use `Slider`.
 
 ```tsx
-import { Scrubber } from "@enqop/ui";
+import { Scrubber } from "@enqop/livery";
 ```
 
 | Prop | Type | |

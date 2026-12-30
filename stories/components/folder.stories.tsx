@@ -1,4 +1,4 @@
-import { Folder, IconButton } from "@enqop/ui";
+import { Folder, IconButton } from "@enqop/livery";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Lock, Plus } from "lucide-react";
 import { expect } from "storybook/test";

@@ -45,7 +45,7 @@ import {
   Toaster,
   ToggleGroup,
   toast,
-} from "@enqop/ui";
+} from "@enqop/livery";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import {
   Activity,

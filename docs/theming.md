@@ -20,7 +20,7 @@ The theme studio runs inside the app you are making. You see your own pages chan
 ```tsx
 import * as React from "react";
 
-const ThemeStudio = import.meta.env.DEV && React.lazy(() => import("@enqop/ui/studio"));
+const ThemeStudio = import.meta.env.DEV && React.lazy(() => import("@enqop/livery/studio"));
 
 export function App() {
   return (
@@ -49,19 +49,19 @@ There is no wrong setting. Text and edges are measured after every change and mo
 A theme starts with one colour, the one for what is current.
 
 ```sh
-bunx enqop-ui theme moss --signal "#ffb238" --primary "#0b6e4f" --radius 0.8 --depth soft --out src/styles/moss.css
-bunx enqop-ui theme moss --from relay --signal "#0f8a60"
-bunx enqop-ui theme moss --surprise
+bunx enqop-livery theme moss --signal "#ffb238" --primary "#0b6e4f" --radius 0.8 --depth soft --out src/styles/moss.css
+bunx enqop-livery theme moss --from relay --signal "#0f8a60"
+bunx enqop-livery theme moss --surprise
 ```
 
-Import the file after `@enqop/ui/styles.css` and put `data-theme="moss"` on `<html>`.
+Import the file after `@enqop/livery/styles.css` and put `data-theme="moss"` on `<html>`.
 
 ## The recipe
 
 Behind each theme is a short recipe. The CSS is worked out from it, in light and in dark.
 
 ```ts
-import { createTheme } from "@enqop/ui/theme";
+import { createTheme } from "@enqop/livery/theme";
 
 const css = createTheme({
   name: "moss",
@@ -154,12 +154,12 @@ Don't write `dark:` colours. Tokens switch by themselves.
 
 ## Fonts
 
-A theme names its typefaces and imports their files, which are open source and part of the package. Every typeface has a file in `@enqop/ui/fonts/`. For a font of your own, load it in the app and write its name in the recipe or in `--font-display`.
+A theme names its typefaces and imports their files, which are open source and part of the package. Every typeface has a file in `@enqop/livery/fonts/`. For a font of your own, load it in the app and write its name in the recipe or in `--font-display`.
 
 ## Check it
 
 ```sh
-bunx enqop-ui check src/styles/moss.css
+bunx enqop-livery check src/styles/moss.css
 ```
 
 It tells you what is missing, which text can't be read on what, and which chart colours look too much alike.

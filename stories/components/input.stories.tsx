@@ -1,4 +1,4 @@
-import { Field, IconButton, Input, PasswordInput } from "@enqop/ui";
+import { Field, IconButton, Input, PasswordInput } from "@enqop/livery";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Copy, Search } from "lucide-react";
 import { expect } from "storybook/test";

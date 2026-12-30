@@ -1,4 +1,4 @@
-import { Switch } from "@enqop/ui";
+import { Switch } from "@enqop/livery";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn } from "storybook/test";
 

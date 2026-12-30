@@ -18,7 +18,7 @@ How numbers change over time, with exact values under the pointer or the arrow k
 number without a scale use `Sparkline`. For a few amounts to compare use a `Table` with `Meter`s.
 
 ```tsx
-import { LineChart } from "@enqop/ui";
+import { LineChart } from "@enqop/livery";
 ```
 
 | Prop | Type | |

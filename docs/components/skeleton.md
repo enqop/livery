@@ -8,7 +8,7 @@ A quiet placeholder in the shape of content that is still loading.
 **Avoid** it for waits under half a second; show nothing instead.
 
 ```tsx
-import { Skeleton } from "@enqop/ui";
+import { Skeleton } from "@enqop/livery";
 ```
 
 ## Examples

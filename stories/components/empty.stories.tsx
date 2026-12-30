@@ -1,4 +1,4 @@
-import { Button, Empty } from "@enqop/ui";
+import { Button, Empty } from "@enqop/livery";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Inbox, SearchX } from "lucide-react";
 

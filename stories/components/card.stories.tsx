@@ -10,7 +10,7 @@ import {
   CardTitle,
   IconButton,
   Meter,
-} from "@enqop/ui";
+} from "@enqop/livery";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Ellipsis } from "lucide-react";
 

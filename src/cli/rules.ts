@@ -108,7 +108,7 @@ export function checkFile(file: string, source: string, defaults: Record<string,
   const add = (rule: Rule, index: number, found: string, message: string) => {
     const at = position(source, index);
     const near = `${lines[at.line - 2] ?? ""}\n${lines[at.line - 1] ?? ""}`;
-    if (new RegExp(`enqop-allow\\s+(?:[\\w-]+,\\s*)*${rule}\\b`).test(near)) return;
+    if (new RegExp(`livery-allow\\s+(?:[\\w-]+,\\s*)*${rule}\\b`).test(near)) return;
     problems.push({ file, ...at, rule, found: found.replace(/\s+/g, " ").slice(0, 60), message });
   };
 
@@ -151,7 +151,7 @@ export function checkFile(file: string, source: string, defaults: Record<string,
       !/type=["'{]+(?:hidden|file|color)/.test(tag.text) &&
       !/\bhidden\b(?!=)/.test(tag.text)
     ) {
-      add("native-control", tag.index, `<${tag.name}>`, `Use ${swaps[tag.name]} from @enqop/ui.`);
+      add("native-control", tag.index, `<${tag.name}>`, `Use ${swaps[tag.name]} from @enqop/livery.`);
     }
     const plain = /^(?:div|span|li|p|section|article|td|tr|img|svg)$/.test(tag.name);
     if (plain && /\bonClick=/.test(tag.text) && !/\brole=/.test(tag.text)) {

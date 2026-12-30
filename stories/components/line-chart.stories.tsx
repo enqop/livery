@@ -1,4 +1,4 @@
-import { Card, CardContent, LineChart } from "@enqop/ui";
+import { Card, CardContent, LineChart } from "@enqop/livery";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 

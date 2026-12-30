@@ -7,7 +7,7 @@
   @supports (color: light-dark(white, black)) {
     :root:not([data-theme]),
     [data-theme="enqop"] {
-      /* This theme in one word. The studio and `enqop-ui theme` open it */
+      /* This theme in one word. The studio and `enqop-livery theme` open it */
       --recipe: "enqop.s0e855c.p162b24.jee7c4b.b1f7a5c.t20.n62.msoft.l65.g50.enone.vlight.r100.osolid.w680.u100.a62.d62.q86";
 
       /* Colour: light-dark(light, dark) */

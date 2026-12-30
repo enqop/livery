@@ -1,4 +1,4 @@
-import { Checkbox, CheckboxGroup } from "@enqop/ui";
+import { Checkbox, CheckboxGroup } from "@enqop/livery";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn } from "storybook/test";
 

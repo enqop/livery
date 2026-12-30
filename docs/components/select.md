@@ -14,7 +14,7 @@ One choice from a short list, in a popup.
 for more than fifteen, where `Combobox` lets people type.
 
 ```tsx
-import { Select } from "@enqop/ui";
+import { Select } from "@enqop/livery";
 ```
 
 | Prop | Type | |

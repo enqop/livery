@@ -1,6 +1,6 @@
 # LinkProvider
 
-Makes every link that Enqop UI renders use your router's link component.
+Makes every link that Livery renders use your router's link component.
 Without it, links are plain `<a>` elements and navigation reloads the page.
 
 **Use** once, near the root of an app that has a client-side router.
@@ -9,7 +9,7 @@ Without it, links are plain `<a>` elements and navigation reloads the page.
 - React Router: pass a wrapper that maps `href` to `to`.
 
 ```tsx
-import { LinkProvider, useLink } from "@enqop/ui";
+import { LinkProvider, useLink } from "@enqop/livery";
 ```
 
 | Prop | Type | |

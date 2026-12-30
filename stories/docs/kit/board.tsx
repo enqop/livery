@@ -24,7 +24,7 @@ import {
   SortableList,
   Switch,
   ToggleGroup,
-} from "@enqop/ui";
+} from "@enqop/livery";
 import {
   ArrowUpRight,
   Compass,

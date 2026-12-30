@@ -6,7 +6,7 @@
 @layer theme {
   @supports (color: light-dark(white, black)) {
     [data-theme="onyx"] {
-      /* This theme in one word. The studio and `enqop-ui theme` open it */
+      /* This theme in one word. The studio and `enqop-livery theme` open it */
       --recipe: "onyx.sffd026.b8a8578.t7.n80.c55.g40.vlight.ksquircle.a55.q60";
 
       /* Colour: light-dark(light, dark) */

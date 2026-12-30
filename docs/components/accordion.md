@@ -8,7 +8,7 @@ whether to open them.
 **Avoid** it to shorten a page people need to read in full.
 
 ```tsx
-import { Accordion } from "@enqop/ui";
+import { Accordion } from "@enqop/livery";
 ```
 
 | Prop | Type | |

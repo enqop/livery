@@ -7,7 +7,7 @@ A square button with an icon and no visible text. Its `label` is required.
 **Avoid** it when the icon needs explaining. A `Button` with text is faster to understand.
 
 ```tsx
-import { IconButton } from "@enqop/ui";
+import { IconButton } from "@enqop/livery";
 ```
 
 | Prop | Type | |

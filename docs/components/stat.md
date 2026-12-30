@@ -8,7 +8,7 @@ say what the change is compared with.
 **Avoid** it for numbers nobody acts on. Put those in a `Table` or a `DescriptionList`.
 
 ```tsx
-import { Stat } from "@enqop/ui";
+import { Stat } from "@enqop/livery";
 ```
 
 | Prop | Type | |

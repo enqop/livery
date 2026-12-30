@@ -16,7 +16,7 @@ rule fails.
 take their own `label`. Don't put the hint in the placeholder; it disappears when people start typing.
 
 ```tsx
-import { Field, Fieldset, Form } from "@enqop/ui";
+import { Field, Fieldset, Form } from "@enqop/livery";
 ```
 
 | Prop | Type | |

@@ -1,4 +1,4 @@
-import { AppShell, Avatar, Button, ColorModeButton, Empty, Kbd, PageHeader } from "@enqop/ui";
+import { AppShell, Avatar, Button, ColorModeButton, Empty, Kbd, PageHeader } from "@enqop/livery";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Activity, CreditCard, House, Plus, Rocket, Search, Settings, Users } from "lucide-react";
 import { expect } from "storybook/test";

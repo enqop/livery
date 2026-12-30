@@ -1,8 +1,8 @@
-/* Enqop UI. Import after Tailwind:
+/* Livery. Import after Tailwind:
  *
  *   @import "tailwindcss";
- *   @import "@enqop/ui/styles.css";
- *   @import "@enqop/ui/themes/dusk.css";   (optional, then <html data-theme="dusk">)
+ *   @import "@enqop/livery/styles.css";
+ *   @import "@enqop/livery/themes/dusk.css";   (optional, then <html data-theme="dusk">)
  */
 @import "./tokens.css";
 @import "./themes/enqop.css";

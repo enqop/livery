@@ -6,7 +6,7 @@ The Enqop mark: what is left of "qop" when only the stems of q and p stay, holdi
 the o is always the signal colour.
 
 ```tsx
-import { EnqopMark, EnqopWordmark } from "@enqop/ui";
+import { EnqopMark, EnqopWordmark } from "@enqop/livery";
 ```
 
 | Prop | Type | |

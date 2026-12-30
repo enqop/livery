@@ -1,7 +1,7 @@
 ---
 
 name: add-component
-description: Adds a component to Enqop UI or changes an existing one, with its story, tests and docs. Use in this repository when asked for a new component, a new variant or prop, or a fix to how a component looks or behaves.
+description: Adds a component to Livery or changes an existing one, with its story, tests and docs. Use in this repository when asked for a new component, a new variant or prop, or a fix to how a component looks or behaves.
 ---
 
 # Add or change a component

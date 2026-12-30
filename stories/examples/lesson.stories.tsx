@@ -9,7 +9,7 @@ import {
   Term,
   Toaster,
   toast,
-} from "@enqop/ui";
+} from "@enqop/livery";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { ArrowLeft, ArrowRight, Bookmark, X } from "lucide-react";
 import * as React from "react";

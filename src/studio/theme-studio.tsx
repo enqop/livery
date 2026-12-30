@@ -43,7 +43,7 @@ const never = () => () => {};
  * result can be saved to a CSS file.
  *
  * ```tsx
- * const ThemeStudio = import.meta.env.DEV && React.lazy(() => import("@enqop/ui/studio"));
+ * const ThemeStudio = import.meta.env.DEV && React.lazy(() => import("@enqop/livery/studio"));
  *
  * {ThemeStudio && <React.Suspense><ThemeStudio /></React.Suspense>}
  * ```

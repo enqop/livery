@@ -1,4 +1,4 @@
-import { Combobox, Field, MultiCombobox } from "@enqop/ui";
+import { Combobox, Field, MultiCombobox } from "@enqop/livery";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, screen, waitFor } from "storybook/test";
 

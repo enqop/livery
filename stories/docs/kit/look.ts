@@ -1,5 +1,5 @@
-import { onPreview, previewTheme, readMade } from "@enqop/ui/studio";
-import { parseColor, recipes, toHex } from "@enqop/ui/theme";
+import { onPreview, previewTheme, readMade } from "@enqop/livery/studio";
+import { parseColor, recipes, toHex } from "@enqop/livery/theme";
 import * as React from "react";
 import { addons } from "storybook/preview-api";
 import { over } from "../../../src/theme/color";

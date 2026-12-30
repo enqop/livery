@@ -9,7 +9,7 @@ A number whose digits roll to their new place when it changes.
 page where everything rolls can't be read.
 
 ```tsx
-import { RollingNumber } from "@enqop/ui";
+import { RollingNumber } from "@enqop/livery";
 ```
 
 | Prop | Type | |

@@ -1,4 +1,4 @@
-import { Progress } from "@enqop/ui";
+import { Progress } from "@enqop/livery";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 

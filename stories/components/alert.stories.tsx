@@ -1,4 +1,4 @@
-import { Alert, Button } from "@enqop/ui";
+import { Alert, Button } from "@enqop/livery";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 const meta = {
