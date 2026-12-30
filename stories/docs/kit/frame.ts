@@ -14,9 +14,6 @@ export interface Look {
   /** The hold, for the page that is open. */
   hold: string;
   onHold: string;
-  stem: string;
-  stemWidth: string;
-  stemHeight: string;
   holdRadius: string;
   fontBase: string;
   fontCode: string;

@@ -97,11 +97,8 @@ export function readLook(): Look {
     signal: readHex("var(--signal)"),
     hold: readHex("var(--hold)"),
     onHold: readHex("var(--hold-foreground)"),
-    stem: readHex("var(--hold-stem)"),
-    stemWidth: style.getPropertyValue("--hold-stem-width"),
-    stemHeight: style.getPropertyValue("--hold-stem-height"),
     // Lights need a straight side to sit on. Without them the row can be a pill.
-    holdRadius: `min(${Number.parseFloat(style.getPropertyValue("--hold-stem-width")) > 0 ? "0.4375rem" : "0.875rem"}, ${style.getPropertyValue("--hold-radius") || style.getPropertyValue("--control-radius")})`,
+    holdRadius: `min(0.875rem, ${style.getPropertyValue("--hold-radius") || style.getPropertyValue("--control-radius")})`,
     fontBase: style.getPropertyValue("--font-body"),
     fontCode: style.getPropertyValue("--font-code"),
   };

@@ -14,9 +14,6 @@ const first: Look = {
   signal: "#0e855c",
   hold: "#162b24",
   onHold: "#fdfefd",
-  stem: "#0e855c",
-  stemWidth: "0px",
-  stemHeight: "100%",
   holdRadius: "0.875rem",
   fontBase: '"Mona Sans", ui-sans-serif, system-ui, sans-serif',
   fontCode: '"Commit Mono", ui-monospace, Menlo, Consolas, monospace',
@@ -39,9 +36,6 @@ function dress(look: Look) {
   style.setProperty("--hold", look.hold);
   style.setProperty("--on-hold", look.onHold);
   style.setProperty("--hover", `color-mix(in oklab, ${look.ink} 7%, transparent)`);
-  style.setProperty("--stem", look.stem);
-  style.setProperty("--stem-width", look.stemWidth);
-  style.setProperty("--stem-height", look.stemHeight);
   style.setProperty("--hold-radius", look.holdRadius);
   const drawing = wordmark.replaceAll("#f3f3f3", look.ink).replaceAll("#ffd026", look.signal);
   return frame(look, {
