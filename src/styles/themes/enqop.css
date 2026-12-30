@@ -1,0 +1,86 @@
+/* enqop: aubergine ink and lamp yellow. Superellipse corners, square type.
+   Yellow means "now": what is current, focused or live. Nothing else is yellow. */
+@font-face {
+  font-family: "Anybody";
+  src: url("../fonts/anybody.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("../fonts/instrument-sans.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("../fonts/instrument-sans-italic.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Commit Mono";
+  src: url("../fonts/commit-mono.woff2") format("woff2");
+  font-weight: 200 700;
+  font-display: swap;
+}
+
+@layer theme {
+  @supports (color: light-dark(white, black)) {
+    :root:not([data-theme]),
+    [data-theme="enqop"] {
+      --background: light-dark(oklch(0.971 0.006 310), oklch(0.17 0.036 312));
+      --foreground: light-dark(oklch(0.22 0.055 312), oklch(0.955 0.012 310));
+      --card: light-dark(oklch(1 0 0), oklch(0.215 0.042 312));
+      --popover: light-dark(oklch(1 0 0), oklch(0.245 0.044 312));
+      --muted: light-dark(oklch(0.943 0.011 308), oklch(0.265 0.044 312));
+      --muted-foreground: light-dark(oklch(0.475 0.042 312), oklch(0.75 0.03 310));
+      --border: light-dark(oklch(0.893 0.016 310), oklch(0.325 0.045 312));
+      --input: light-dark(oklch(0.625 0.035 310), oklch(0.56 0.045 311));
+
+      --primary: var(--foreground);
+      --primary-foreground: var(--background);
+      --secondary: light-dark(oklch(0.918 0.021 308), oklch(0.31 0.05 312));
+      --signal: oklch(0.876 0.172 91);
+      --signal-foreground: oklch(0.22 0.055 312);
+
+      --destructive: light-dark(oklch(0.55 0.21 24), oklch(0.7 0.18 22));
+      --destructive-foreground: light-dark(oklch(1 0 0), oklch(0.18 0.05 312));
+      --success: light-dark(oklch(0.55 0.13 158), oklch(0.77 0.15 158));
+      --warning: light-dark(oklch(0.7 0.17 55), oklch(0.76 0.15 58));
+      --info: light-dark(oklch(0.53 0.16 255), oklch(0.75 0.12 245));
+
+      --chart-1: light-dark(oklch(0.67 0.165 305), oklch(0.56 0.165 305));
+      --chart-2: light-dark(oklch(0.46 0.116 125), oklch(0.69 0.165 125));
+      --chart-3: light-dark(oklch(0.67 0.165 5), oklch(0.56 0.165 5));
+      --chart-4: light-dark(oklch(0.46 0.165 260), oklch(0.69 0.163 260));
+      --chart-5: light-dark(oklch(0.67 0.151 65), oklch(0.56 0.126 65));
+
+      --control-radius: 0.625rem;
+      --surface-radius: 1rem;
+
+      --press-shift: 0px;
+      --press-scale: 0.965;
+
+      --font-body: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+      --font-display: "Anybody", "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+      --font-code: "Commit Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      --display-weight: 620;
+      --display-tracking: -0.028em;
+      --display-leading: 1.03;
+
+      --ease-settle: linear(0, 0.35 11%, 0.72 21%, 0.96 31%, 1.045 40%, 1.06 48%, 1.03 60%, 1.005 74%, 1);
+    }
+
+    /* A superellipse looks tighter than a circle with the same radius. */
+    @supports (corner-shape: squircle) {
+      :root:not([data-theme]),
+      [data-theme="enqop"] {
+        --control-radius: 1.0625rem;
+        --surface-radius: 1.875rem;
+        --corner: squircle;
+      }
+    }
+  }
+}

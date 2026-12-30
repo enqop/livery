@@ -1,0 +1,73 @@
+@layer base {
+  :root {
+    color-scheme: light dark;
+  }
+  [data-mode="light"] {
+    color-scheme: light;
+  }
+  [data-mode="dark"] {
+    color-scheme: dark;
+  }
+
+  *,
+  ::before,
+  ::after,
+  ::backdrop {
+    border-color: var(--border);
+    corner-shape: var(--corner, round);
+  }
+
+  body,
+  [data-theme] {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-body);
+  }
+  body {
+    background-image: var(--canvas);
+    background-size: var(--canvas-size);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  html[data-theme] {
+    background-image: none;
+  }
+  :not(html)[data-theme] {
+    background-image: var(--canvas);
+    background-size: var(--canvas-size);
+  }
+
+  code:not(pre code) {
+    font-size: 0.9em;
+  }
+
+  ::selection {
+    background-color: var(--signal);
+    color: var(--signal-foreground);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  /* One focus style for everything that can hold focus: a line in the text
+     colour around a line in the signal colour. One of the two always shows. */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--signal);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root,
+    [data-theme] {
+      --duration-fast: 1ms !important;
+      --duration-base: 1ms !important;
+      --duration-slow: 1ms !important;
+      --press-shift: 0px !important;
+      --press-scale: 1 !important;
+    }
+  }
+}

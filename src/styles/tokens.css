@@ -1,0 +1,94 @@
+/* The contract between components and themes.
+ *
+ * Components only ever read these variables. A theme is a block that sets some
+ * of them; whatever it leaves out falls back to the values here.
+ * Colour values use light-dark(light, dark), so one block covers both modes.
+ *
+ * The @supports around it is there for build tools. Without it, some of them rewrite light-dark()
+ * for older browsers, and then a dark section on a light page keeps its light colours.
+ */
+@layer theme {
+  @supports (color: light-dark(white, black)) {
+    :root,
+    [data-theme] {
+      /* ---- Derived colour. Computed from the theme's own colours. ---- */
+      --card-foreground: var(--foreground);
+      --popover: var(--card);
+      --popover-foreground: var(--foreground);
+      --secondary-foreground: var(--foreground);
+      --accent: color-mix(in oklab, var(--foreground) 7%, transparent);
+      --accent-foreground: var(--foreground);
+      --ring: var(--foreground);
+      --separator: var(--border);
+      --field: var(--card);
+      --link: var(--foreground);
+      --scrim: light-dark(oklch(0.2 0.03 300 / 0.45), oklch(0.08 0.02 300 / 0.65));
+
+      /* Text and wash for each tone. Mixing toward the foreground darkens the
+         tone in light mode and lightens it in dark mode. */
+      --signal-soft: light-dark(
+        color-mix(in oklab, var(--signal) 26%, var(--card)),
+        color-mix(in oklab, var(--signal) 17%, var(--card))
+      );
+      --success-soft: color-mix(in oklab, var(--success) 13%, var(--card));
+      --success-text: color-mix(in oklab, var(--success) 68%, var(--foreground));
+      --warning-soft: color-mix(in oklab, var(--warning) 18%, var(--card));
+      --warning-text: color-mix(in oklab, var(--warning) 42%, var(--foreground));
+      --info-soft: color-mix(in oklab, var(--info) 12%, var(--card));
+      --info-text: color-mix(in oklab, var(--info) 68%, var(--foreground));
+      --destructive-soft: color-mix(in oklab, var(--destructive) 11%, var(--card));
+      --destructive-text: color-mix(in oklab, var(--destructive) 74%, var(--foreground));
+
+      /* ---- The hold: how the current thing is marked. ---- */
+      --hold: var(--signal);
+      --hold-foreground: var(--signal-foreground);
+      --hold-stem: var(--foreground);
+      --hold-stem-width: 3px;
+      --hold-stem-height: 100%;
+      --hold-radius: 0px;
+
+      /* ---- Shape ---- */
+      --control-radius: 0.625rem;
+      --surface-radius: 1rem;
+      --corner: round;
+      --border-width: 1px;
+
+      /* ---- Depth ---- */
+      --depth-control: 0 0 #0000;
+      --depth-surface: 0 0 #0000;
+      --depth-overlay: 0 1px 2px oklch(0.2 0.04 300 / 0.08), 0 12px 32px -8px oklch(0.2 0.04 300 / 0.22);
+      --press-shift: 1px;
+      --press-scale: 1;
+
+      /* ---- Type ---- */
+      --font-body: ui-sans-serif, system-ui, sans-serif;
+      --font-display: var(--font-body);
+      --font-code: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      --display-weight: 600;
+      --display-tracking: -0.02em;
+      --display-leading: 1.08;
+      --display-stretch: 100%;
+      --display-scale: 1;
+      --label-weight: 550;
+
+      /* ---- Density. Every spacing utility is a multiple of this. ---- */
+      --spacing: 0.25rem;
+      --control-height: 2.5rem;
+
+      /* ---- Motion ---- */
+      --duration-fast: 110ms;
+      --duration-base: 190ms;
+      --duration-slow: 340ms;
+      --ease-move: cubic-bezier(0.2, 0.8, 0.2, 1);
+      --ease-settle: var(--ease-move);
+
+      /* ---- Texture ---- */
+      --canvas: none;
+      --canvas-size: auto;
+      --card-header: transparent;
+      --card-header-foreground: var(--card-foreground);
+      --card-header-scheme: initial;
+      --card-header-pad: 0px;
+    }
+  }
+}

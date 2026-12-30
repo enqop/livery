@@ -1,0 +1,82 @@
+/* enamel: a control room. Tiled wall, ink outlines, buttons that travel when
+   pressed. For operations, monitoring and anything with moving parts. */
+@font-face {
+  font-family: "Special Gothic";
+  src: url("../fonts/special-gothic.woff2") format("woff2");
+  font-weight: 400 700;
+  font-stretch: 75% 125%;
+  font-display: swap;
+}
+
+@layer theme {
+  @supports (color: light-dark(white, black)) {
+    [data-theme="enamel"] {
+      --ink: light-dark(oklch(0.235 0.032 175), oklch(0.12 0.02 175));
+      --grout: light-dark(oklch(0.79 0.032 160 / 0.7), oklch(0.27 0.032 168));
+
+      --background: light-dark(oklch(0.875 0.028 160), oklch(0.235 0.032 172));
+      --foreground: light-dark(oklch(0.235 0.032 175), oklch(0.945 0.018 150));
+      --card: light-dark(oklch(0.978 0.008 130), oklch(0.31 0.036 172));
+      --popover: light-dark(oklch(0.978 0.008 130), oklch(0.33 0.038 172));
+      --muted: light-dark(oklch(0.925 0.016 150), oklch(0.265 0.034 172));
+      --muted-foreground: light-dark(oklch(0.415 0.03 170), oklch(0.8 0.026 160));
+      --border: var(--ink);
+      --separator: light-dark(oklch(0.84 0.02 155), oklch(0.42 0.036 170));
+      --input: light-dark(oklch(0.235 0.032 175), oklch(0.66 0.03 165));
+
+      --primary: light-dark(oklch(0.235 0.032 175), oklch(0.945 0.018 150));
+      --primary-foreground: light-dark(oklch(0.978 0.008 130), oklch(0.2 0.03 175));
+      --secondary: light-dark(oklch(0.795 0.042 160), oklch(0.4 0.042 170));
+      --signal: light-dark(oklch(0.7 0.185 47), oklch(0.74 0.17 50));
+      --signal-foreground: oklch(0.2 0.03 60);
+      --link: light-dark(oklch(0.43 0.085 235), oklch(0.8 0.09 220));
+
+      --destructive: light-dark(oklch(0.52 0.2 28), oklch(0.72 0.17 28));
+      --destructive-foreground: light-dark(oklch(1 0 0), oklch(0.16 0.03 30));
+      --success: light-dark(oklch(0.52 0.135 155), oklch(0.77 0.15 155));
+      --warning: light-dark(oklch(0.77 0.155 80), oklch(0.82 0.145 85));
+      --info: light-dark(oklch(0.47 0.09 235), oklch(0.77 0.1 225));
+
+      --chart-1: light-dark(oklch(0.6 0.114 225), oklch(0.69 0.131 225));
+      --chart-2: light-dark(oklch(0.46 0.165 15), oklch(0.69 0.165 15));
+      --chart-3: light-dark(oklch(0.53 0.165 285), oklch(0.62 0.165 285));
+      --chart-4: light-dark(oklch(0.53 0.112 75), oklch(0.62 0.131 75));
+      --chart-5: light-dark(oklch(0.46 0.165 330), oklch(0.62 0.165 330));
+
+      --control-radius: 0.3125rem;
+      --surface-radius: 0.375rem;
+      --corner: round;
+      --border-width: 1.5px;
+      --hold-stem-width: 4px;
+
+      --depth-control: 0 3px 0 light-dark(oklch(0.235 0.032 175 / 0.42), oklch(0.12 0.02 175 / 0.8));
+      --depth-surface: 0 3px 0 light-dark(oklch(0.235 0.032 175 / 0.3), oklch(0.12 0.02 175 / 0.7));
+      --depth-overlay: 0 6px 0 light-dark(oklch(0.235 0.032 175 / 0.35), oklch(0.12 0.02 175 / 0.8));
+      --press-shift: 3px;
+
+      --font-body: "Special Gothic", "Arial Narrow", ui-sans-serif, sans-serif;
+      --font-display: "Special Gothic", "Arial Narrow", ui-sans-serif, sans-serif;
+      --font-code: "Commit Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      --display-weight: 640;
+      --display-stretch: 76%;
+      --display-tracking: -0.012em;
+      --display-leading: 1;
+      --display-scale: 1.14;
+      --label-weight: 550;
+
+      --duration-fast: 60ms;
+      --duration-base: 110ms;
+      --duration-slow: 200ms;
+      --ease-move: cubic-bezier(0.2, 0, 0, 1);
+
+      --canvas:
+        linear-gradient(var(--grout) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grout) 1px, transparent 1px);
+      --canvas-size: 26px 26px;
+      --card-header: oklch(0.21 0.031 175);
+      --card-header-foreground: oklch(0.97 0.01 140);
+      --card-header-scheme: dark;
+      --card-header-pad: 0.625rem;
+    }
+  }
+}

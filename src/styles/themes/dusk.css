@@ -1,0 +1,77 @@
+/* dusk: the twenty minutes after sunset. Indigo and peach, pill controls,
+   geometric headings and a text face drawn for readers with low vision.
+   For learning, reading and calm consumer products. */
+@font-face {
+  font-family: "Jost";
+  src: url("../fonts/jost.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("../fonts/atkinson-hyperlegible-next.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@layer theme {
+  @supports (color: light-dark(white, black)) {
+    [data-theme="dusk"] {
+      --background: light-dark(oklch(0.968 0.013 285), oklch(0.185 0.055 277));
+      --foreground: light-dark(oklch(0.25 0.085 277), oklch(0.95 0.018 285));
+      --card: light-dark(oklch(1 0 0), oklch(0.235 0.066 277));
+      --popover: light-dark(oklch(1 0 0), oklch(0.27 0.072 277));
+      --muted: light-dark(oklch(0.932 0.024 285), oklch(0.285 0.076 277));
+      --muted-foreground: light-dark(oklch(0.465 0.07 280), oklch(0.775 0.055 283));
+      --border: light-dark(oklch(0.885 0.032 285), oklch(0.345 0.08 277));
+      --input: light-dark(oklch(0.62 0.075 280), oklch(0.58 0.09 280));
+
+      --primary: light-dark(oklch(0.45 0.205 272), oklch(0.75 0.135 277));
+      --primary-foreground: light-dark(oklch(0.99 0.005 285), oklch(0.185 0.055 277));
+      --secondary: light-dark(oklch(0.915 0.04 280), oklch(0.32 0.095 277));
+      --signal: light-dark(oklch(0.835 0.115 42), oklch(0.8 0.13 42));
+      --signal-foreground: oklch(0.25 0.085 277);
+      --link: var(--primary);
+      --hold-stem: var(--primary);
+
+      --destructive: light-dark(oklch(0.54 0.2 18), oklch(0.72 0.16 15));
+      --destructive-foreground: light-dark(oklch(1 0 0), oklch(0.185 0.055 277));
+      --success: light-dark(oklch(0.52 0.11 170), oklch(0.79 0.13 168));
+      --warning: light-dark(oklch(0.7 0.15 70), oklch(0.8 0.14 78));
+      --info: light-dark(oklch(0.52 0.14 235), oklch(0.77 0.11 230));
+
+      --chart-1: light-dark(oklch(0.67 0.165 270), oklch(0.69 0.162 270));
+      --chart-2: light-dark(oklch(0.53 0.155 135), oklch(0.56 0.164 135));
+      --chart-3: light-dark(oklch(0.46 0.165 315), oklch(0.56 0.165 315));
+      --chart-4: light-dark(oklch(0.6 0.104 210), oklch(0.69 0.12 210));
+      --chart-5: light-dark(oklch(0.46 0.165 15), oklch(0.62 0.165 15));
+
+      --control-radius: 62.5rem;
+      --surface-radius: 1.5rem;
+      --corner: round;
+      --hold-radius: 62.5rem;
+      --hold-stem-height: 36%;
+
+      --depth-overlay: 0 2px 6px oklch(0.25 0.09 277 / 0.1), 0 24px 56px -16px oklch(0.25 0.09 277 / 0.38);
+      --press-shift: 0px;
+      --press-scale: 0.975;
+
+      --font-body: "Atkinson Hyperlegible Next", ui-sans-serif, system-ui, sans-serif;
+      --font-display: "Jost", "Century Gothic", Futura, ui-sans-serif, sans-serif;
+      --font-code: "Commit Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      --display-weight: 500;
+      --display-tracking: -0.022em;
+      --display-leading: 1.06;
+      --display-scale: 1.06;
+      --label-weight: 600;
+
+      --spacing: 0.265rem;
+      --control-height: 2.75rem;
+
+      --duration-fast: 140ms;
+      --duration-base: 260ms;
+      --duration-slow: 480ms;
+      --ease-move: cubic-bezier(0.3, 0.7, 0.1, 1);
+    }
+  }
+}
