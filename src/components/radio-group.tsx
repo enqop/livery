@@ -78,7 +78,7 @@ export function RadioGroup({
                 className={cn(
                   "flex cursor-pointer items-start gap-3 has-data-disabled:cursor-not-allowed has-data-disabled:opacity-50",
                   card
-                    ? "w-full rounded-field border bg-card px-4 py-3.5 shadow-control transition-[background-color,border-color,box-shadow] duration-(--duration-fast) hover:bg-[color-mix(in_oklab,var(--card)_95%,var(--foreground))] has-data-checked:border-(--hold-stem) has-data-checked:bg-hold-soft"
+                    ? "w-full rounded-field border bg-card px-4 py-3.5 shadow-control transition-[background-color,border-color,box-shadow] duration-(--duration-fast) hover:bg-[color-mix(in_oklab,var(--card)_95%,var(--foreground))] has-data-checked:border-(--hold-edge) has-data-checked:bg-hold-soft"
                     : "w-fit pointer-coarse:py-1.5",
                 )}
               >

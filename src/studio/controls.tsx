@@ -209,7 +209,7 @@ const names: Partial<Record<Choice, Record<string, string>>> = {
   canvas: { plain: "Plain", light: "Light", grid: "Grid", dots: "Dots" },
   header: { plain: "Plain", filled: "Filled" },
   corner: { round: "Round", squircle: "Smooth", bevel: "Cut", scoop: "Scoop", tab: "Tab" },
-  hold: { quiet: "Lights", loud: "Colour", solid: "Ink" },
+  hold: { quiet: "Soft", loud: "Colour", solid: "Ink" },
 };
 
 function Tiles({ setting, recipe, set }: ControlProps & { setting: Choice }) {

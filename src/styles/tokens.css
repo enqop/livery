@@ -22,7 +22,7 @@
       --separator: var(--border);
       --edge: color-mix(in oklab, var(--foreground) 16%, transparent);
       --field: var(--card);
-      --grip: var(--hold-stem);
+      --grip: var(--hold-edge);
       --link: var(--foreground);
       --scrim: light-dark(oklch(0.2 0.03 300 / 0.45), oklch(0.05 0 0 / 0.7));
 
@@ -45,18 +45,14 @@
       --hold: var(--signal);
       --hold-foreground: var(--signal-foreground);
       --hold-soft: var(--signal-soft);
-      --hold-stem: var(--foreground);
-      --hold-stem-width: 3px;
-      --hold-stem-height: 100%;
-      --hold-radius: 0px;
-      --hold-glow: none;
+      --hold-edge: var(--foreground);
+      --hold-radius: initial;
 
       /* ---- The gauge: meters, progress and steps. ---- */
       --gauge: var(--signal);
       --gauge-tip: transparent;
       --gauge-height: 0.625rem;
-      --gauge-end: var(--hold-stem-width);
-      --gauge-radius: 0px;
+      --gauge-radius: 62.5rem;
 
       /* ---- Shape ---- */
       --control-radius: 0.625rem;
