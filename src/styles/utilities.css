@@ -67,38 +67,27 @@
 }
 
 /* ---- The hold ----
-   Marks the current thing: a fill held between two stems. `hold` is always on; put it
+   Marks the current thing: a fill behind it. `hold` is always on; put it
    behind a state, e.g. `aria-[current]:hold`. Give a list of them `hold-list` as well,
    and there is one hold that slides from item to item, in browsers that can. */
 @utility hold {
   position: relative;
   isolation: isolate;
   color: var(--hold-foreground);
-  &::before,
-  &::after {
+  &::before {
     content: "";
     position: absolute;
     inset: 0;
-    pointer-events: none;
-  }
-  &::before {
     z-index: -1;
     border-radius: var(--hold-radius, inherit);
     background: var(--hold);
-  }
-  &::after {
-    --stem: linear-gradient(var(--hold-stem), var(--hold-stem)) no-repeat;
-    background:
-      var(--stem) left / var(--hold-stem-width) var(--hold-stem-height),
-      var(--stem) right / var(--hold-stem-width) var(--hold-stem-height);
-    filter: var(--hold-glow);
+    pointer-events: none;
   }
   .hold-list & {
     @supports (anchor-scope: --held) {
       isolation: auto;
       anchor-name: --held;
-      &::before,
-      &::after {
+      &::before {
         content: none;
       }
     }
@@ -109,26 +98,16 @@
     position: relative;
     isolation: isolate;
     anchor-scope: --held;
-    &::before,
-    &::after {
+    &::before {
       content: "";
       position: absolute;
+      z-index: -1;
       position-anchor: --held;
       inset: anchor(top) anchor(right) anchor(bottom) anchor(left);
       pointer-events: none;
       transition: inset var(--duration-slow) var(--ease-settle);
-    }
-    &::before {
-      z-index: -1;
       border-radius: var(--hold-radius, var(--hold-fit, var(--control-radius)));
       background: var(--hold);
-    }
-    &::after {
-      --stem: linear-gradient(var(--hold-stem), var(--hold-stem)) no-repeat;
-      background:
-        var(--stem) left / var(--hold-stem-width) var(--hold-stem-height),
-        var(--stem) right / var(--hold-stem-width) var(--hold-stem-height);
-      filter: var(--hold-glow);
     }
   }
 }
@@ -170,7 +149,6 @@
   position: relative;
   height: var(--gauge-height);
   overflow: hidden;
-  border-inline: var(--gauge-end) solid var(--foreground);
   border-radius: var(--gauge-radius);
   corner-shape: round;
   background: color-mix(in oklab, var(--foreground) 12%, transparent);

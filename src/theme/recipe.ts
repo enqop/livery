@@ -47,9 +47,9 @@ export interface Recipe {
   /** How corners are drawn, in browsers that can. `tab` cuts one of the four. @default "round" */
   corner?: "round" | "squircle" | "bevel" | "scoop" | "tab";
   /**
-   * How the current thing is held. `quiet` lifts it between two small lights in the signal
-   * colour. `loud` fills it with the signal colour, between two dark stems. `solid` fills it with
-   * the colour of the main action, so there is nothing darker on the page. @default "quiet"
+   * How the current thing is held. `quiet` puts a soft wash behind it. `loud` fills it with
+   * the signal colour. `solid` fills it with the colour of the main action, so there is nothing
+   * darker on the page. @default "quiet"
    */
   hold?: "quiet" | "loud" | "solid";
 

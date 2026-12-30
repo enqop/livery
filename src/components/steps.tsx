@@ -45,8 +45,7 @@ export function Steps({
               className={cn(
                 "block h-(--gauge-height) w-full rounded-(--gauge-radius) transition-colors duration-(--duration-base)",
                 state === "done" && "bg-foreground/45 group-hover/step:bg-foreground",
-                state === "current" &&
-                  "h-[calc(var(--gauge-height)*1.4)] border-foreground border-x-[length:var(--gauge-end)] bg-signal",
+                state === "current" && "h-[calc(var(--gauge-height)*1.4)] bg-signal",
                 state === "ahead" && "bg-foreground/15",
               )}
             >

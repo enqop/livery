@@ -20,7 +20,7 @@ Read `node_modules/@enqop/livery/docs/theming.md`, and `tokens.md` beside it for
 
 1. Write the recipe. `signal` is the only colour you need: it marks what is current, bright and far from the main action. Use the brand's own colours if there are any. Then decide the settings that carry your three words, and leave the rest out:
    - **Type** does the most: `display` and `body`. Choose a face with a voice, not the usual ones.
-   - **The hold**: `quiet` for two lights, `loud` for the signal colour, `solid` for ink.
+   - **The hold**: `quiet` for a soft wash, `loud` for the signal colour, `solid` for ink.
    - **Depth, edges and corners**: one clear idea. Ink edges with hard depth, or no edges with soft depth, or flat with thin lines.
    - **Canvas**: a grid, dots or a light. Quiet enough to forget.
    - **Density and motion**: tools are dense and calm, things for pleasure are roomy and lively.

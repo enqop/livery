@@ -37,19 +37,14 @@
       --chart-5: light-dark(oklch(0.6 0.104 210), oklch(0.63 0.109 210));
 
       /* The hold */
-      --hold: light-dark(oklch(0.874 0.171 91.4 / 0.34), oklch(0.947 0.002 89.4 / 0.09));
+      --hold: light-dark(oklch(0.874 0.171 91.4 / 0.34), oklch(0.947 0.002 89.4 / 0.17));
       --hold-foreground: light-dark(oklch(0.198 0.007 89.4), oklch(0.947 0.002 89.4));
-      --hold-soft: light-dark(oklch(0.874 0.171 91.4 / 0.187), oklch(0.947 0.002 89.4 / 0.055));
-      --hold-stem: light-dark(oklch(0.198 0.007 89.4), oklch(0.874 0.171 91.4));
-      --hold-stem-width: 2px;
-      --hold-stem-height: 44%;
-      --hold-radius: initial;
+      --hold-soft: light-dark(oklch(0.874 0.171 91.4 / 0.187), oklch(0.947 0.002 89.4 / 0.09));
+      --hold-edge: light-dark(oklch(0.198 0.007 89.4), oklch(0.874 0.171 91.4));
       --gauge: var(--foreground);
-      --gauge-tip: var(--hold-stem);
+      --gauge-tip: var(--hold-edge);
       --gauge-height: 0.375rem;
-      --gauge-end: 0px;
       --gauge-radius: 62.5rem;
-      --hold-glow: drop-shadow(0 0 5px light-dark(oklch(0 0 0 / 0), oklch(0.874 0.171 91.4 / 0.7)));
 
       /* Light and shadow */
       --depth-control:

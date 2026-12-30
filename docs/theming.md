@@ -79,7 +79,7 @@ const css = createTheme({
 | --- | --- | --- |
 | `signal` | The colour of what is current or live. The only one you have to give | A colour |
 | `primary` | The main action. Left out, it is ink | A colour |
-| `grip` | What can be moved by hand. Left out, it follows the lights of the hold | A colour |
+| `grip` | What can be moved by hand. Left out, it follows `hold-edge` | A colour |
 | `base`, `tint` | The colour that greys lean to, and how much | A colour, 0 to 1 |
 | `day`, `night` | How light the page is by day, how dark by night | 0 to 1 |
 | `contrast` | How strong text and edges are. Never less than readable | 0 to 1 |
@@ -89,7 +89,7 @@ const css = createTheme({
 | `header` | The top of a card | `plain`, `filled` |
 | `canvas` | What is on the page behind everything | `plain`, `light`, `grid`, `dots` |
 | `radius`, `corner` | How round, and what kind of corner | 0 to 1; `round`, `squircle`, `bevel`, `scoop`, `tab` |
-| `hold` | How the current thing is marked: two lights, the signal colour, or ink | `quiet`, `loud`, `solid` |
+| `hold` | The fill of the current thing: a soft wash, the signal colour, or ink | `quiet`, `loud`, `solid` |
 | `display`, `body`, `code` | Typefaces | A name from the package, or your own `font-family` |
 | `weight`, `width`, `scale` | The headings: how heavy, how wide, how large | A number; 0 to 1 for `scale` |
 | `density` | How close together | 0 to 1 |

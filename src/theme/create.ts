@@ -284,23 +284,18 @@ function hold(
     surfaces: { light: Color[]; dark: Color[] };
   },
 ) {
-  const pill = recipe.radius === 1;
   if (recipe.hold === "loud") {
     const both = (light: Color, dark: Color): Both => ({ light, dark });
     return {
       small: both(signal.light.fill, signal.dark.fill),
       smallText: both(signal.light.text, signal.dark.text),
       large: both(mix(signal.light.fill, 0.24, card.light), mix(signal.dark.fill, 0.16, card.dark)),
-      stem: text,
-      values: [
-        ["hold-stem-width", recipe.edges === "ink" ? "4px" : recipe.density < 0.3 ? "2px" : "3px"],
-        ["hold-stem-height", pill ? "38%" : "100%"],
-        ["hold-radius", pill ? "62.5rem" : "0px"],
-      ] as Values,
+      edge: text,
+      values: [["gauge-radius", recipe.radius === 0 ? "0px" : "62.5rem"]] as Values,
     };
   }
-  // The lights have the signal colour, moved until it can be seen. A yellow that would have to
-  // turn brown for that leaves it to the text colour.
+  // The edge has the signal colour, moved until it can be seen. A yellow that would have to turn
+  // brown for that leaves it to the text colour.
   const lamp: Both = {
     light: readable(signal.light.fill, surfaces.light, 3.05, "darker"),
     dark: readable(signal.dark.fill, surfaces.dark, 3.05, "lighter"),
@@ -313,12 +308,9 @@ function hold(
         light: mix(signal.light.fill, 0.11, card.light),
         dark: mix(signal.dark.fill, 0.15, card.dark),
       },
-      stem: lamp,
+      edge: lamp,
       values: [
-        ["hold-stem-width", "0px"],
-        ["hold-radius", "initial"],
         ["gauge-height", "0.5rem"],
-        ["gauge-end", "0px"],
         ["gauge-radius", "62.5rem"],
       ] as Values,
     };
@@ -326,33 +318,23 @@ function hold(
   const seen = (mode: "light" | "dark") => Math.abs(lamp[mode].l - signal[mode].fill.l) < 0.12;
   const wash = (mode: "light" | "dark") =>
     mode === "dark"
-      ? see(text.dark, 0.09)
+      ? see(text.dark, 0.17)
       : seen("light")
-        ? see(mix(lamp.light, 0.35, text.light), 0.09)
+        ? see(mix(lamp.light, 0.35, text.light), 0.15)
         : see(signal.light.fill, 0.34);
-  const glow =
-    recipe.depth === "lit"
-      ? `drop-shadow(0 0 5px ${write({ light: clear, dark: seen("dark") ? see(lamp.dark, 0.7) : clear })})`
-      : undefined;
   return {
     small: { light: wash("light"), dark: wash("dark") },
     smallText: text,
-    large: { light: see(wash("light"), wash("light").a * 0.55), dark: see(wash("dark"), 0.055) },
-    stem: {
+    large: { light: see(wash("light"), wash("light").a * 0.55), dark: see(wash("dark"), 0.09) },
+    edge: {
       light: seen("light") ? lamp.light : text.light,
       dark: seen("dark") ? lamp.dark : text.dark,
     },
     values: [
-      ["hold-stem-width", recipe.radius === 0 ? "1.5px" : "2px"],
-      ["hold-stem-height", recipe.radius === 0 ? "100%" : pill ? "38%" : "44%"],
-      // The hold takes the corners of what it holds.
-      ["hold-radius", "initial"],
       ["gauge", "var(--foreground)"],
-      ["gauge-tip", "var(--hold-stem)"],
+      ["gauge-tip", "var(--hold-edge)"],
       ["gauge-height", recipe.radius === 0 ? "0.25rem" : "0.375rem"],
-      ["gauge-end", "0px"],
       ["gauge-radius", recipe.radius === 0 ? "0px" : "62.5rem"],
-      ...(glow ? [["hold-glow", glow] as [string, string]] : []),
     ] as Values,
   };
 }
@@ -578,7 +560,7 @@ export function createTheme(recipe: Recipe, options: CreateOptions = {}): string
         ["hold", write(held.small)],
         ["hold-foreground", write(held.smallText)],
         ["hold-soft", write(held.large)],
-        ["hold-stem", write(held.stem)],
+        ["hold-edge", write(held.edge)],
         ...held.values,
       ],
     ],

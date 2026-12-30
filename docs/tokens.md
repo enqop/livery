@@ -24,7 +24,7 @@ Set these in a `[data-theme="…"]` block. The ones marked with * are needed; th
 | `--accent` | The wash under a pointer. Defaults to 7% of foreground |
 | `--signal` * | What is current, selected or live, and nothing else |
 | `--signal-foreground` * | Text on signal |
-| `--grip` | What can be moved by hand: the ball of a slider. Defaults to hold-stem |
+| `--grip` | What can be moved by hand: the ball of a slider. Defaults to hold-edge |
 | `--link` | Links in text. Defaults to foreground |
 | `--ring` | The outer line of the focus style. Defaults to foreground |
 | `--destructive` * | Errors and deleting |
@@ -41,11 +41,8 @@ Set these in a `[data-theme="…"]` block. The ones marked with * are needed; th
 | `--hold` | The fill of the current item. Defaults to signal |
 | `--hold-foreground` | Text on it. Defaults to signal-foreground |
 | `--hold-soft` | The fill of something large that is current: a row, a card |
-| `--hold-stem` | The two stems. Defaults to foreground |
-| `--hold-stem-width` | Their width. 3px |
-| `--hold-stem-height` | Their height. 100% |
+| `--hold-edge` | The border of a chosen card. Defaults to foreground |
 | `--hold-radius` | The corners of the fill. `initial` takes those of what it holds |
-| `--hold-glow` | A CSS filter for the stems, such as drop-shadow() |
 
 ## Gauge
 
@@ -54,7 +51,6 @@ Set these in a `[data-theme="…"]` block. The ones marked with * are needed; th
 | `--gauge` | The filled part of a meter. Defaults to signal |
 | `--gauge-tip` | Its last 4 pixels: where it is now |
 | `--gauge-height` | How thick it is |
-| `--gauge-end` | The width of the stems at both ends |
 | `--gauge-radius` | Its corners |
 
 ## Shape
@@ -175,9 +171,9 @@ Set these in a `[data-theme="…"]` block. The ones marked with * are needed; th
 | `input` | `field` | 3:1 |
 | `ring` | `background` | 3:1 |
 | `ring` | `card` | 3:1 |
-| `hold-stem` | `background` | 3:1 |
-| `hold-stem` | `card` | 3:1 |
-| `hold-stem` | `popover` | 3:1 |
+| `hold-edge` | `background` | 3:1 |
+| `hold-edge` | `card` | 3:1 |
+| `hold-edge` | `popover` | 3:1 |
 | `grip` | `card` | 3:1 |
 | `primary` | `background` | 3:1 |
 | `primary` | `card` | 3:1 |
