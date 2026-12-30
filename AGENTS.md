@@ -45,6 +45,7 @@ bun run test:stories   # every story in every theme and mode, with accessibility
 - Colours use `light-dark()` in tokens. No `dark:` colours in components.
 - Text reaches 4.5:1 and edges 3:1 in every theme and mode. Tests fail otherwise.
 - Motion is CSS, short, and off when people ask for less of it.
+- Pull request titles and commits start with their kind: `feat:`, `fix:`, `docs:`. Versions, tags and release notes come from them. See [Releases](.github/CONTRIBUTING.md).
 - A new dependency needs a reason that survives the question "could this be thirty lines?"
 - Comments and docs: short words, whole sentences, for someone who reads English as a second language.
 - Follow [the principles](docs/principles.md). To add or change a component, follow the `add-component` skill.

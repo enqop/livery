@@ -1,5 +1,7 @@
 # Changelog
 
+What is new after 0.1.0 is on the [releases page](https://github.com/enqop/ui/releases).
+
 ## 0.1.0
 
 The first version.

@@ -44,6 +44,35 @@ jobs:
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: bun run doctor
 
+  commits:
+    name: Commit Messages
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+      # The title is asked for, not taken from the event: after an edit, running this again is enough.
+      - name: The next version can be read from them
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          PULL: repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}
+        run: |
+          set -o pipefail
+          {
+            gh api "$PULL" --jq .title
+            # A pull request with one commit is merged under the name of that commit.
+            if [ "$(git rev-list --count "$BASE..HEAD")" = 1 ]; then git log -1 --format=%s; fi
+          } | bun scripts/commit-format.ts
+
   package:
     name: Tests and Package
     runs-on: ubuntu-latest

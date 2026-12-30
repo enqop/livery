@@ -39,4 +39,4 @@ Say so when the answer is no.
 
    The stories run in six themes, light and dark, with an accessibility check in each.
 9. Look at it in all six themes with `bun run dev`. Relay is dense and sharp, Dusk is round and roomy: most mistakes show up in one of the two.
-10. Add a line to `CHANGELOG.md`.
+10. Commit it as `feat: …` or `fix: …`. The version and the release notes are made from that, so don't write them by hand.
