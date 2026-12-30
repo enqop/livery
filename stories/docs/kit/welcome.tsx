@@ -24,7 +24,8 @@ function here(): Point | null {
   return x === undefined || y === undefined ? null : { x, y };
 }
 
-export function Welcome() {
+/** Changes the theme of the page. The rest of the page doesn't render again while it does. */
+function MapTile() {
   const look = useLook();
   const [point, setPoint] = React.useState<Point | null>(here);
   // The toolbar moves the handle too.
@@ -33,12 +34,23 @@ export function Welcome() {
   }, [look]);
   React.useEffect(() => () => previewTheme(null), []);
 
+  const later = React.useRef<ReturnType<typeof setTimeout>>(undefined);
   const move = (next: Point, recipe: Recipe) => {
     setPoint(next);
     previewTheme(recipe);
-    rememberTheme(recipe);
+    clearTimeout(later.current);
+    later.current = setTimeout(() => rememberTheme(recipe), 200);
   };
 
+  return (
+    <Tile names={[["ThemeMap", "theming.md"]]} over className="enter min-h-104">
+      <ThemeMap point={point} onPointChange={move} className="min-h-0 flex-1" />
+    </Tile>
+  );
+}
+
+export function Welcome() {
+  const look = useLook();
   return (
     <Unstyled>
       <header className="grid grid-cols-1 gap-x-12 gap-y-10 pb-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.12fr)]">
@@ -60,9 +72,7 @@ export function Welcome() {
             </ButtonLink>
           </div>
         </div>
-        <Tile names={[["ThemeMap", "theming.md"]]} over className="enter min-h-104">
-          <ThemeMap point={point} onPointChange={move} className="min-h-0 flex-1" />
-        </Tile>
+        <MapTile />
       </header>
 
       <Board look={look} />

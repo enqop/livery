@@ -53,7 +53,7 @@ function watch(changed: () => void) {
     timer = setTimeout(() => {
       version++;
       changed();
-    }, 90);
+    }, 260);
   };
   const observer = new MutationObserver(settle);
   observer.observe(root, attributes);
@@ -80,23 +80,40 @@ export function readColor(value: string) {
   return color ?? { l: 0, c: 0, h: 0, a: 1 };
 }
 
-export const readHex = (value: string) => toHex(over(readColor(value), readColor("var(--background)")));
-
 /** The page's theme, as Storybook's own frame needs it. */
 export function readLook(): Look {
   const style = getComputedStyle(root);
+  // All colours at once: each time one is asked for, the browser has to work out the whole page.
+  const names = {
+    page: "background",
+    card: "card",
+    ink: "foreground",
+    quiet: "muted-foreground",
+    line: "border",
+    edge: "input",
+    muted: "muted",
+    signal: "signal",
+    hold: "hold",
+    onHold: "hold-foreground",
+  };
+  const probes = document.createElement("div");
+  for (const name of Object.values(names)) {
+    const probe = document.createElement("span");
+    probe.style.color = `var(--${name})`;
+    probes.append(probe);
+  }
+  document.body.append(probes);
+  const read = [...probes.children].map(
+    (probe) => parseColor(getComputedStyle(probe).color) ?? { l: 0, c: 0, h: 0, a: 1 },
+  );
+  probes.remove();
+  const [ground = { l: 0, c: 0, h: 0, a: 1 }] = read;
+  const colors = Object.fromEntries(
+    Object.keys(names).map((name, index) => [name, toHex(over(read[index] ?? ground, ground))]),
+  ) as Record<keyof typeof names, string>;
   return {
     mode: root.dataset.mode === "light" ? "light" : "dark",
-    page: readHex("var(--background)"),
-    card: readHex("var(--card)"),
-    ink: readHex("var(--foreground)"),
-    quiet: readHex("var(--muted-foreground)"),
-    line: readHex("var(--border)"),
-    edge: readHex("var(--input)"),
-    muted: readHex("var(--muted)"),
-    signal: readHex("var(--signal)"),
-    hold: readHex("var(--hold)"),
-    onHold: readHex("var(--hold-foreground)"),
+    ...colors,
     // Lights need a straight side to sit on. Without them the row can be a pill.
     holdRadius: `min(0.875rem, ${style.getPropertyValue("--hold-radius") || style.getPropertyValue("--control-radius")})`,
     fontBase: style.getPropertyValue("--font-body"),

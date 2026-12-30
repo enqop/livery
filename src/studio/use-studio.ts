@@ -60,7 +60,7 @@ const named = (recipe: Recipe): Step => ({
 });
 
 /** The theme the page wears. Every file from `createTheme` says which one it is. */
-export function readPage(): Recipe {
+function readPage(): Recipe {
   const code = getComputedStyle(document.documentElement).getPropertyValue("--recipe");
   try {
     return fromCode(code.trim().replace(/^["']|["']$/g, ""));
@@ -109,10 +109,14 @@ const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 let sheet: HTMLStyleElement | undefined;
 let before: string | undefined;
+let changedAt = Number.NEGATIVE_INFINITY;
+let calm: ReturnType<typeof setTimeout> | undefined;
+const STILL = "\n:root:root { --duration-fast: 0ms; --duration-base: 0ms; --duration-slow: 0ms; }";
 
 /** `restore: false` when someone else has already given the page another theme. */
 function takeOff(restore = true) {
   if (!sheet) return;
+  clearTimeout(calm);
   sheet.remove();
   sheet = undefined;
   if (!restore) return;
@@ -145,7 +149,18 @@ function putOn(recipe: Recipe) {
     before = root.dataset.theme;
   }
   loadFacesOf(recipe);
-  sheet.textContent = createTheme(recipe, { selector: ":root:root", fonts: false });
+  // While one theme follows the other, nothing on the page has to fade from each to the next.
+  const css = createTheme(recipe, { selector: ":root:root", fonts: false });
+  const now = performance.now();
+  const flowing = now - changedAt < 300;
+  changedAt = now;
+  clearTimeout(calm);
+  sheet.textContent = flowing ? css + STILL : css;
+  if (flowing) {
+    calm = setTimeout(() => {
+      if (sheet) sheet.textContent = css;
+    }, 300);
+  }
   if (root.dataset.theme !== WORN) root.dataset.theme = WORN;
 }
 
@@ -324,5 +339,3 @@ export function useStudio(given?: Recipe) {
     setComparing,
   };
 }
-
-export type Studio = ReturnType<typeof useStudio>;

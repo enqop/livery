@@ -397,7 +397,7 @@ function Printer() {
 }
 
 /** The components as one surface that can be touched. Every tile works. */
-export function Board({ look }: { look: string }) {
+export const Board = React.memo(function Board({ look }: { look: string }) {
   const [focus, setFocus] = React.useState(72);
   const [items, setItems] = React.useState(morning);
   return (
@@ -507,4 +507,4 @@ export function Board({ look }: { look: string }) {
       </div>
     </div>
   );
-}
+});
