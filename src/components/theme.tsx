@@ -4,6 +4,7 @@ import { Monitor, Moon, Sun } from "lucide-react";
 import * as React from "react";
 import { cn } from "../lib/cn.js";
 import { PortalContext } from "../lib/portal.js";
+import { withTransition } from "../lib/transition.js";
 import { IconButton } from "./icon-button.js";
 
 export interface ThemeProps extends React.ComponentProps<"div"> {
@@ -60,18 +61,15 @@ function subscribe(onChange: () => void) {
 export function useColorMode(): [ColorMode, (mode: ColorMode) => void] {
   const mode = React.useSyncExternalStore<ColorMode>(subscribe, read, () => "light");
   const setMode = React.useCallback((next: ColorMode) => {
-    const apply = () => {
-      document.documentElement.dataset.mode = next;
-      window.dispatchEvent(new Event(EVENT));
-    };
     try {
       localStorage.setItem(KEY, next);
     } catch {
       // Storage can be blocked. The choice then lasts until the page closes.
     }
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (document.startViewTransition && !still) document.startViewTransition(apply);
-    else apply();
+    withTransition(() => {
+      document.documentElement.dataset.mode = next;
+      window.dispatchEvent(new Event(EVENT));
+    });
   }, []);
   return [mode, setMode];
 }

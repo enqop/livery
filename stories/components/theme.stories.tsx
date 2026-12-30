@@ -90,6 +90,10 @@ export const ColorModes: Story = {
       await canvas.findByRole("button", { name: "Colour mode: same as device" });
       await expect(scheme()).toBe("light dark");
       await expect(localStorage.getItem("color-mode")).toBe("system");
+      // Two presses at once: the second skips the transition of the first, without an error.
+      canvas.getByRole("button").click();
+      canvas.getByRole("button").click();
+      await canvas.findByRole("button", { name: "Colour mode: light" });
     } finally {
       if (before.mode) root.dataset.mode = before.mode;
       else delete root.dataset.mode;

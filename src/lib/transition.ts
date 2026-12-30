@@ -13,5 +13,7 @@ import { flushSync } from "react-dom";
 export function withTransition(update: () => void) {
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (still || !document.startViewTransition) return update();
-  document.startViewTransition(() => flushSync(update));
+  // A second change skips the transition of the first. That is fine, and no error. When the
+  // change itself fails, `updateCallbackDone` still says so.
+  document.startViewTransition(() => flushSync(update)).ready.catch(() => {});
 }
