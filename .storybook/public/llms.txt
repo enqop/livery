@@ -1,6 +1,6 @@
 # Livery
 
-> React components on Base UI and Tailwind CSS 4, with themes that change everything. Install with `bun add @enqop/livery`, then `bunx enqop-livery init`. The same pages ship inside the package in `node_modules/@enqop/livery/docs`.
+> React components on Base UI and Tailwind CSS 4, with themes that change everything. Copy one into a project with `npx shadcn@latest add enqop/livery/button`.
 
 ## Guides
 

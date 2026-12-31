@@ -1,3 +1,5 @@
+import { RotateCcw, RotateCw } from "lucide-react";
+import * as React from "react";
 import {
   Badge,
   Button,
@@ -10,9 +12,7 @@ import {
   LineChart,
   Meter,
   Timeline,
-} from "@enqop/livery";
-import { RotateCcw, RotateCw } from "lucide-react";
-import * as React from "react";
+} from "@/components/ui";
 
 const minutes = Array.from({ length: 19 }, (_, index) => `02:${String(41 + index).padStart(2, "0")}`);
 const latency = [

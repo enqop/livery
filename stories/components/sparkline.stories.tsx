@@ -1,5 +1,5 @@
-import { Sparkline } from "@enqop/livery";
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { Sparkline } from "@/components/ui";
 
 const meta = {
   title: "Display/Sparkline",

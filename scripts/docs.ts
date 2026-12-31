@@ -15,6 +15,8 @@ const cell = (text: string) => text.replace(/\s+/g, " ").replaceAll("|", "\\|").
 
 interface Page {
   file: string;
+  /** The file in `src/ui` it lives in. */
+  source: string;
   title: string;
   group: string;
   parts: Documentation[];
@@ -56,10 +58,10 @@ function extras(source: string, known: Set<string>) {
     }));
 }
 
-/** The names a file gives away, or undefined when `src/index.ts` exports all of it. */
-const index = read("src/index.ts");
+/** The names a file gives away, or undefined when `src/ui/index.ts` exports all of it. */
+const index = read("src/ui/index.ts");
 function exported(file: string) {
-  const list = new RegExp(`export \\{([^}]*)\\} from "./components/${file}.js"`).exec(index)?.[1];
+  const list = new RegExp(`export \\{([^}]*)\\} from "./${file}"`).exec(index)?.[1];
   return list?.match(/\w+/g);
 }
 
@@ -71,13 +73,15 @@ const stories = new Map(
 );
 
 const pages: Page[] = [];
-for (const file of readdirSync(new URL("src/components", root)).sort()) {
+for (const file of readdirSync(new URL("src/ui", root))
+  .filter((file) => file.endsWith(".tsx"))
+  .sort()) {
   const name = file.replace(".tsx", "");
-  const source = read(`src/components/${file}`);
+  const source = read(`src/ui/${file}`);
   let parts: Documentation[] = [];
   try {
     parts = parse(source, {
-      filename: new URL(`src/components/${file}`, root).pathname,
+      filename: new URL(`src/ui/${file}`, root).pathname,
       resolver: new builtinResolvers.FindExportedDefinitionsResolver(),
     }).filter((part) => part.description);
   } catch (error) {
@@ -103,6 +107,7 @@ for (const file of readdirSync(new URL("src/components", root)).sort()) {
     const group = /title: "(\w+)\//.exec(story)?.[1] ?? "Setup";
     pages.push({
       file: page,
+      source: name,
       title,
       group,
       parts: mine,
@@ -132,7 +137,9 @@ for (const page of pages) {
     [
       `${index === 0 ? "#" : "##"} ${part.displayName}`,
       part.description,
-      index === 0 ? `\`\`\`tsx\nimport { ${names.join(", ")} } from "@enqop/livery";\n\`\`\`` : "",
+      index === 0
+        ? `\`\`\`tsx\nimport { ${names.join(", ")} } from "@/components/ui/${page.source}";\n\`\`\``
+        : "",
       table(part.props ?? {}),
     ]
       .filter(Boolean)
@@ -144,7 +151,7 @@ for (const page of pages) {
         `${page.parts.length === 0 && index === 0 ? "#" : "##"} ${extra.name}`,
         extra.description,
         page.parts.length === 0 && index === 0
-          ? `\`\`\`tsx\nimport { ${names.join(", ")} } from "@enqop/livery";\n\`\`\``
+          ? `\`\`\`tsx\nimport { ${names.join(", ")} } from "@/components/ui/${page.source}";\n\`\`\``
           : "",
       ]
         .filter(Boolean)
@@ -181,7 +188,7 @@ write(
   "docs/index.md",
   `# Livery
 
-React components on Base UI and Tailwind CSS 4, with themes that change everything. This folder describes the version you have installed.
+React components on Base UI and Tailwind CSS 4, with themes that change everything. People copy them into their project with shadcn, and own the code.
 
 ## Read first
 
@@ -199,7 +206,7 @@ React components on Base UI and Tailwind CSS 4, with themes that change everythi
 3. The signal colour marks what is current, selected or live. One \`default\` button per view.
 4. Every control has a name. \`label\` and \`title\` props are required for that reason.
 5. Icons come from \`lucide-react\`, without a size: components set it.
-6. Run \`npx enqop-livery check\` at the end and fix what it finds.
+6. Run \`bun scripts/livery/cli check src\` at the end and fix what it finds.
 
 ## Components
 
@@ -225,7 +232,7 @@ ${Object.entries(contract)
 
 ## What has to be readable
 
-\`enqop-livery check\` measures these, in light and in dark.
+The \`check\` command measures these, in light and in dark.
 
 | Text or mark | On | At least |
 | --- | --- | --- |
@@ -237,7 +244,7 @@ write(
   ".storybook/public/llms.txt",
   `# Livery
 
-> React components on Base UI and Tailwind CSS 4, with themes that change everything. Install with \`bun add @enqop/livery\`, then \`bunx enqop-livery init\`. The same pages ship inside the package in \`node_modules/@enqop/livery/docs\`.
+> React components on Base UI and Tailwind CSS 4, with themes that change everything. Copy one into a project with \`npx shadcn@latest add enqop/livery/button\`.
 
 ## Guides
 

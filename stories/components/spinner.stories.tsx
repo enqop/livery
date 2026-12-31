@@ -1,5 +1,5 @@
-import { Spinner } from "@enqop/livery";
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { Spinner } from "@/components/ui";
 
 const meta = {
   title: "Feedback/Spinner",

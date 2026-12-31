@@ -1,6 +1,6 @@
-import { Field, OtpField } from "@enqop/livery";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn } from "storybook/test";
+import { Field, OtpField } from "@/components/ui";
 
 const meta = {
   title: "Forms/OtpField",

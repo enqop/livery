@@ -1,6 +1,6 @@
-import { cn } from "@enqop/livery";
 import { Play } from "lucide-react";
 import * as React from "react";
+import { cn } from "@/components/ui";
 
 const STEPS = 72;
 

@@ -7,7 +7,7 @@ One choice from two to five short options, in one row. It takes effect right awa
 **Avoid** it to move between different content: use `Tabs`. In a form use `RadioGroup`.
 
 ```tsx
-import { ToggleGroup } from "@enqop/livery";
+import { ToggleGroup } from "@/components/ui/toggle-group";
 ```
 
 | Prop | Type | |

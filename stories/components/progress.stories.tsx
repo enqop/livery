@@ -1,6 +1,6 @@
-import { Progress } from "@enqop/livery";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
+import { Progress } from "@/components/ui";
 
 const meta = {
   title: "Feedback/Progress",

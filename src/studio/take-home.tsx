@@ -1,6 +1,6 @@
 import { Check, Command, FileDown, FileText, Link } from "lucide-react";
 import * as React from "react";
-import { createTheme, type Recipe, toCode } from "../theme/index.js";
+import { createTheme, type Recipe, toCode } from "../theme/index";
 
 interface FileHandle {
   name: string;
@@ -91,7 +91,7 @@ export function TakeHome({ recipe, file }: TakeHomeProps) {
       </button>
       <button
         type="button"
-        onClick={() => copy("command", `npx enqop-livery theme ${toCode(recipe)} --out ${path}`)}
+        onClick={() => copy("command", `bun scripts/livery/cli theme ${toCode(recipe)} --out ${path}`)}
       >
         <Command />
         <b>Copy the command</b>
@@ -108,7 +108,7 @@ export function TakeHome({ recipe, file }: TakeHomeProps) {
         {done("link")}
       </button>
       <p>
-        Then import the file after <code>@enqop/livery/styles.css</code> and write{" "}
+        Then import the file after <code>components/styles/index.css</code> and write{" "}
         <code>data-theme="{recipe.name}"</code> on <code>&lt;html&gt;</code>.
       </p>
       <span role="status" className="enqop-hidden">

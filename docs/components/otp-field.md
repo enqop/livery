@@ -6,7 +6,7 @@ A short code from an email, a text message or an authenticator app.
 message. Submit in `onValueComplete` instead of asking for another press.
 
 ```tsx
-import { OtpField } from "@enqop/livery";
+import { OtpField } from "@/components/ui/otp-field";
 ```
 
 | Prop | Type | |

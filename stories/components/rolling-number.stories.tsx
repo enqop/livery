@@ -1,7 +1,7 @@
-import { Button, RollingNumber } from "@enqop/livery";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import * as React from "react";
 import { expect } from "storybook/test";
+import { Button, RollingNumber } from "@/components/ui";
 
 const meta = {
   title: "Display/RollingNumber",

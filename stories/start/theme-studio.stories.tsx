@@ -1,8 +1,8 @@
-import { ToggleGroup } from "@enqop/livery";
-import { readMade, ThemeStudio } from "@enqop/livery/studio";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import * as React from "react";
 import { expect, waitFor, within } from "storybook/test";
+import { readMade, ThemeStudio } from "@/components/studio";
+import { ToggleGroup } from "@/components/ui";
 import billing from "../examples/billing.stories";
 import controlRoom from "../examples/control-room.stories";
 import lesson from "../examples/lesson.stories";
@@ -58,7 +58,7 @@ const meta = {
 } satisfies Meta<typeof StudioPage>;
 export default meta;
 
-/** The same panel an app gets from `@enqop/livery/studio`, on a few whole pages. */
+/** The same panel an app gets from `@/components/studio`, on a few whole pages. */
 export const Studio: StoryObj<typeof meta> = { name: "Theme studio" };
 
 export const Test: StoryObj<typeof meta> = {

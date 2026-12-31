@@ -1,4 +1,4 @@
-import type { Recipe } from "../theme/index.js";
+import type { Recipe } from "../theme/index";
 
 export type Setting = Exclude<keyof Recipe, "name">;
 

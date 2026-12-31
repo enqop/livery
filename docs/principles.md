@@ -46,4 +46,4 @@ Something moves because it came from somewhere or went somewhere: the hold slide
 
 ## Nobody is left out
 
-Every control works with a keyboard and has a name. Colour is never the only sign. Text reaches 4.5:1 and edges 3:1, in every theme, in light and in dark, and `enqop-livery check` fails when a theme doesn't. Chart colours stay apart for people with red or green colour blindness.
+Every control works with a keyboard and has a name. Colour is never the only sign. Text reaches 4.5:1 and edges 3:1, in every theme, in light and in dark, and `check` fails when a theme doesn't. Chart colours stay apart for people with red or green colour blindness.

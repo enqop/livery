@@ -8,7 +8,7 @@ A dot travelling between two stems. It takes the size and colour of the text aro
 the result will look like (use `Skeleton`), and inside `Button` (use its `loading` prop).
 
 ```tsx
-import { Spinner } from "@enqop/livery";
+import { Spinner } from "@/components/ui/spinner";
 ```
 
 | Prop | Type | |

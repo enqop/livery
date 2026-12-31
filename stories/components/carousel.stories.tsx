@@ -1,6 +1,6 @@
-import { Button, Carousel } from "@enqop/livery";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, waitFor } from "storybook/test";
+import { Button, Carousel } from "@/components/ui";
 import { Cover } from "../examples/parts/covers";
 
 const covers = [

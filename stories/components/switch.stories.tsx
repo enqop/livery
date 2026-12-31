@@ -1,6 +1,6 @@
-import { Switch } from "@enqop/livery";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn } from "storybook/test";
+import { Switch } from "@/components/ui";
 
 const meta = {
   title: "Forms/Switch",

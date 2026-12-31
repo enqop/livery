@@ -1,8 +1,8 @@
-import { Button, ButtonLink } from "@enqop/livery";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { ArrowRight, Download, Play, Plus, Trash2 } from "lucide-react";
 import * as React from "react";
 import { expect, fn } from "storybook/test";
+import { Button, ButtonLink } from "@/components/ui";
 
 const meta = {
   title: "Actions/Button",

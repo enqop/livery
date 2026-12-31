@@ -19,7 +19,7 @@ Screen readers get the numbers as a table.
 it: use `LineChart` or a `Table`. Show one on a page.
 
 ```tsx
-import { BlockChart } from "@enqop/livery";
+import { BlockChart } from "@/components/ui/block-chart";
 ```
 
 | Prop | Type | |

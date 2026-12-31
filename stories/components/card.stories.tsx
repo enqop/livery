@@ -1,3 +1,5 @@
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { Ellipsis } from "lucide-react";
 import {
   Badge,
   Button,
@@ -10,9 +12,7 @@ import {
   CardTitle,
   IconButton,
   Meter,
-} from "@enqop/livery";
-import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Ellipsis } from "lucide-react";
+} from "@/components/ui";
 
 const meta = {
   title: "Display/Card",

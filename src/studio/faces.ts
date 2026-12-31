@@ -1,17 +1,21 @@
-import { fontsOf, type Recipe } from "../theme/index.js";
+import { fontsOf, type Recipe } from "../theme/index";
 
 /** Font files, asked for when a theme starts to use them. A bundler turns each into its own file. */
 const files: Record<string, () => Promise<unknown>> = {
-  "mona-sans": () => import("../styles/fonts/mona-sans.css"),
-  "instrument-sans": () => import("../styles/fonts/instrument-sans.css"),
-  figtree: () => import("../styles/fonts/figtree.css"),
-  jost: () => import("../styles/fonts/jost.css"),
-  "atkinson-hyperlegible-next": () => import("../styles/fonts/atkinson-hyperlegible-next.css"),
-  "special-gothic": () => import("../styles/fonts/special-gothic.css"),
-  "funnel-sans": () => import("../styles/fonts/funnel-sans.css"),
-  newsreader: () => import("../styles/fonts/newsreader.css"),
-  "martian-mono": () => import("../styles/fonts/martian-mono.css"),
-  "commit-mono": () => import("../styles/fonts/commit-mono.css"),
+  "mona-sans": () => import("@fontsource-variable/mona-sans/wdth.css"),
+  "instrument-sans": () =>
+    Promise.all([
+      import("@fontsource-variable/instrument-sans/wght.css"),
+      import("@fontsource-variable/instrument-sans/wght-italic.css"),
+    ]),
+  figtree: () => import("@fontsource-variable/figtree/index.css"),
+  jost: () => import("@fontsource-variable/jost/index.css"),
+  "atkinson-hyperlegible-next": () => import("@fontsource-variable/atkinson-hyperlegible-next/index.css"),
+  "special-gothic": () => import("@fontsource-variable/special-gothic/wdth.css"),
+  "funnel-sans": () => import("@fontsource-variable/funnel-sans/index.css"),
+  newsreader: () => import("@fontsource-variable/newsreader/opsz.css"),
+  "martian-mono": () => import("@fontsource-variable/martian-mono/wdth.css"),
+  "commit-mono": () => import("@fontsource-variable/commit-mono/index.css"),
 };
 
 const asked = new Set<string>();

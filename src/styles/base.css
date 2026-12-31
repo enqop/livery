@@ -33,6 +33,7 @@
   }
   /* On the root it covers the window, also where the body ends. */
   html {
+    min-height: 100%;
     background-color: var(--background);
   }
   html,

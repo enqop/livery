@@ -1,4 +1,4 @@
-import { type Color, contrast, difference, distance, type Lab, simulate, toGamut, toLab } from "./color.js";
+import { type Color, contrast, difference, distance, type Lab, simulate, toGamut, toLab } from "./color";
 
 /** What two series that can touch have to reach. */
 export const chartLimits = { apart: 15, apartWhenColourBlind: 8, contrast: 3 } as const;

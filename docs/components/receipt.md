@@ -7,7 +7,7 @@ What was paid, on paper that comes out of a slot line by line.
 **Avoid** it for old invoices and long lists: use `Table`.
 
 ```tsx
-import { Receipt } from "@enqop/livery";
+import { Receipt } from "@/components/ui/receipt";
 ```
 
 | Prop | Type | |

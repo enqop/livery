@@ -10,7 +10,6 @@ const source = readFileSync(new URL("../src/theme/recipe.ts", import.meta.url), 
 export function themeFile(name: keyof typeof recipes) {
   const about = new RegExp(`/\\*\\* (.+) \\*/\\n  ${name}: \\{`).exec(source)?.[1] ?? "";
   const css = createTheme(recipes[name], {
-    fonts: "../fonts",
     // Enqop is what a page looks like before it names a theme.
     selector: name === "enqop" ? ':root:not([data-theme]),\n  [data-theme="enqop"]' : undefined,
   });

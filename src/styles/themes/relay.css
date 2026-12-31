@@ -1,12 +1,12 @@
 /* relay: Graphite and one hot pink, dense, one cut corner. For operations and long tables.
  * Made by `bun run themes` from src/theme/recipe.ts. Change it there. */
-@import "../fonts/funnel-sans.css";
-@import "../fonts/martian-mono.css";
+@import "@fontsource-variable/funnel-sans/index.css";
+@import "@fontsource-variable/martian-mono/wdth.css";
 
 @layer theme {
   @supports (color: light-dark(white, black)) {
     [data-theme="relay"] {
-      /* This theme in one word. The studio and `enqop-livery theme` open it */
+      /* This theme in one word. The studio and the `theme` command open it */
       --recipe: "relay.sff5fae.b4d6f8a.t16.y55.n68.c60.mflat.r42.ktab.oloud.fmartian-mono.xfunnel-sans.zmartian-mono.a35.d12.q10";
 
       /* Colour: light-dark(light, dark) */
@@ -55,9 +55,9 @@
       --border-width: 1px;
 
       /* Type */
-      --font-body: "Funnel Sans", ui-sans-serif, system-ui, sans-serif;
-      --font-display: "Martian Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-      --font-code: "Martian Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      --font-body: "Funnel Sans Variable", ui-sans-serif, system-ui, sans-serif;
+      --font-display: "Martian Mono Variable", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      --font-code: "Martian Mono Variable", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
       --display-weight: 560;
       --display-stretch: 75%;
       --display-tracking: -0.05em;

@@ -1,7 +1,7 @@
 ---
 
 name: livery-theme
-description: Creates or changes a theme for Livery (@enqop/livery). Use when a product needs its own identity, brand colours, fonts, dark mode adjustments or a different feel, or when asked to restyle an app that uses @enqop/livery without touching its components.
+description: Creates or changes a theme for Livery (copied from enqop/livery with shadcn). Use when a product needs its own identity, brand colours, fonts, dark mode adjustments or a different feel, or when asked to restyle an app that uses Livery without touching its components.
 ---
 
 # Make a theme for Livery
@@ -14,7 +14,7 @@ A theme is one CSS block with variables. Components never change for a theme. If
 
 Write three words for how the product should feel, and one thing in the real world that feels that way: an enamel sign, a night train, a field notebook. Every choice below follows from that. Without it, themes end up as the default with another accent colour.
 
-Read `node_modules/@enqop/livery/docs/theming.md`, and `tokens.md` beside it for the full list.
+Read [theming.md](https://raw.githubusercontent.com/enqop/livery/main/docs/theming.md), and `tokens.md` beside it for the full list.
 
 ## Steps
 
@@ -25,19 +25,19 @@ Read `node_modules/@enqop/livery/docs/theming.md`, and `tokens.md` beside it for
    - **Canvas**: a grid, dots or a light. Quiet enough to forget.
    - **Density and motion**: tools are dense and calm, things for pleasure are roomy and lively.
 
-2. Generate it. Contrast and chart colours come out right:
+2. Generate it. The command needs `npx shadcn@latest add enqop/livery/tools` once. Contrast and chart colours come out right:
 
    ```sh
-   npx enqop-livery theme moss --signal "#ffb238" --primary "#0b6e4f" --display newsreader --edges ink --depth hard --out src/styles/moss.css
+   bun scripts/livery/cli theme moss --signal "#ffb238" --primary "#0b6e4f" --display newsreader --edges ink --depth hard --out src/components/styles/themes/moss.css
    ```
 
-   `npx enqop-livery theme --help` lists every setting. `--from relay` starts from one of ours. A link or a code from the theme studio works in place of the name.
-3. Import the file after `@enqop/livery/styles.css` and put `data-theme="moss"` on `<html>`.
-4. To change it, run the command on the file: `npx enqop-livery theme src/styles/moss.css --radius 0.3`. Keep what you write by hand in a second block with the same selector, so the next run doesn't take it away.
-5. Run `npx enqop-livery check src/styles/moss.css` and fix what it finds. Change the colour, not the limit.
+   `bun scripts/livery/cli theme --help` lists every setting. `--from relay` starts from one of ours. A link or a code from the theme studio works in place of the name.
+3. Import the file after `components/styles/index.css` and put `data-theme="moss"` on `<html>`.
+4. To change it, run the command on the file: `bun scripts/livery/cli theme src/components/styles/themes/moss.css --radius 0.3`. Keep what you write by hand in a second block with the same selector, so the next run doesn't take it away.
+5. Run `bun scripts/livery/cli check src/components/styles/themes/moss.css` and fix what it finds. Change the colour, not the limit.
 6. Look at a dense page and at an open one, both in light and in dark.
 
-If a person is there, offer them the theme studio: `import("@enqop/livery/studio")`, rendered in development. They choose by eye, and the file it saves is the same kind.
+If a person is there, offer them the theme studio: `import("@/components/studio")`, rendered in development. They choose by eye, and the file it saves is the same kind.
 
 ## Limits
 

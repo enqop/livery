@@ -1,8 +1,8 @@
-import { type SortableItem, SortableList } from "@enqop/livery";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Anchor, Map as MapIcon, Tent, Waves } from "lucide-react";
 import * as React from "react";
 import { expect } from "storybook/test";
+import { type SortableItem, SortableList } from "@/components/ui";
 
 const steps: SortableItem[] = [
   { id: "map", label: "Read the map", icon: <MapIcon />, note: "5 min" },

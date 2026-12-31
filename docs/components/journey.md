@@ -7,7 +7,7 @@ How far something is on its way between two places. The traveller follows the cu
 **Avoid** it for stages with names (use `Steps`) and for a file or a job (use `Progress`).
 
 ```tsx
-import { Journey } from "@enqop/livery";
+import { Journey } from "@/components/ui/journey";
 ```
 
 | Prop | Type | |

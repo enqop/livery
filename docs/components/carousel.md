@@ -8,7 +8,7 @@ Cards with one in the middle. Drag them, press one at the side, or use the arrow
 grid of `Card` for those. It never moves by itself.
 
 ```tsx
-import { Carousel } from "@enqop/livery";
+import { Carousel } from "@/components/ui/carousel";
 ```
 
 | Prop | Type | |

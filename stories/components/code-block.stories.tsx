@@ -1,6 +1,6 @@
-import { CodeBlock } from "@enqop/livery";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
+import { CodeBlock } from "@/components/ui";
 
 const code = `export default {
   async fetch(request, env) {
@@ -40,4 +40,6 @@ export const WithNotes: Story = {
 
 export const Highlighted: Story = { args: { highlight: [4, 5] } };
 
-export const OneLine: Story = { args: { title: undefined, code: "bun add @enqop/livery" } };
+export const OneLine: Story = {
+  args: { title: undefined, code: "npx shadcn@latest add enqop/livery/button" },
+};

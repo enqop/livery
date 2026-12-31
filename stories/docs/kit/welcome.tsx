@@ -1,9 +1,9 @@
-import { ButtonLink, Card, CodeBlock } from "@enqop/livery";
-import { type Point, previewTheme, rememberTheme, ThemeMap } from "@enqop/livery/studio";
-import { places, type Recipe, type ShippedTheme } from "@enqop/livery/theme";
 import { Unstyled } from "@storybook/addon-docs/blocks";
 import { ArrowRight } from "lucide-react";
 import * as React from "react";
+import { type Point, previewTheme, rememberTheme, ThemeMap } from "@/components/studio";
+import { places, type Recipe, type ShippedTheme } from "@/components/theme";
+import { ButtonLink, Card, CodeBlock } from "@/components/ui";
 import { Board, Tile } from "./board";
 import { useLook } from "./look";
 import { catalogue, pageFor } from "./pages";
@@ -81,8 +81,8 @@ export function Welcome() {
         <div>
           <h2 className="type-title">Made to be used by agents too</h2>
           <p className="type-body measure mt-4">
-            One command sets a project up and teaches Claude Code, Codex and others how to build with it. The
-            documentation is inside the package, and a check tells them what went around the system.{" "}
+            Copy the skills into your project, and Claude Code, Codex and others know how to build with it.
+            The code explains itself, and a check tells them what went around the system.{" "}
             <a className="link" href={pageFor("agents.md")} target="_top">
               How that works
             </a>
@@ -90,7 +90,9 @@ export function Welcome() {
         </div>
         <CodeBlock
           className="self-end"
-          code={"bun add @enqop/livery lucide-react\nbunx enqop-livery init\n\nbunx enqop-livery check"}
+          code={
+            "npx shadcn@latest add enqop/livery/skills\nnpx shadcn@latest add enqop/livery/tools\n\nbun scripts/livery/cli check src"
+          }
         />
       </section>
 

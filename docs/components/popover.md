@@ -14,7 +14,7 @@ A small panel tied to the control that opened it.
 **Avoid** it for a list of actions: use `DropdownMenu`. To explain one word use `Term`.
 
 ```tsx
-import { Popover, PopoverTrigger, PopoverClose, PopoverContent } from "@enqop/livery";
+import { Popover, PopoverTrigger, PopoverClose, PopoverContent } from "@/components/ui/popover";
 ```
 
 | Prop | Type | |

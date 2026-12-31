@@ -2,7 +2,7 @@
 
 A theme is one CSS block that sets variables. Components only read variables, so a theme can change everything: colour, corners, depth, type, density, motion and texture. The markup stays the same.
 
-Six themes come with the package.
+There are six themes to copy: `npx shadcn@latest add enqop/livery/theme-dusk`.
 
 | Theme | Looks like | Made for |
 | --- | --- | --- |
@@ -15,12 +15,12 @@ Six themes come with the package.
 
 ## Try it on your own app
 
-The theme studio runs inside the app you are making. You see your own pages change, not an example.
+The theme studio runs inside the app you are making. You see your own pages change, not an example. Copy it with `npx shadcn@latest add enqop/livery/theme-studio`.
 
 ```tsx
 import * as React from "react";
 
-const ThemeStudio = import.meta.env.DEV && React.lazy(() => import("@enqop/livery/studio"));
+const ThemeStudio = import.meta.env.DEV && React.lazy(() => import("@/components/studio"));
 
 export function App() {
   return (
@@ -46,22 +46,22 @@ There is no wrong setting. Text and edges are measured after every change and mo
 
 ## Make one with a command
 
-A theme starts with one colour, the one for what is current.
+A theme starts with one colour, the one for what is current. Copy the tools first: `npx shadcn@latest add enqop/livery/tools`.
 
 ```sh
-bunx enqop-livery theme moss --signal "#ffb238" --primary "#0b6e4f" --radius 0.8 --depth soft --out src/styles/moss.css
-bunx enqop-livery theme moss --from relay --signal "#0f8a60"
-bunx enqop-livery theme moss --surprise
+bun scripts/livery/cli theme moss --signal "#ffb238" --primary "#0b6e4f" --radius 0.8 --depth soft --out src/components/styles/themes/moss.css
+bun scripts/livery/cli theme moss --from relay --signal "#0f8a60"
+bun scripts/livery/cli theme moss --surprise
 ```
 
-Import the file after `@enqop/livery/styles.css` and put `data-theme="moss"` on `<html>`.
+Import the file after `components/styles/index.css` and put `data-theme="moss"` on `<html>`.
 
 ## The recipe
 
 Behind each theme is a short recipe. The CSS is worked out from it, in light and in dark.
 
 ```ts
-import { createTheme } from "@enqop/livery/theme";
+import { createTheme } from "@/components/theme";
 
 const css = createTheme({
   name: "moss",
@@ -154,12 +154,12 @@ Don't write `dark:` colours. Tokens switch by themselves.
 
 ## Fonts
 
-A theme names its typefaces and imports their files, which are open source and part of the package. Every typeface has a file in `@enqop/livery/fonts/`. For a font of your own, load it in the app and write its name in the recipe or in `--font-display`.
+A theme names its typefaces and imports their files, which are open source and come from [Fontsource](https://fontsource.org). A theme you copy brings them. For one you make, install them: `npm install @fontsource-variable/jost`. For a font of your own, load it in the app and write its name in the recipe or in `--font-display`.
 
 ## Check it
 
 ```sh
-bunx enqop-livery check src/styles/moss.css
+bun scripts/livery/cli check src/components/styles/themes/moss.css
 ```
 
 It tells you what is missing, which text can't be read on what, and which chart colours look too much alike.

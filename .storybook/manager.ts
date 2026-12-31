@@ -15,8 +15,8 @@ const first: Look = {
   hold: "#162b24",
   onHold: "#fdfefd",
   holdRadius: "0.875rem",
-  fontBase: '"Mona Sans", ui-sans-serif, system-ui, sans-serif',
-  fontCode: '"Commit Mono", ui-monospace, Menlo, Consolas, monospace',
+  fontBase: '"Mona Sans Variable", ui-sans-serif, system-ui, sans-serif',
+  fontCode: '"Commit Mono Variable", ui-monospace, Menlo, Consolas, monospace',
 };
 
 /** The last look of this tab, so that a reload starts with it. */

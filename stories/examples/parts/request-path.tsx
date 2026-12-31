@@ -1,6 +1,6 @@
-import { Button, cn, ToggleGroup } from "@enqop/livery";
 import { Laptop, Server, Store } from "lucide-react";
 import * as React from "react";
+import { Button, cn, ToggleGroup } from "@/components/ui";
 
 const stops = [
   { name: "Reader", place: "Lisbon", icon: <Laptop /> },

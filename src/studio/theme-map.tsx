@@ -1,10 +1,10 @@
 "use client";
 
 import * as React from "react";
-import { cn } from "../lib/cn.js";
-import { mixAt, places, type Recipe, type ShippedTheme } from "../theme/index.js";
-import { StudioStyle } from "./style.js";
-import type { Point } from "./use-studio.js";
+import { cn } from "../lib/cn";
+import { mixAt, places, type Recipe, type ShippedTheme } from "../theme/index";
+import { StudioStyle } from "./style";
+import type { Point } from "./use-studio";
 
 export interface ThemeMapProps {
   /** Where the handle is. `null` when the theme is somewhere else than on the map. */

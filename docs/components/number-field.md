@@ -9,7 +9,7 @@ A number that can be typed or changed one step at a time.
 `Input` with `inputMode="numeric"`.
 
 ```tsx
-import { NumberField } from "@enqop/livery";
+import { NumberField } from "@/components/ui/number-field";
 ```
 
 | Prop | Type | |

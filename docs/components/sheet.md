@@ -15,7 +15,7 @@ short list of choices on a phone. It can be swiped away.
 **Avoid** it for a question that needs an answer: use `Dialog`.
 
 ```tsx
-import { Sheet, SheetTrigger, SheetClose, SheetContent } from "@enqop/livery";
+import { Sheet, SheetTrigger, SheetClose, SheetContent } from "@/components/ui/sheet";
 ```
 
 | Prop | Type | |

@@ -1,5 +1,5 @@
-import { Kbd } from "@enqop/livery";
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { Kbd } from "@/components/ui";
 
 const meta = {
   title: "Display/Kbd",

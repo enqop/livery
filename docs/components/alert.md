@@ -9,7 +9,7 @@ about. `destructive` alerts are announced to screen readers as soon as they appe
 the `error` of `Field`.
 
 ```tsx
-import { Alert } from "@enqop/livery";
+import { Alert } from "@/components/ui/alert";
 ```
 
 | Prop | Type | |

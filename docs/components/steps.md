@@ -8,7 +8,7 @@ longer sequences, where only the position matters.
 **Avoid** it when the order is free: use `Tabs`.
 
 ```tsx
-import { Steps } from "@enqop/livery";
+import { Steps } from "@/components/ui/steps";
 ```
 
 | Prop | Type | |

@@ -1,7 +1,7 @@
-import { CodeBlock, DescriptionList, Tabs, TabsContent, TabsList, TabsTrigger } from "@enqop/livery";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { FileCode2, ScrollText, SlidersHorizontal } from "lucide-react";
 import { expect } from "storybook/test";
+import { CodeBlock, DescriptionList, Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui";
 
 const meta = {
   title: "Navigation/Tabs",

@@ -1,0 +1,5975 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "livery",
+  "homepage": "https://github.com/enqop/livery",
+  "items": [
+    {
+      "name": "setup",
+      "type": "registry:item",
+      "title": "Set up",
+      "description": "The components.json of a new project, without colours of its own. Livery brings those.",
+      "files": [
+        {
+          "path": "registry/components.json",
+          "type": "registry:file",
+          "target": "~/components.json"
+        }
+      ],
+      "docs": "Now add everything, or one component: npx shadcn@latest add enqop/livery/all. https://github.com/enqop/livery/blob/main/docs/install.md"
+    },
+    {
+      "name": "all",
+      "type": "registry:ui",
+      "title": "Everything",
+      "description": "All components, their styles and one file to import them from.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "@fontsource-variable/commit-mono@^6.0.2",
+        "@fontsource-variable/mona-sans@^6.0.2",
+        "class-variance-authority@^0.7.1",
+        "clsx@^2.1.1",
+        "lucide-react@^1.97.0",
+        "tailwind-merge@^3.7.3"
+      ],
+      "files": [
+        {
+          "path": "src/ui/index.ts",
+          "type": "registry:file",
+          "target": "@components/ui/index.ts"
+        },
+        {
+          "path": "src/lib/cn.ts",
+          "type": "registry:file",
+          "target": "@components/lib/cn.ts"
+        },
+        {
+          "path": "src/lib/transition.ts",
+          "type": "registry:file",
+          "target": "@components/lib/transition.ts"
+        },
+        {
+          "path": "src/ui/accordion.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/accordion.tsx"
+        },
+        {
+          "path": "src/ui/action-button.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/action-button.tsx"
+        },
+        {
+          "path": "src/ui/button.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/button.tsx"
+        },
+        {
+          "path": "src/ui/provider.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/provider.tsx"
+        },
+        {
+          "path": "src/ui/spinner.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/spinner.tsx"
+        },
+        {
+          "path": "src/ui/alert.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/alert.tsx"
+        },
+        {
+          "path": "src/ui/alert-dialog.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/alert-dialog.tsx"
+        },
+        {
+          "path": "src/lib/portal.ts",
+          "type": "registry:file",
+          "target": "@components/lib/portal.ts"
+        },
+        {
+          "path": "src/lib/styles.ts",
+          "type": "registry:file",
+          "target": "@components/lib/styles.ts"
+        },
+        {
+          "path": "src/ui/app-shell.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/app-shell.tsx"
+        },
+        {
+          "path": "src/ui/icon-button.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/icon-button.tsx"
+        },
+        {
+          "path": "src/ui/tooltip.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/tooltip.tsx"
+        },
+        {
+          "path": "src/ui/kbd.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/kbd.tsx"
+        },
+        {
+          "path": "src/ui/sheet.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/sheet.tsx"
+        },
+        {
+          "path": "src/ui/site-header.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/site-header.tsx"
+        },
+        {
+          "path": "src/ui/avatar.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/avatar.tsx"
+        },
+        {
+          "path": "src/ui/badge.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/badge.tsx"
+        },
+        {
+          "path": "src/ui/block-chart.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/block-chart.tsx"
+        },
+        {
+          "path": "src/ui/breadcrumb.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/breadcrumb.tsx"
+        },
+        {
+          "path": "src/ui/card.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/card.tsx"
+        },
+        {
+          "path": "src/ui/carousel.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/carousel.tsx"
+        },
+        {
+          "path": "src/ui/checkbox.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/checkbox.tsx"
+        },
+        {
+          "path": "src/ui/field.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/field.tsx"
+        },
+        {
+          "path": "src/ui/code-block.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/code-block.tsx"
+        },
+        {
+          "path": "src/ui/combobox.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/combobox.tsx"
+        },
+        {
+          "path": "src/ui/select.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/select.tsx"
+        },
+        {
+          "path": "src/ui/command-palette.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/command-palette.tsx"
+        },
+        {
+          "path": "src/ui/description-list.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/description-list.tsx"
+        },
+        {
+          "path": "src/ui/dial.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/dial.tsx"
+        },
+        {
+          "path": "src/ui/rolling-number.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/rolling-number.tsx"
+        },
+        {
+          "path": "src/ui/dialog.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/dialog.tsx"
+        },
+        {
+          "path": "src/ui/dock.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/dock.tsx"
+        },
+        {
+          "path": "src/ui/dropdown-menu.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/dropdown-menu.tsx"
+        },
+        {
+          "path": "src/ui/empty.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/empty.tsx"
+        },
+        {
+          "path": "src/ui/folder.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/folder.tsx"
+        },
+        {
+          "path": "src/ui/glass.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/glass.tsx"
+        },
+        {
+          "path": "src/ui/input.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/input.tsx"
+        },
+        {
+          "path": "src/ui/journey.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/journey.tsx"
+        },
+        {
+          "path": "src/ui/lens.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/lens.tsx"
+        },
+        {
+          "path": "src/ui/like-button.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/like-button.tsx"
+        },
+        {
+          "path": "src/ui/line-chart.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/line-chart.tsx"
+        },
+        {
+          "path": "src/ui/logo.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/logo.tsx"
+        },
+        {
+          "path": "src/ui/meter.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/meter.tsx"
+        },
+        {
+          "path": "src/ui/number-field.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/number-field.tsx"
+        },
+        {
+          "path": "src/ui/orb.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/orb.tsx"
+        },
+        {
+          "path": "src/ui/otp-field.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/otp-field.tsx"
+        },
+        {
+          "path": "src/ui/page-header.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/page-header.tsx"
+        },
+        {
+          "path": "src/ui/pagination.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/pagination.tsx"
+        },
+        {
+          "path": "src/ui/popover.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/popover.tsx"
+        },
+        {
+          "path": "src/ui/radio-group.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/radio-group.tsx"
+        },
+        {
+          "path": "src/ui/receipt.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/receipt.tsx"
+        },
+        {
+          "path": "src/ui/scrubber.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/scrubber.tsx"
+        },
+        {
+          "path": "src/ui/separator.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/separator.tsx"
+        },
+        {
+          "path": "src/ui/skeleton.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/skeleton.tsx"
+        },
+        {
+          "path": "src/ui/slider.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/slider.tsx"
+        },
+        {
+          "path": "src/ui/sortable-list.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/sortable-list.tsx"
+        },
+        {
+          "path": "src/ui/sparkline.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/sparkline.tsx"
+        },
+        {
+          "path": "src/ui/stat.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/stat.tsx"
+        },
+        {
+          "path": "src/ui/steps.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/steps.tsx"
+        },
+        {
+          "path": "src/ui/switch.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/switch.tsx"
+        },
+        {
+          "path": "src/ui/table.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/table.tsx"
+        },
+        {
+          "path": "src/ui/tabs.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/tabs.tsx"
+        },
+        {
+          "path": "src/ui/term.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/term.tsx"
+        },
+        {
+          "path": "src/ui/textarea.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/textarea.tsx"
+        },
+        {
+          "path": "src/ui/theme.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/theme.tsx"
+        },
+        {
+          "path": "src/ui/timeline.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/timeline.tsx"
+        },
+        {
+          "path": "src/ui/toast.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/toast.tsx"
+        },
+        {
+          "path": "src/ui/toggle-group.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/toggle-group.tsx"
+        },
+        {
+          "path": "src/styles/index.css",
+          "type": "registry:file",
+          "target": "@components/styles/index.css"
+        },
+        {
+          "path": "src/styles/tokens.css",
+          "type": "registry:file",
+          "target": "@components/styles/tokens.css"
+        },
+        {
+          "path": "src/styles/themes/enqop.css",
+          "type": "registry:file",
+          "target": "@components/styles/themes/enqop.css"
+        },
+        {
+          "path": "src/styles/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/styles/tailwind.css"
+        },
+        {
+          "path": "src/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/styles/base.css"
+        },
+        {
+          "path": "src/styles/utilities.css",
+          "type": "registry:file",
+          "target": "@components/styles/utilities.css"
+        },
+        {
+          "path": "src/styles/motion.css",
+          "type": "registry:file",
+          "target": "@components/styles/motion.css"
+        }
+      ],
+      "docs": "The first time: import components/styles/index.css after Tailwind in your CSS. https://github.com/enqop/livery/blob/main/docs/install.md"
+    },
+    {
+      "name": "styles",
+      "type": "registry:ui",
+      "title": "Styles",
+      "description": "Tokens, type, motion and the Enqop theme. Every component brings them along.",
+      "dependencies": [
+        "@fontsource-variable/commit-mono@^6.0.2",
+        "@fontsource-variable/mona-sans@^6.0.2"
+      ],
+      "files": [
+        {
+          "path": "src/styles/index.css",
+          "type": "registry:file",
+          "target": "@components/styles/index.css"
+        },
+        {
+          "path": "src/styles/tokens.css",
+          "type": "registry:file",
+          "target": "@components/styles/tokens.css"
+        },
+        {
+          "path": "src/styles/themes/enqop.css",
+          "type": "registry:file",
+          "target": "@components/styles/themes/enqop.css"
+        },
+        {
+          "path": "src/styles/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/styles/tailwind.css"
+        },
+        {
+          "path": "src/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/styles/base.css"
+        },
+        {
+          "path": "src/styles/utilities.css",
+          "type": "registry:file",
+          "target": "@components/styles/utilities.css"
+        },
+        {
+          "path": "src/styles/motion.css",
+          "type": "registry:file",
+          "target": "@components/styles/motion.css"
+        }
+      ],
+      "docs": "The first time: import components/styles/index.css after Tailwind in your CSS. https://github.com/enqop/livery/blob/main/docs/install.md"
+    },
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "Sections that open under their titles.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "@fontsource-variable/commit-mono@^6.0.2",
+        "@fontsource-variable/mona-sans@^6.0.2",
+        "clsx@^2.1.1",
+        "lucide-react@^1.97.0",
+        "tailwind-merge@^3.7.3"
+      ],
+      "files": [
+        {
+          "path": "src/ui/accordion.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/accordion.tsx"
+        },
+        {
+          "path": "src/lib/cn.ts",
+          "type": "registry:file",
+          "target": "@components/lib/cn.ts"
+        },
+        {
+          "path": "src/styles/index.css",
+          "type": "registry:file",
+          "target": "@components/styles/index.css"
+        },
+        {
+          "path": "src/styles/tokens.css",
+          "type": "registry:file",
+          "target": "@components/styles/tokens.css"
+        },
+        {
+          "path": "src/styles/themes/enqop.css",
+          "type": "registry:file",
+          "target": "@components/styles/themes/enqop.css"
+        },
+        {
+          "path": "src/styles/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/styles/tailwind.css"
+        },
+        {
+          "path": "src/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/styles/base.css"
+        },
+        {
+          "path": "src/styles/utilities.css",
+          "type": "registry:file",
+          "target": "@components/styles/utilities.css"
+        },
+        {
+          "path": "src/styles/motion.css",
+          "type": "registry:file",
+          "target": "@components/styles/motion.css"
+        }
+      ],
+      "docs": "The first time: import components/styles/index.css after Tailwind in your CSS. https://github.com/enqop/livery/blob/main/docs/install.md"
+    },
+    {
+      "name": "action-button",
+      "type": "registry:ui",
+      "title": "Action button",
+      "description": "A button that turns into its own result: it closes to a ring while it works, and opens again with the answer.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "@fontsource-variable/commit-mono@^6.0.2",
+        "@fontsource-variable/mona-sans@^6.0.2",
+        "class-variance-authority@^0.7.1",
+        "clsx@^2.1.1",
+        "lucide-react@^1.97.0",
+        "tailwind-merge@^3.7.3"
+      ],
+      "files": [
+        {
+          "path": "src/ui/action-button.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/action-button.tsx"
+        },
+        {
+          "path": "src/lib/cn.ts",
+          "type": "registry:file",
+          "target": "@components/lib/cn.ts"
+        },
+        {
+          "path": "src/ui/button.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/button.tsx"
+        },
+        {
+          "path": "src/ui/provider.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/provider.tsx"
+        },
+        {
+          "path": "src/ui/spinner.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/spinner.tsx"
+        },
+        {
+          "path": "src/styles/index.css",
+          "type": "registry:file",
+          "target": "@components/styles/index.css"
+        },
+        {
+          "path": "src/styles/tokens.css",
+          "type": "registry:file",
+          "target": "@components/styles/tokens.css"
+        },
+        {
+          "path": "src/styles/themes/enqop.css",
+          "type": "registry:file",
+          "target": "@components/styles/themes/enqop.css"
+        },
+        {
+          "path": "src/styles/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/styles/tailwind.css"
+        },
+        {
+          "path": "src/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/styles/base.css"
+        },
+        {
+          "path": "src/styles/utilities.css",
+          "type": "registry:file",
+          "target": "@components/styles/utilities.css"
+        },
+        {
+          "path": "src/styles/motion.css",
+          "type": "registry:file",
+          "target": "@components/styles/motion.css"
+        }
+      ],
+      "docs": "The first time: import components/styles/index.css after Tailwind in your CSS. https://github.com/enqop/livery/blob/main/docs/install.md"
+    },
+    {
+      "name": "alert-dialog",
+      "type": "registry:ui",
+      "title": "Alert dialog",
+      "description": "Asks before something that can't be undone. It has to be answered; pressing outside does nothing.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "@fontsource-variable/commit-mono@^6.0.2",
+        "@fontsource-variable/mona-sans@^6.0.2",
+        "class-variance-authority@^0.7.1",
+        "clsx@^2.1.1",
+        "tailwind-merge@^3.7.3"
+      ],
+      "files": [
+        {
+          "path": "src/ui/alert-dialog.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/alert-dialog.tsx"
+        },
+        {
+          "path": "src/lib/cn.ts",
+          "type": "registry:file",
+          "target": "@components/lib/cn.ts"
+        },
+        {
+          "path": "src/lib/portal.ts",
+          "type": "registry:file",
+          "target": "@components/lib/portal.ts"
+        },
+        {
+          "path": "src/lib/styles.ts",
+          "type": "registry:file",
+          "target": "@components/lib/styles.ts"
+        },
+        {
+          "path": "src/ui/button.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/button.tsx"
+        },
+        {
+          "path": "src/ui/provider.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/provider.tsx"
+        },
+        {
+          "path": "src/ui/spinner.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/spinner.tsx"
+        },
+        {
+          "path": "src/styles/index.css",
+          "type": "registry:file",
+          "target": "@components/styles/index.css"
+        },
+        {
+          "path": "src/styles/tokens.css",
+          "type": "registry:file",
+          "target": "@components/styles/tokens.css"
+        },
+        {
+          "path": "src/styles/themes/enqop.css",
+          "type": "registry:file",
+          "target": "@components/styles/themes/enqop.css"
+        },
+        {
+          "path": "src/styles/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/styles/tailwind.css"
+        },
+        {
+          "path": "src/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/styles/base.css"
+        },
+        {
+          "path": "src/styles/utilities.css",
+          "type": "registry:file",
+          "target": "@components/styles/utilities.css"
+        },
+        {
+          "path": "src/styles/motion.css",
+          "type": "registry:file",
+          "target": "@components/styles/motion.css"
+        }
+      ],
+      "docs": "The first time: import components/styles/index.css after Tailwind in your CSS. https://github.com/enqop/livery/blob/main/docs/install.md"
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "A message that stays on the page until its cause is gone.",
+      "dependencies": [
+        "@fontsource-variable/commit-mono@^6.0.2",
+        "@fontsource-variable/mona-sans@^6.0.2",
+        "clsx@^2.1.1",
+        "lucide-react@^1.97.0",
+        "tailwind-merge@^3.7.3"
+      ],
+      "files": [
+        {
+          "path": "src/ui/alert.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/alert.tsx"
+        },
+        {
+          "path": "src/lib/cn.ts",
+          "type": "registry:file",
+          "target": "@components/lib/cn.ts"
+        },
+        {
+          "path": "src/styles/index.css",
+          "type": "registry:file",
+          "target": "@components/styles/index.css"
+        },
+        {
+          "path": "src/styles/tokens.css",
+          "type": "registry:file",
+          "target": "@components/styles/tokens.css"
+        },
+        {
+          "path": "src/styles/themes/enqop.css",
+          "type": "registry:file",
+          "target": "@components/styles/themes/enqop.css"
+        },
+        {
+          "path": "src/styles/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/styles/tailwind.css"
+        },
+        {
+          "path": "src/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/styles/base.css"
+        },
+        {
+          "path": "src/styles/utilities.css",
+          "type": "registry:file",
+          "target": "@components/styles/utilities.css"
+        },
+        {
+          "path": "src/styles/motion.css",
+          "type": "registry:file",
+          "target": "@components/styles/motion.css"
+        }
+      ],
+      "docs": "The first time: import components/styles/index.css after Tailwind in your CSS. https://github.com/enqop/livery/blob/main/docs/install.md"
+    },
+    {
+      "name": "app-shell",
+      "type": "registry:ui",
+      "title": "App shell",
+      "description": "The frame of a tool: navigation at the side, work in the middle. On a phone the navigation moves into a sheet.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "@fontsource-variable/commit-mono@^6.0.2",
+        "@fontsource-variable/mona-sans@^6.0.2",
+        "class-variance-authority@^0.7.1",
+        "clsx@^2.1.1",
+        "lucide-react@^1.97.0",
+        "tailwind-merge@^3.7.3"
+      ],
+      "files": [
+        {
+          "path": "src/ui/app-shell.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/app-shell.tsx"
+        },
+        {
+          "path": "src/lib/cn.ts",
+          "type": "registry:file",
+          "target": "@components/lib/cn.ts"
+        },
+        {
+          "path": "src/ui/icon-button.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/icon-button.tsx"
+        },
+        {
+          "path": "src/ui/button.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/button.tsx"
+        },
+        {
+          "path": "src/ui/provider.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/provider.tsx"
+        },
+        {
+          "path": "src/ui/spinner.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/spinner.tsx"
+        },
+        {
+          "path": "src/ui/tooltip.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/tooltip.tsx"
+        },
+        {
+          "path": "src/lib/portal.ts",
+          "type": "registry:file",
+          "target": "@components/lib/portal.ts"
+        },
+        {
+          "path": "src/ui/kbd.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/kbd.tsx"
+        },
+        {
+          "path": "src/ui/sheet.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/sheet.tsx"
+        },
+        {
+          "path": "src/ui/site-header.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/site-header.tsx"
+        },
+        {
+          "path": "src/styles/index.css",
+          "type": "registry:file",
+          "target": "@components/styles/index.css"
+        },
+        {
+          "path": "src/styles/tokens.css",
+          "type": "registry:file",
+          "target": "@components/styles/tokens.css"
+        },
+        {
+          "path": "src/styles/themes/enqop.css",
+          "type": "registry:file",
+          "target": "@components/styles/themes/enqop.css"
+        },
+        {
+          "path": "src/styles/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/styles/tailwind.css"
+        },
+        {
+          "path": "src/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/styles/base.css"
+        },
+        {
+          "path": "src/styles/utilities.css",
+          "type": "registry:file",
+          "target": "@components/styles/utilities.css"
+        },
+        {
+          "path": "src/styles/motion.css",
+          "type": "registry:file",
+          "target": "@components/styles/motion.css"
+        }
+      ],
+      "docs": "The first time: import components/styles/index.css after Tailwind in your CSS. https://github.com/enqop/livery/blob/main/docs/install.md"
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "A person's picture, or their initials.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "@fontsource-variable/commit-mono@^6.0.2",
+        "@fontsource-variable/mona-sans@^6.0.2",
+        "class-variance-authority@^0.7.1",
+        "clsx@^2.1.1",
+        "tailwind-merge@^3.7.3"
+      ],
+      "files": [
+        {
+          "path": "src/ui/avatar.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/avatar.tsx"
+        },
+        {
+          "path": "src/lib/cn.ts",
+          "type": "registry:file",
+          "target": "@components/lib/cn.ts"
+        },
+        {
+          "path": "src/styles/index.css",
+          "type": "registry:file",
+          "target": "@components/styles/index.css"
+        },
+        {
+          "path": "src/styles/tokens.css",
+          "type": "registry:file",
+          "target": "@components/styles/tokens.css"
+        },
+        {
+          "path": "src/styles/themes/enqop.css",
+          "type": "registry:file",
+          "target": "@components/styles/themes/enqop.css"
+        },
+        {
+          "path": "src/styles/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/styles/tailwind.css"
+        },
+        {
+          "path": "src/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/styles/base.css"
+        },
+        {
+          "path": "src/styles/utilities.css",
+          "type": "registry:file",
+          "target": "@components/styles/utilities.css"
+        },
+        {
+          "path": "src/styles/motion.css",
+          "type": "registry:file",
+          "target": "@components/styles/motion.css"
+        }
+      ],
+      "docs": "The first time: import components/styles/index.css after Tailwind in your CSS. https://github.com/enqop/livery/blob/main/docs/install.md"
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "A short status or category beside the thing it describes.",
+      "dependencies": [
+        "@fontsource-variable/commit-mono@^6.0.2",
+        "@fontsource-variable/mona-sans@^6.0.2",
+        "class-variance-authority@^0.7.1",
+        "clsx@^2.1.1",
+        "tailwind-merge@^3.7.3"
+      ],
+      "files": [
+        {
+          "path": "src/ui/badge.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/badge.tsx"
+        },
+        {
+          "path": "src/lib/cn.ts",
+          "type": "registry:file",
+          "target": "@components/lib/cn.ts"
+        },
+        {
+          "path": "src/styles/index.css",
+          "type": "registry:file",
+          "target": "@components/styles/index.css"
+        },
+        {
+          "path": "src/styles/tokens.css",
+          "type": "registry:file",
+          "target": "@components/styles/tokens.css"
+        },
+        {
+          "path": "src/styles/themes/enqop.css",
+          "type": "registry:file",
+          "target": "@components/styles/themes/enqop.css"
+        },
+        {
+          "path": "src/styles/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/styles/tailwind.css"
+        },
+        {
+          "path": "src/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/styles/base.css"
+        },
+        {
+          "path": "src/styles/utilities.css",
+          "type": "registry:file",
+          "target": "@components/styles/utilities.css"
+        },
+        {
+          "path": "src/styles/motion.css",
+          "type": "registry:file",
+          "target": "@components/styles/motion.css"
+        }
+      ],
+      "docs": "The first time: import components/styles/index.css after Tailwind in your CSS. https://github.com/enqop/livery/blob/main/docs/install.md"
+    },
+    {
+      "name": "block-chart",
+      "type": "registry:ui",
+      "title": "Block chart",
+      "description": "Numbers in two directions as blocks that stand on a floor. The value under the pointer or the arrow keys is written above it.",
+      "dependencies": [
+        "@fontsource-variable/commit-mono@^6.0.2",
+        "@fontsource-variable/mona-sans@^6.0.2",
+        "clsx@^2.1.1",
+        "tailwind-merge@^3.7.3"
+      ],
+      "files": [
+        {
+          "path": "src/ui/block-chart.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/block-chart.tsx"
+        },
+        {
+          "path": "src/lib/cn.ts",
+          "type": "registry:file",
+          "target": "@components/lib/cn.ts"
+        },
+        {
+          "path": "src/styles/index.css",
+          "type": "registry:file",
+          "target": "@components/styles/index.css"
+        },
+        {
+          "path": "src/styles/tokens.css",
+          "type": "registry:file",
+          "target": "@components/styles/tokens.css"
+        },
+        {
+          "path": "src/styles/themes/enqop.css",
+          "type": "registry:file",
+          "target": "@components/styles/themes/enqop.css"
+        },
+        {
+          "path": "src/styles/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/styles/tailwind.css"
+        },
+        {
+          "path": "src/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/styles/base.css"
+        },
+        {
+          "path": "src/styles/utilities.css",
+          "type": "registry:file",
+          "target": "@components/styles/utilities.css"
+        },
+        {
+          "path": "src/styles/motion.css",
+          "type": "registry:file",
+          "target": "@components/styles/motion.css"
+        }
+      ],
+      "docs": "The first time: import components/styles/index.css after Tailwind in your CSS. https://github.com/enqop/livery/blob/main/docs/install.md"
+    },
+    {
+      "name": "breadcrumb",
+      "type": "registry:ui",
+      "title": "Breadcrumb",
+      "description": "Where this page sits, with a way back to each level above it.",
+      "dependencies": [
+        "@fontsource-variable/commit-mono@^6.0.2",
+        "@fontsource-variable/mona-sans@^6.0.2",
+        "clsx@^2.1.1",
+        "lucide-react@^1.97.0",
+        "tailwind-merge@^3.7.3"
+      ],
+      "files": [
+        {
+          "path": "src/ui/breadcrumb.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/breadcrumb.tsx"
+        },
+        {
+          "path": "src/lib/cn.ts",
+          "type": "registry:file",
+          "target": "@components/lib/cn.ts"
+        },
+        {
+          "path": "src/ui/provider.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/provider.tsx"
+        },
+        {
+          "path": "src/styles/index.css",
+          "type": "registry:file",
+          "target": "@components/styles/index.css"
+        },
+        {
+          "path": "src/styles/tokens.css",
+          "type": "registry:file",
+          "target": "@components/styles/tokens.css"
+        },
+        {
+          "path": "src/styles/themes/enqop.css",
+          "type": "registry:file",
+          "target": "@components/styles/themes/enqop.css"
+        },
+        {
+          "path": "src/styles/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/styles/tailwind.css"
+        },
+        {
+          "path": "src/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/styles/base.css"
+        },
+        {
+          "path": "src/styles/utilities.css",
+          "type": "registry:file",
+          "target": "@components/styles/utilities.css"
+        },
+        {
+          "path": "src/styles/motion.css",
+          "type": "registry:file",
+          "target": "@components/styles/motion.css"
+        }
+      ],
+      "docs": "The first time: import components/styles/index.css after Tailwind in your CSS. https://github.com/enqop/livery/blob/main/docs/install.md"
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Does something on this page.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "@fontsource-variable/commit-mono@^6.0.2",
+        "@fontsource-variable/mona-sans@^6.0.2",
+        "class-variance-authority@^0.7.1",
+        "clsx@^2.1.1",
+        "tailwind-merge@^3.7.3"
+      ],
+      "files": [
+        {
+          "path": "src/ui/button.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/button.tsx"
+        },
+        {
+          "path": "src/lib/cn.ts",
+          "type": "registry:file",
+          "target": "@components/lib/cn.ts"
+        },
+        {
+          "path": "src/ui/provider.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/provider.tsx"
+        },
+        {
+          "path": "src/ui/spinner.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/spinner.tsx"
+        },
+        {
+          "path": "src/styles/index.css",
+          "type": "registry:file",
+          "target": "@components/styles/index.css"
+        },
+        {
+          "path": "src/styles/tokens.css",
+          "type": "registry:file",
+          "target": "@components/styles/tokens.css"
+        },
+        {
+          "path": "src/styles/themes/enqop.css",
+          "type": "registry:file",
+          "target": "@components/styles/themes/enqop.css"
+        },
+        {
+          "path": "src/styles/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/styles/tailwind.css"
+        },
+        {
+          "path": "src/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/styles/base.css"
+        },
+        {
+          "path": "src/styles/utilities.css",
+          "type": "registry:file",
+          "target": "@components/styles/utilities.css"
+        },
+        {
+          "path": "src/styles/motion.css",
+          "type": "registry:file",
+          "target": "@components/styles/motion.css"
+        }
+      ],
+      "docs": "The first time: import components/styles/index.css after Tailwind in your CSS. https://github.com/enqop/livery/blob/main/docs/install.md"
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "A surface for one subject: its title, its content and what can be done with it.",
+      "dependencies": [
+        "@fontsource-variable/commit-mono@^6.0.2",
+        "@fontsource-variable/mona-sans@^6.0.2",
+        "clsx@^2.1.1",
+        "tailwind-merge@^3.7.3"
+      ],
+      "files": [
+        {
+          "path": "src/ui/card.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/card.tsx"
+        },
+        {
+          "path": "src/lib/cn.ts",
+          "type": "registry:file",
+          "target": "@components/lib/cn.ts"
+        },
+        {
+          "path": "src/styles/index.css",
+          "type": "registry:file",
+          "target": "@components/styles/index.css"
+        },
+        {
+          "path": "src/styles/tokens.css",
+          "type": "registry:file",
+          "target": "@components/styles/tokens.css"
+        },
+        {
+          "path": "src/styles/themes/enqop.css",
+          "type": "registry:file",
+          "target": "@components/styles/themes/enqop.css"
+        },
+        {
+          "path": "src/styles/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/styles/tailwind.css"
+        },
+        {
+          "path": "src/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/styles/base.css"
+        },
+        {
+          "path": "src/styles/utilities.css",
+          "type": "registry:file",
+          "target": "@components/styles/utilities.css"
+        },
+        {
+          "path": "src/styles/motion.css",
+          "type": "registry:file",
+          "target": "@components/styles/motion.css"
+        }
+      ],
+      "docs": "The first time: import components/styles/index.css after Tailwind in your CSS. https://github.com/enqop/livery/blob/main/docs/install.md"
+    },
+    {
+      "name": "carousel",
+      "type": "registry:ui",
+      "title": "Carousel",
+      "description": "Cards with one in the middle. Drag them, press one at the side, or use the arrow keys.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "@fontsource-variable/commit-mono@^6.0.2",
+        "@fontsource-variable/mona-sans@^6.0.2",
+        "class-variance-authority@^0.7.1",
+        "clsx@^2.1.1",
+        "lucide-react@^1.97.0",
+        "tailwind-merge@^3.7.3"
+      ],
+      "files": [
+        {
+          "path": "src/ui/carousel.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/carousel.tsx"
+        },
+        {
+          "path": "src/lib/cn.ts",
+          "type": "registry:file",
+          "target": "@components/lib/cn.ts"
+        },
+        {
+          "path": "src/ui/icon-button.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/icon-button.tsx"
+        },
+        {
+          "path": "src/ui/button.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/button.tsx"
+        },
+        {
+          "path": "src/ui/provider.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/provider.tsx"
+        },
+        {
+          "path": "src/ui/spinner.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/spinner.tsx"
+        },
+        {
+          "path": "src/ui/tooltip.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/tooltip.tsx"
+        },
+        {
+          "path": "src/lib/portal.ts",
+          "type": "registry:file",
+          "target": "@components/lib/portal.ts"
+        },
+        {
+          "path": "src/ui/kbd.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/kbd.tsx"
+        },
+        {
+          "path": "src/styles/index.css",
+          "type": "registry:file",
+          "target": "@components/styles/index.css"
+        },
+        {
+          "path": "src/styles/tokens.css",
+          "type": "registry:file",
+          "target": "@components/styles/tokens.css"
+        },
+        {
+          "path": "src/styles/themes/enqop.css",
+          "type": "registry:file",
+          "target": "@components/styles/themes/enqop.css"
+        },
+        {
+          "path": "src/styles/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/styles/tailwind.css"
+        },
+        {
+          "path": "src/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/styles/base.css"
+        },
+        {
+          "path": "src/styles/utilities.css",
+          "type": "registry:file",
+          "target": "@components/styles/utilities.css"
+        },
+        {
+          "path": "src/styles/motion.css",
+          "type": "registry:file",
+          "target": "@components/styles/motion.css"
+        }
+      ],
+      "docs": "The first time: import components/styles/index.css after Tailwind in your CSS. https://github.com/enqop/livery/blob/main/docs/install.md"
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "One thing that can be on or off, applied when the form is sent.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "@fontsource-variable/commit-mono@^6.0.2",
+        "@fontsource-variable/mona-sans@^6.0.2",
+        "clsx@^2.1.1",
+        "lucide-react@^1.97.0",
+        "tailwind-merge@^3.7.3"
+      ],
+      "files": [
+        {
+          "path": "src/ui/checkbox.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/checkbox.tsx"
+        },
+        {
+          "path": "src/lib/cn.ts",
+          "type": "registry:file",
+          "target": "@components/lib/cn.ts"
+        },
+        {
+          "path": "src/ui/field.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/field.tsx"
+        },
+        {
+          "path": "src/styles/index.css",
+          "type": "registry:file",
+          "target": "@components/styles/index.css"
+        },
+        {
+          "path": "src/styles/tokens.css",
+          "type": "registry:file",
+          "target": "@components/styles/tokens.css"
+        },
+        {
+          "path": "src/styles/themes/enqop.css",
+          "type": "registry:file",
+          "target": "@components/styles/themes/enqop.css"
+        },
+        {
+          "path": "src/styles/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/styles/tailwind.css"
+        },
+        {
+          "path": "src/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/styles/base.css"
+        },
+        {
+          "path": "src/styles/utilities.css",
+          "type": "registry:file",
+          "target": "@components/styles/utilities.css"
+        },
+        {
+          "path": "src/styles/motion.css",
+          "type": "registry:file",
+          "target": "@components/styles/motion.css"
+        }
+      ],
+      "docs": "The first time: import components/styles/index.css after Tailwind in your CSS. https://github.com/enqop/livery/blob/main/docs/install.md"
+    },
+    {
+      "name": "code-block",
+      "type": "registry:ui",
+      "title": "Code block",
+      "description": "Code to read or to copy, with an optional explanation for each line.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "@fontsource-variable/commit-mono@^6.0.2",
+        "@fontsource-variable/mona-sans@^6.0.2",
+        "class-variance-authority@^0.7.1",
+        "clsx@^2.1.1",
+        "lucide-react@^1.97.0",
+        "tailwind-merge@^3.7.3"
+      ],
+      "files": [
+        {
+          "path": "src/ui/code-block.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/code-block.tsx"
+        },
+        {
+          "path": "src/lib/cn.ts",
+          "type": "registry:file",
+          "target": "@components/lib/cn.ts"
+        },
+        {
+          "path": "src/ui/icon-button.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/icon-button.tsx"
+        },
+        {
+          "path": "src/ui/button.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/button.tsx"
+        },
+        {
+          "path": "src/ui/provider.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/provider.tsx"
+        },
+        {
+          "path": "src/ui/spinner.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/spinner.tsx"
+        },
+        {
+          "path": "src/ui/tooltip.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/tooltip.tsx"
+        },
+        {
+          "path": "src/lib/portal.ts",
+          "type": "registry:file",
+          "target": "@components/lib/portal.ts"
+        },
+        {
+          "path": "src/ui/kbd.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/kbd.tsx"
+        },
+        {
+          "path": "src/styles/index.css",
+          "type": "registry:file",
+          "target": "@components/styles/index.css"
+        },
+        {
+          "path": "src/styles/tokens.css",
+          "type": "registry:file",
+          "target": "@components/styles/tokens.css"
+        },
+        {
+          "path": "src/styles/themes/enqop.css",
+          "type": "registry:file",
+          "target": "@components/styles/themes/enqop.css"
+        },
+        {
+          "path": "src/styles/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/styles/tailwind.css"
+        },
+        {
+          "path": "src/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/styles/base.css"
+        },
+        {
+          "path": "src/styles/utilities.css",
+          "type": "registry:file",
+          "target": "@components/styles/utilities.css"
+        },
+        {
+          "path": "src/styles/motion.css",
+          "type": "registry:file",
+          "target": "@components/styles/motion.css"
+        }
+      ],
+      "docs": "The first time: import components/styles/index.css after Tailwind in your CSS. https://github.com/enqop/livery/blob/main/docs/install.md"
+    },
+    {
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "Combobox",
+      "description": "One choice from a long list, found by typing.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "@fontsource-variable/commit-mono@^6.0.2",
+        "@fontsource-variable/mona-sans@^6.0.2",
+        "clsx@^2.1.1",
+        "lucide-react@^1.97.0",
+        "tailwind-merge@^3.7.3"
+      ],
+      "files": [
+        {
+          "path": "src/ui/combobox.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/combobox.tsx"
+        },
+        {
+          "path": "src/lib/cn.ts",
+          "type": "registry:file",
+          "target": "@components/lib/cn.ts"
+        },
+        {
+          "path": "src/lib/portal.ts",
+          "type": "registry:file",
+          "target": "@components/lib/portal.ts"
+        },
+        {
+          "path": "src/lib/styles.ts",
+          "type": "registry:file",
+          "target": "@components/lib/styles.ts"
+        },
+        {
+          "path": "src/ui/select.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/select.tsx"
+        },
+        {
+          "path": "src/styles/index.css",
+          "type": "registry:file",
+          "target": "@components/styles/index.css"
+        },
+        {
+          "path": "src/styles/tokens.css",
+          "type": "registry:file",
+          "target": "@components/styles/tokens.css"
+        },
+        {
+          "path": "src/styles/themes/enqop.css",
+          "type": "registry:file",
+          "target": "@components/styles/themes/enqop.css"
+        },
+        {
+          "path": "src/styles/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/styles/tailwind.css"
+        },
+        {
+          "path": "src/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/styles/base.css"
+        },
+        {
+          "path": "src/styles/utilities.css",
+          "type": "registry:file",
+          "target": "@components/styles/utilities.css"
+        },
+        {
+          "path": "src/styles/motion.css",
+          "type": "registry:file",
+          "target": "@components/styles/motion.css"
+        }
+      ],
+      "docs": "The first time: import components/styles/index.css after Tailwind in your CSS. https://github.com/enqop/livery/blob/main/docs/install.md"
+    },
+    {
+      "name": "command-palette",
+      "type": "registry:ui",
+      "title": "Command palette",
+      "description": "Every page and action of the app, found by typing. Opens with ⌘K or Ctrl K.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "@fontsource-variable/commit-mono@^6.0.2",
+        "@fontsource-variable/mona-sans@^6.0.2",
+        "clsx@^2.1.1",
+        "lucide-react@^1.97.0",
+        "tailwind-merge@^3.7.3"
+      ],
+      "files": [
+        {
+          "path": "src/ui/command-palette.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/command-palette.tsx"
+        },
+        {
+          "path": "src/lib/cn.ts",
+          "type": "registry:file",
+          "target": "@components/lib/cn.ts"
+        },
+        {
+          "path": "src/lib/portal.ts",
+          "type": "registry:file",
+          "target": "@components/lib/portal.ts"
+        },
+        {
+          "path": "src/lib/styles.ts",
+          "type": "registry:file",
+          "target": "@components/lib/styles.ts"
+        },
+        {
+          "path": "src/ui/kbd.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/kbd.tsx"
+        },
+        {
+          "path": "src/styles/index.css",
+          "type": "registry:file",
+          "target": "@components/styles/index.css"
+        },
+        {
+          "path": "src/styles/tokens.css",
+          "type": "registry:file",
+          "target": "@components/styles/tokens.css"
+        },
+        {
+          "path": "src/styles/themes/enqop.css",
+          "type": "registry:file",
+          "target": "@components/styles/themes/enqop.css"
+        },
+        {
+          "path": "src/styles/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/styles/tailwind.css"
+        },
+        {
+          "path": "src/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/styles/base.css"
+        },
+        {
+          "path": "src/styles/utilities.css",
+          "type": "registry:file",
+          "target": "@components/styles/utilities.css"
+        },
+        {
+          "path": "src/styles/motion.css",
+          "type": "registry:file",
+          "target": "@components/styles/motion.css"
+        }
+      ],
+      "docs": "The first time: import components/styles/index.css after Tailwind in your CSS. https://github.com/enqop/livery/blob/main/docs/install.md"
+    },
+    {
+      "name": "description-list",
+      "type": "registry:ui",
+      "title": "Description list",
+      "description": "The facts about one thing: names on one side, values on the other.",
+      "dependencies": [
+        "@fontsource-variable/commit-mono@^6.0.2",
+        "@fontsource-variable/mona-sans@^6.0.2",
+        "clsx@^2.1.1",
+        "tailwind-merge@^3.7.3"
+      ],
+      "files": [
+        {
+          "path": "src/ui/description-list.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/description-list.tsx"
+        },
+        {
+          "path": "src/lib/cn.ts",
+          "type": "registry:file",
+          "target": "@components/lib/cn.ts"
+        },
+        {
+          "path": "src/styles/index.css",
+          "type": "registry:file",
+          "target": "@components/styles/index.css"
+        },
+        {
+          "path": "src/styles/tokens.css",
+          "type": "registry:file",
+          "target": "@components/styles/tokens.css"
+        },
+        {
+          "path": "src/styles/themes/enqop.css",
+          "type": "registry:file",
+          "target": "@components/styles/themes/enqop.css"
+        },
+        {
+          "path": "src/styles/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/styles/tailwind.css"
+        },
+        {
+          "path": "src/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/styles/base.css"
+        },
+        {
+          "path": "src/styles/utilities.css",
+          "type": "registry:file",
+          "target": "@components/styles/utilities.css"
+        },
+        {
+          "path": "src/styles/motion.css",
+          "type": "registry:file",
+          "target": "@components/styles/motion.css"
+        }
+      ],
+      "docs": "The first time: import components/styles/index.css after Tailwind in your CSS. https://github.com/enqop/livery/blob/main/docs/install.md"
+    },
+    {
+      "name": "dial",
+      "type": "registry:ui",
+      "title": "Dial",
+      "description": "A number on a ring, with the digits in the middle. It can be a gauge or a control.",
+      "dependencies": [
+        "@fontsource-variable/commit-mono@^6.0.2",
+        "@fontsource-variable/mona-sans@^6.0.2",
+        "clsx@^2.1.1",
+        "tailwind-merge@^3.7.3"
+      ],
+      "files": [
+        {
+          "path": "src/ui/dial.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/dial.tsx"
+        },
+        {
+          "path": "src/lib/cn.ts",
+          "type": "registry:file",
+          "target": "@components/lib/cn.ts"
+        },
+        {
+          "path": "src/ui/rolling-number.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/rolling-number.tsx"
+        },
+        {
+          "path": "src/styles/index.css",
+          "type": "registry:file",
+          "target": "@components/styles/index.css"
+        },
+        {
+          "path": "src/styles/tokens.css",
+          "type": "registry:file",
+          "target": "@components/styles/tokens.css"
+        },
+        {
+          "path": "src/styles/themes/enqop.css",
+          "type": "registry:file",
+          "target": "@components/styles/themes/enqop.css"
+        },
+        {
+          "path": "src/styles/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/styles/tailwind.css"
+        },
+        {
+          "path": "src/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/styles/base.css"
+        },
+        {
+          "path": "src/styles/utilities.css",
+          "type": "registry:file",
+          "target": "@components/styles/utilities.css"
+        },
+        {
+          "path": "src/styles/motion.css",
+          "type": "registry:file",
+          "target": "@components/styles/motion.css"
+        }
+      ],
+      "docs": "The first time: import components/styles/index.css after Tailwind in your CSS. https://github.com/enqop/livery/blob/main/docs/install.md"
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "A task or a question on top of the page, which waits until it is answered or closed.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "@fontsource-variable/commit-mono@^6.0.2",
+        "@fontsource-variable/mona-sans@^6.0.2",
+        "class-variance-authority@^0.7.1",
+        "clsx@^2.1.1",
+        "lucide-react@^1.97.0",
+        "tailwind-merge@^3.7.3"
+      ],
+      "files": [
+        {
+          "path": "src/ui/dialog.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/dialog.tsx"
+        },
+        {
+          "path": "src/lib/cn.ts",
+          "type": "registry:file",
+          "target": "@components/lib/cn.ts"
+        },
+        {
+          "path": "src/lib/portal.ts",
+          "type": "registry:file",
+          "target": "@components/lib/portal.ts"
+        },
+        {
+          "path": "src/lib/styles.ts",
+          "type": "registry:file",
+          "target": "@components/lib/styles.ts"
+        },
+        {
+          "path": "src/ui/icon-button.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/icon-button.tsx"
+        },
+        {
+          "path": "src/ui/button.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/button.tsx"
+        },
+        {
+          "path": "src/ui/provider.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/provider.tsx"
+        },
+        {
+          "path": "src/ui/spinner.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/spinner.tsx"
+        },
+        {
+          "path": "src/ui/tooltip.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/tooltip.tsx"
+        },
+        {
+          "path": "src/ui/kbd.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/kbd.tsx"
+        },
+        {
+          "path": "src/styles/index.css",
+          "type": "registry:file",
+          "target": "@components/styles/index.css"
+        },
+        {
+          "path": "src/styles/tokens.css",
+          "type": "registry:file",
+          "target": "@components/styles/tokens.css"
+        },
+        {
+          "path": "src/styles/themes/enqop.css",
+          "type": "registry:file",
+          "target": "@components/styles/themes/enqop.css"
+        },
+        {
+          "path": "src/styles/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/styles/tailwind.css"
+        },
+        {
+          "path": "src/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/styles/base.css"
+        },
+        {
+          "path": "src/styles/utilities.css",
+          "type": "registry:file",
+          "target": "@components/styles/utilities.css"
+        },
+        {
+          "path": "src/styles/motion.css",
+          "type": "registry:file",
+          "target": "@components/styles/motion.css"
+        }
+      ],
+      "docs": "The first time: import components/styles/index.css after Tailwind in your CSS. https://github.com/enqop/livery/blob/main/docs/install.md"
+    },
+    {
+      "name": "dock",
+      "type": "registry:ui",
+      "title": "Dock",
+      "description": "The main places of an app as icons on a floating bar. The current one is held, and the hold slides to the next.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "@fontsource-variable/commit-mono@^6.0.2",
+        "@fontsource-variable/mona-sans@^6.0.2",
+        "class-variance-authority@^0.7.1",
+        "clsx@^2.1.1",
+        "lucide-react@^1.97.0",
+        "tailwind-merge@^3.7.3"
+      ],
+      "files": [
+        {
+          "path": "src/ui/dock.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/dock.tsx"
+        },
+        {
+          "path": "src/lib/cn.ts",
+          "type": "registry:file",
+          "target": "@components/lib/cn.ts"
+        },
+        {
+          "path": "src/ui/provider.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/provider.tsx"
+        },
+        {
+          "path": "src/ui/site-header.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/site-header.tsx"
+        },
+        {
+          "path": "src/ui/icon-button.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/icon-button.tsx"
+        },
+        {
+          "path": "src/ui/button.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/button.tsx"
+        },
+        {
+          "path": "src/ui/spinner.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/spinner.tsx"
+        },
+        {
+          "path": "src/ui/tooltip.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/tooltip.tsx"
+        },
+        {
+          "path": "src/lib/portal.ts",
+          "type": "registry:file",
+          "target": "@components/lib/portal.ts"
+        },
+        {
+          "path": "src/ui/kbd.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/kbd.tsx"
+        },
+        {
+          "path": "src/ui/sheet.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/sheet.tsx"
+        },
+        {
+          "path": "src/styles/index.css",
+          "type": "registry:file",
+          "target": "@components/styles/index.css"
+        },
+        {
+          "path": "src/styles/tokens.css",
+          "type": "registry:file",
+          "target": "@components/styles/tokens.css"
+        },
+        {
+          "path": "src/styles/themes/enqop.css",
+          "type": "registry:file",
+          "target": "@components/styles/themes/enqop.css"
+        },
+        {
+          "path": "src/styles/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/styles/tailwind.css"
+        },
+        {
+          "path": "src/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/styles/base.css"
+        },
+        {
+          "path": "src/styles/utilities.css",
+          "type": "registry:file",
+          "target": "@components/styles/utilities.css"
+        },
+        {
+          "path": "src/styles/motion.css",
+          "type": "registry:file",
+          "target": "@components/styles/motion.css"
+        }
+      ],
+      "docs": "The first time: import components/styles/index.css after Tailwind in your CSS. https://github.com/enqop/livery/blob/main/docs/install.md"
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "Dropdown menu",
+      "description": "A list of actions behind one button.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "@fontsource-variable/commit-mono@^6.0.2",
+        "@fontsource-variable/mona-sans@^6.0.2",
+        "clsx@^2.1.1",
+        "lucide-react@^1.97.0",
+        "tailwind-merge@^3.7.3"
+      ],
+      "files": [
+        {
+          "path": "src/ui/dropdown-menu.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/dropdown-menu.tsx"
+        },
+        {
+          "path": "src/lib/cn.ts",
+          "type": "registry:file",
+          "target": "@components/lib/cn.ts"
+        },
+        {
+          "path": "src/lib/portal.ts",
+          "type": "registry:file",
+          "target": "@components/lib/portal.ts"
+        },
+        {
+          "path": "src/lib/styles.ts",
+          "type": "registry:file",
+          "target": "@components/lib/styles.ts"
+        },
+        {
+          "path": "src/ui/kbd.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/kbd.tsx"
+        },
+        {
+          "path": "src/ui/provider.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/provider.tsx"
+        },
+        {
+          "path": "src/styles/index.css",
+          "type": "registry:file",
+          "target": "@components/styles/index.css"
+        },
+        {
+          "path": "src/styles/tokens.css",
+          "type": "registry:file",
+          "target": "@components/styles/tokens.css"
+        },
+        {
+          "path": "src/styles/themes/enqop.css",
+          "type": "registry:file",
+          "target": "@components/styles/themes/enqop.css"
+        },
+        {
+          "path": "src/styles/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/styles/tailwind.css"
+        },
+        {
+          "path": "src/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/styles/base.css"
+        },
+        {
+          "path": "src/styles/utilities.css",
+          "type": "registry:file",
+          "target": "@components/styles/utilities.css"
+        },
+        {
+          "path": "src/styles/motion.css",
+          "type": "registry:file",
+          "target": "@components/styles/motion.css"
+        }
+      ],
+      "docs": "The first time: import components/styles/index.css after Tailwind in your CSS. https://github.com/enqop/livery/blob/main/docs/install.md"
+    },
+    {
+      "name": "empty",
+      "type": "registry:ui",
+      "title": "Empty",
+      "description": "What a list or a page shows when it has nothing in it.",
+      "dependencies": [
+        "@fontsource-variable/commit-mono@^6.0.2",
+        "@fontsource-variable/mona-sans@^6.0.2",
+        "clsx@^2.1.1",
+        "tailwind-merge@^3.7.3"
+      ],
+      "files": [
+        {
+          "path": "src/ui/empty.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/empty.tsx"
+        },
+        {
+          "path": "src/lib/cn.ts",
+          "type": "registry:file",
+          "target": "@components/lib/cn.ts"
+        },
+        {
+          "path": "src/styles/index.css",
+          "type": "registry:file",
+          "target": "@components/styles/index.css"
+        },
+        {
+          "path": "src/styles/tokens.css",
+          "type": "registry:file",
+          "target": "@components/styles/tokens.css"
+        },
+        {
+          "path": "src/styles/themes/enqop.css",
+          "type": "registry:file",
+          "target": "@components/styles/themes/enqop.css"
+        },
+        {
+          "path": "src/styles/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/styles/tailwind.css"
+        },
+        {
+          "path": "src/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/styles/base.css"
+        },
+        {
+          "path": "src/styles/utilities.css",
+          "type": "registry:file",
+          "target": "@components/styles/utilities.css"
+        },
+        {
+          "path": "src/styles/motion.css",
+          "type": "registry:file",
+          "target": "@components/styles/motion.css"
+        }
+      ],
+      "docs": "The first time: import components/styles/index.css after Tailwind in your CSS. https://github.com/enqop/livery/blob/main/docs/install.md"
+    },
+    {
+      "name": "field",
+      "type": "registry:ui",
+      "title": "Field",
+      "description": "Gives one control its label, its hint and its error, and connects all three for screen readers.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "@fontsource-variable/commit-mono@^6.0.2",
+        "@fontsource-variable/mona-sans@^6.0.2",
+        "clsx@^2.1.1",
+        "tailwind-merge@^3.7.3"
+      ],
+      "files": [
+        {
+          "path": "src/ui/field.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/field.tsx"
+        },
+        {
+          "path": "src/lib/cn.ts",
+          "type": "registry:file",
+          "target": "@components/lib/cn.ts"
+        },
+        {
+          "path": "src/styles/index.css",
+          "type": "registry:file",
+          "target": "@components/styles/index.css"
+        },
+        {
+          "path": "src/styles/tokens.css",
+          "type": "registry:file",
+          "target": "@components/styles/tokens.css"
+        },
+        {
+          "path": "src/styles/themes/enqop.css",
+          "type": "registry:file",
+          "target": "@components/styles/themes/enqop.css"
+        },
+        {
+          "path": "src/styles/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/styles/tailwind.css"
+        },
+        {
+          "path": "src/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/styles/base.css"
+        },
+        {
+          "path": "src/styles/utilities.css",
+          "type": "registry:file",
+          "target": "@components/styles/utilities.css"
+        },
+        {
+          "path": "src/styles/motion.css",
+          "type": "registry:file",
+          "target": "@components/styles/motion.css"
+        }
+      ],
+      "docs": "The first time: import components/styles/index.css after Tailwind in your CSS. https://github.com/enqop/livery/blob/main/docs/install.md"
+    },
+    {
+      "name": "folder",
+      "type": "registry:ui",
+      "title": "Folder",
+      "description": "A folder with its papers looking out. They fan out under a pointer, on focus, and when it is pressed.",
+      "dependencies": [
+        "@fontsource-variable/commit-mono@^6.0.2",
+        "@fontsource-variable/mona-sans@^6.0.2",
+        "clsx@^2.1.1",
+        "tailwind-merge@^3.7.3"
+      ],
+      "files": [
+        {
+          "path": "src/ui/folder.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/folder.tsx"
+        },
+        {
+          "path": "src/lib/cn.ts",
+          "type": "registry:file",
+          "target": "@components/lib/cn.ts"
+        },
+        {
+          "path": "src/ui/provider.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/provider.tsx"
+        },
+        {
+          "path": "src/styles/index.css",
+          "type": "registry:file",
+          "target": "@components/styles/index.css"
+        },
+        {
+          "path": "src/styles/tokens.css",
+          "type": "registry:file",
+          "target": "@components/styles/tokens.css"
+        },
+        {
+          "path": "src/styles/themes/enqop.css",
+          "type": "registry:file",
+          "target": "@components/styles/themes/enqop.css"
+        },
+        {
+          "path": "src/styles/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/styles/tailwind.css"
+        },
+        {
+          "path": "src/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/styles/base.css"
+        },
+        {
+          "path": "src/styles/utilities.css",
+          "type": "registry:file",
+          "target": "@components/styles/utilities.css"
+        },
+        {
+          "path": "src/styles/motion.css",
+          "type": "registry:file",
+          "target": "@components/styles/motion.css"
+        }
+      ],
+      "docs": "The first time: import components/styles/index.css after Tailwind in your CSS. https://github.com/enqop/livery/blob/main/docs/install.md"
+    },
+    {
+      "name": "glass",
+      "type": "registry:ui",
+      "title": "Glass",
+      "description": "A pane of glass over a picture. One side of it is dark, so that words on it can always be read. Everything inside uses the dark colours of the theme.",
+      "dependencies": [
+        "@fontsource-variable/commit-mono@^6.0.2",
+        "@fontsource-variable/mona-sans@^6.0.2",
+        "clsx@^2.1.1",
+        "tailwind-merge@^3.7.3"
+      ],
+      "files": [
+        {
+          "path": "src/ui/glass.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/glass.tsx"
+        },
+        {
+          "path": "src/lib/cn.ts",
+          "type": "registry:file",
+          "target": "@components/lib/cn.ts"
+        },
+        {
+          "path": "src/styles/index.css",
+          "type": "registry:file",
+          "target": "@components/styles/index.css"
+        },
+        {
+          "path": "src/styles/tokens.css",
+          "type": "registry:file",
+          "target": "@components/styles/tokens.css"
+        },
+        {
+          "path": "src/styles/themes/enqop.css",
+          "type": "registry:file",
+          "target": "@components/styles/themes/enqop.css"
+        },
+        {
+          "path": "src/styles/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/styles/tailwind.css"
+        },
+        {
+          "path": "src/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/styles/base.css"
+        },
+        {
+          "path": "src/styles/utilities.css",
+          "type": "registry:file",
+          "target": "@components/styles/utilities.css"
+        },
+        {
+          "path": "src/styles/motion.css",
+          "type": "registry:file",
+          "target": "@components/styles/motion.css"
+        }
+      ],
+      "docs": "The first time: import components/styles/index.css after Tailwind in your CSS. https://github.com/enqop/livery/blob/main/docs/install.md"
+    },
+    {
+      "name": "icon-button",
+      "type": "registry:ui",
+      "title": "Icon button",
+      "description": "A square button with an icon and no visible text. Its `label` is required.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "@fontsource-variable/commit-mono@^6.0.2",
+        "@fontsource-variable/mona-sans@^6.0.2",
+        "class-variance-authority@^0.7.1",
+        "clsx@^2.1.1",
+        "tailwind-merge@^3.7.3"
+      ],
+      "files": [
+        {
+          "path": "src/ui/icon-button.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/icon-button.tsx"
+        },
+        {
+          "path": "src/ui/button.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/button.tsx"
+        },
+        {
+          "path": "src/lib/cn.ts",
+          "type": "registry:file",
+          "target": "@components/lib/cn.ts"
+        },
+        {
+          "path": "src/ui/provider.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/provider.tsx"
+        },
+        {
+          "path": "src/ui/spinner.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/spinner.tsx"
+        },
+        {
+          "path": "src/ui/tooltip.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/tooltip.tsx"
+        },
+        {
+          "path": "src/lib/portal.ts",
+          "type": "registry:file",
+          "target": "@components/lib/portal.ts"
+        },
+        {
+          "path": "src/ui/kbd.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/kbd.tsx"
+        },
+        {
+          "path": "src/styles/index.css",
+          "type": "registry:file",
+          "target": "@components/styles/index.css"
+        },
+        {
+          "path": "src/styles/tokens.css",
+          "type": "registry:file",
+          "target": "@components/styles/tokens.css"
+        },
+        {
+          "path": "src/styles/themes/enqop.css",
+          "type": "registry:file",
+          "target": "@components/styles/themes/enqop.css"
+        },
+        {
+          "path": "src/styles/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/styles/tailwind.css"
+        },
+        {
+          "path": "src/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/styles/base.css"
+        },
+        {
+          "path": "src/styles/utilities.css",
+          "type": "registry:file",
+          "target": "@components/styles/utilities.css"
+        },
+        {
+          "path": "src/styles/motion.css",
+          "type": "registry:file",
+          "target": "@components/styles/motion.css"
+        }
+      ],
+      "docs": "The first time: import components/styles/index.css after Tailwind in your CSS. https://github.com/enqop/livery/blob/main/docs/install.md"
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "One line of text.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "@fontsource-variable/commit-mono@^6.0.2",
+        "@fontsource-variable/mona-sans@^6.0.2",
+        "clsx@^2.1.1",
+        "lucide-react@^1.97.0",
+        "tailwind-merge@^3.7.3"
+      ],
+      "files": [
+        {
+          "path": "src/ui/input.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/input.tsx"
+        },
+        {
+          "path": "src/lib/cn.ts",
+          "type": "registry:file",
+          "target": "@components/lib/cn.ts"
+        },
+        {
+          "path": "src/lib/styles.ts",
+          "type": "registry:file",
+          "target": "@components/lib/styles.ts"
+        },
+        {
+          "path": "src/styles/index.css",
+          "type": "registry:file",
+          "target": "@components/styles/index.css"
+        },
+        {
+          "path": "src/styles/tokens.css",
+          "type": "registry:file",
+          "target": "@components/styles/tokens.css"
+        },
+        {
+          "path": "src/styles/themes/enqop.css",
+          "type": "registry:file",
+          "target": "@components/styles/themes/enqop.css"
+        },
+        {
+          "path": "src/styles/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/styles/tailwind.css"
+        },
+        {
+          "path": "src/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/styles/base.css"
+        },
+        {
+          "path": "src/styles/utilities.css",
+          "type": "registry:file",
+          "target": "@components/styles/utilities.css"
+        },
+        {
+          "path": "src/styles/motion.css",
+          "type": "registry:file",
+          "target": "@components/styles/motion.css"
+        }
+      ],
+      "docs": "The first time: import components/styles/index.css after Tailwind in your CSS. https://github.com/enqop/livery/blob/main/docs/install.md"
+    },
+    {
+      "name": "journey",
+      "type": "registry:ui",
+      "title": "Journey",
+      "description": "How far something is on its way between two places. The traveller follows the curve.",
+      "dependencies": [
+        "@fontsource-variable/commit-mono@^6.0.2",
+        "@fontsource-variable/mona-sans@^6.0.2",
+        "clsx@^2.1.1",
+        "tailwind-merge@^3.7.3"
+      ],
+      "files": [
+        {
+          "path": "src/ui/journey.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/journey.tsx"
+        },
+        {
+          "path": "src/lib/cn.ts",
+          "type": "registry:file",
+          "target": "@components/lib/cn.ts"
+        },
+        {
+          "path": "src/styles/index.css",
+          "type": "registry:file",
+          "target": "@components/styles/index.css"
+        },
+        {
+          "path": "src/styles/tokens.css",
+          "type": "registry:file",
+          "target": "@components/styles/tokens.css"
+        },
+        {
+          "path": "src/styles/themes/enqop.css",
+          "type": "registry:file",
+          "target": "@components/styles/themes/enqop.css"
+        },
+        {
+          "path": "src/styles/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/styles/tailwind.css"
+        },
+        {
+          "path": "src/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/styles/base.css"
+        },
+        {
+          "path": "src/styles/utilities.css",
+          "type": "registry:file",
+          "target": "@components/styles/utilities.css"
+        },
+        {
+          "path": "src/styles/motion.css",
+          "type": "registry:file",
+          "target": "@components/styles/motion.css"
+        }
+      ],
+      "docs": "The first time: import components/styles/index.css after Tailwind in your CSS. https://github.com/enqop/livery/blob/main/docs/install.md"
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Kbd",
+      "description": "A keyboard shortcut, written the way the reader's own keyboard writes it.",
+      "dependencies": [
+        "@fontsource-variable/commit-mono@^6.0.2",
+        "@fontsource-variable/mona-sans@^6.0.2",
+        "clsx@^2.1.1",
+        "tailwind-merge@^3.7.3"
+      ],
+      "files": [
+        {
+          "path": "src/ui/kbd.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/kbd.tsx"
+        },
+        {
+          "path": "src/lib/cn.ts",
+          "type": "registry:file",
+          "target": "@components/lib/cn.ts"
+        },
+        {
+          "path": "src/styles/index.css",
+          "type": "registry:file",
+          "target": "@components/styles/index.css"
+        },
+        {
+          "path": "src/styles/tokens.css",
+          "type": "registry:file",
+          "target": "@components/styles/tokens.css"
+        },
+        {
+          "path": "src/styles/themes/enqop.css",
+          "type": "registry:file",
+          "target": "@components/styles/themes/enqop.css"
+        },
+        {
+          "path": "src/styles/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/styles/tailwind.css"
+        },
+        {
+          "path": "src/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/styles/base.css"
+        },
+        {
+          "path": "src/styles/utilities.css",
+          "type": "registry:file",
+          "target": "@components/styles/utilities.css"
+        },
+        {
+          "path": "src/styles/motion.css",
+          "type": "registry:file",
+          "target": "@components/styles/motion.css"
+        }
+      ],
+      "docs": "The first time: import components/styles/index.css after Tailwind in your CSS. https://github.com/enqop/livery/blob/main/docs/install.md"
+    },
+    {
+      "name": "lens",
+      "type": "registry:ui",
+      "title": "Lens",
+      "description": "A drop of glass that can be moved over a picture. It bends what is behind it, in browsers that can, and is clear glass in the others.",
+      "dependencies": [
+        "@fontsource-variable/commit-mono@^6.0.2",
+        "@fontsource-variable/mona-sans@^6.0.2",
+        "clsx@^2.1.1",
+        "tailwind-merge@^3.7.3"
+      ],
+      "files": [
+        {
+          "path": "src/ui/lens.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/lens.tsx"
+        },
+        {
+          "path": "src/lib/cn.ts",
+          "type": "registry:file",
+          "target": "@components/lib/cn.ts"
+        },
+        {
+          "path": "src/styles/index.css",
+          "type": "registry:file",
+          "target": "@components/styles/index.css"
+        },
+        {
+          "path": "src/styles/tokens.css",
+          "type": "registry:file",
+          "target": "@components/styles/tokens.css"
+        },
+        {
+          "path": "src/styles/themes/enqop.css",
+          "type": "registry:file",
+          "target": "@components/styles/themes/enqop.css"
+        },
+        {
+          "path": "src/styles/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/styles/tailwind.css"
+        },
+        {
+          "path": "src/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/styles/base.css"
+        },
+        {
+          "path": "src/styles/utilities.css",
+          "type": "registry:file",
+          "target": "@components/styles/utilities.css"
+        },
+        {
+          "path": "src/styles/motion.css",
+          "type": "registry:file",
+          "target": "@components/styles/motion.css"
+        }
+      ],
+      "docs": "The first time: import components/styles/index.css after Tailwind in your CSS. https://github.com/enqop/livery/blob/main/docs/install.md"
+    },
+    {
+      "name": "like-button",
+      "type": "registry:ui",
+      "title": "Like button",
+      "description": "Says \"I like this\", with a small celebration.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "@fontsource-variable/commit-mono@^6.0.2",
+        "@fontsource-variable/mona-sans@^6.0.2",
+        "clsx@^2.1.1",
+        "lucide-react@^1.97.0",
+        "tailwind-merge@^3.7.3"
+      ],
+      "files": [
+        {
+          "path": "src/ui/like-button.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/like-button.tsx"
+        },
+        {
+          "path": "src/lib/cn.ts",
+          "type": "registry:file",
+          "target": "@components/lib/cn.ts"
+        },
+        {
+          "path": "src/styles/index.css",
+          "type": "registry:file",
+          "target": "@components/styles/index.css"
+        },
+        {
+          "path": "src/styles/tokens.css",
+          "type": "registry:file",
+          "target": "@components/styles/tokens.css"
+        },
+        {
+          "path": "src/styles/themes/enqop.css",
+          "type": "registry:file",
+          "target": "@components/styles/themes/enqop.css"
+        },
+        {
+          "path": "src/styles/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/styles/tailwind.css"
+        },
+        {
+          "path": "src/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/styles/base.css"
+        },
+        {
+          "path": "src/styles/utilities.css",
+          "type": "registry:file",
+          "target": "@components/styles/utilities.css"
+        },
+        {
+          "path": "src/styles/motion.css",
+          "type": "registry:file",
+          "target": "@components/styles/motion.css"
+        }
+      ],
+      "docs": "The first time: import components/styles/index.css after Tailwind in your CSS. https://github.com/enqop/livery/blob/main/docs/install.md"
+    },
+    {
+      "name": "line-chart",
+      "type": "registry:ui",
+      "title": "Line chart",
+      "description": "How numbers change over time, with exact values under the pointer or the arrow keys.",
+      "dependencies": [
+        "@fontsource-variable/commit-mono@^6.0.2",
+        "@fontsource-variable/mona-sans@^6.0.2",
+        "clsx@^2.1.1",
+        "tailwind-merge@^3.7.3"
+      ],
+      "files": [
+        {
+          "path": "src/ui/line-chart.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/line-chart.tsx"
+        },
+        {
+          "path": "src/lib/cn.ts",
+          "type": "registry:file",
+          "target": "@components/lib/cn.ts"
+        },
+        {
+          "path": "src/styles/index.css",
+          "type": "registry:file",
+          "target": "@components/styles/index.css"
+        },
+        {
+          "path": "src/styles/tokens.css",
+          "type": "registry:file",
+          "target": "@components/styles/tokens.css"
+        },
+        {
+          "path": "src/styles/themes/enqop.css",
+          "type": "registry:file",
+          "target": "@components/styles/themes/enqop.css"
+        },
+        {
+          "path": "src/styles/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/styles/tailwind.css"
+        },
+        {
+          "path": "src/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/styles/base.css"
+        },
+        {
+          "path": "src/styles/utilities.css",
+          "type": "registry:file",
+          "target": "@components/styles/utilities.css"
+        },
+        {
+          "path": "src/styles/motion.css",
+          "type": "registry:file",
+          "target": "@components/styles/motion.css"
+        }
+      ],
+      "docs": "The first time: import components/styles/index.css after Tailwind in your CSS. https://github.com/enqop/livery/blob/main/docs/install.md"
+    },
+    {
+      "name": "logo",
+      "type": "registry:ui",
+      "title": "Logo",
+      "description": "The Enqop mark: what is left of \"qop\" when only the stems of q and p stay, holding the o.",
+      "dependencies": [
+        "@fontsource-variable/commit-mono@^6.0.2",
+        "@fontsource-variable/mona-sans@^6.0.2",
+        "clsx@^2.1.1",
+        "tailwind-merge@^3.7.3"
+      ],
+      "files": [
+        {
+          "path": "src/ui/logo.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/logo.tsx"
+        },
+        {
+          "path": "src/lib/cn.ts",
+          "type": "registry:file",
+          "target": "@components/lib/cn.ts"
+        },
+        {
+          "path": "src/styles/index.css",
+          "type": "registry:file",
+          "target": "@components/styles/index.css"
+        },
+        {
+          "path": "src/styles/tokens.css",
+          "type": "registry:file",
+          "target": "@components/styles/tokens.css"
+        },
+        {
+          "path": "src/styles/themes/enqop.css",
+          "type": "registry:file",
+          "target": "@components/styles/themes/enqop.css"
+        },
+        {
+          "path": "src/styles/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/styles/tailwind.css"
+        },
+        {
+          "path": "src/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/styles/base.css"
+        },
+        {
+          "path": "src/styles/utilities.css",
+          "type": "registry:file",
+          "target": "@components/styles/utilities.css"
+        },
+        {
+          "path": "src/styles/motion.css",
+          "type": "registry:file",
+          "target": "@components/styles/motion.css"
+        }
+      ],
+      "docs": "The first time: import components/styles/index.css after Tailwind in your CSS. https://github.com/enqop/livery/blob/main/docs/install.md"
+    },
+    {
+      "name": "meter",
+      "type": "registry:ui",
+      "title": "Meter",
+      "description": "How full something is right now.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "@fontsource-variable/commit-mono@^6.0.2",
+        "@fontsource-variable/mona-sans@^6.0.2",
+        "clsx@^2.1.1",
+        "tailwind-merge@^3.7.3"
+      ],
+      "files": [
+        {
+          "path": "src/ui/meter.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/meter.tsx"
+        },
+        {
+          "path": "src/lib/cn.ts",
+          "type": "registry:file",
+          "target": "@components/lib/cn.ts"
+        },
+        {
+          "path": "src/styles/index.css",
+          "type": "registry:file",
+          "target": "@components/styles/index.css"
+        },
+        {
+          "path": "src/styles/tokens.css",
+          "type": "registry:file",
+          "target": "@components/styles/tokens.css"
+        },
+        {
+          "path": "src/styles/themes/enqop.css",
+          "type": "registry:file",
+          "target": "@components/styles/themes/enqop.css"
+        },
+        {
+          "path": "src/styles/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/styles/tailwind.css"
+        },
+        {
+          "path": "src/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/styles/base.css"
+        },
+        {
+          "path": "src/styles/utilities.css",
+          "type": "registry:file",
+          "target": "@components/styles/utilities.css"
+        },
+        {
+          "path": "src/styles/motion.css",
+          "type": "registry:file",
+          "target": "@components/styles/motion.css"
+        }
+      ],
+      "docs": "The first time: import components/styles/index.css after Tailwind in your CSS. https://github.com/enqop/livery/blob/main/docs/install.md"
+    },
+    {
+      "name": "number-field",
+      "type": "registry:ui",
+      "title": "Number field",
+      "description": "A number that can be typed or changed one step at a time.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "@fontsource-variable/commit-mono@^6.0.2",
+        "@fontsource-variable/mona-sans@^6.0.2",
+        "clsx@^2.1.1",
+        "lucide-react@^1.97.0",
+        "tailwind-merge@^3.7.3"
+      ],
+      "files": [
+        {
+          "path": "src/ui/number-field.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/number-field.tsx"
+        },
+        {
+          "path": "src/lib/cn.ts",
+          "type": "registry:file",
+          "target": "@components/lib/cn.ts"
+        },
+        {
+          "path": "src/lib/styles.ts",
+          "type": "registry:file",
+          "target": "@components/lib/styles.ts"
+        },
+        {
+          "path": "src/styles/index.css",
+          "type": "registry:file",
+          "target": "@components/styles/index.css"
+        },
+        {
+          "path": "src/styles/tokens.css",
+          "type": "registry:file",
+          "target": "@components/styles/tokens.css"
+        },
+        {
+          "path": "src/styles/themes/enqop.css",
+          "type": "registry:file",
+          "target": "@components/styles/themes/enqop.css"
+        },
+        {
+          "path": "src/styles/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/styles/tailwind.css"
+        },
+        {
+          "path": "src/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/styles/base.css"
+        },
+        {
+          "path": "src/styles/utilities.css",
+          "type": "registry:file",
+          "target": "@components/styles/utilities.css"
+        },
+        {
+          "path": "src/styles/motion.css",
+          "type": "registry:file",
+          "target": "@components/styles/motion.css"
+        }
+      ],
+      "docs": "The first time: import components/styles/index.css after Tailwind in your CSS. https://github.com/enqop/livery/blob/main/docs/install.md"
+    },
+    {
+      "name": "orb",
+      "type": "registry:ui",
+      "title": "Orb",
+      "description": "A small ball of dots that shows what an agent is doing, with the words beside it. It takes the colour of the text around it.",
+      "dependencies": [
+        "@fontsource-variable/commit-mono@^6.0.2",
+        "@fontsource-variable/mona-sans@^6.0.2",
+        "clsx@^2.1.1",
+        "tailwind-merge@^3.7.3"
+      ],
+      "files": [
+        {
+          "path": "src/ui/orb.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/orb.tsx"
+        },
+        {
+          "path": "src/lib/cn.ts",
+          "type": "registry:file",
+          "target": "@components/lib/cn.ts"
+        },
+        {
+          "path": "src/styles/index.css",
+          "type": "registry:file",
+          "target": "@components/styles/index.css"
+        },
+        {
+          "path": "src/styles/tokens.css",
+          "type": "registry:file",
+          "target": "@components/styles/tokens.css"
+        },
+        {
+          "path": "src/styles/themes/enqop.css",
+          "type": "registry:file",
+          "target": "@components/styles/themes/enqop.css"
+        },
+        {
+          "path": "src/styles/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/styles/tailwind.css"
+        },
+        {
+          "path": "src/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/styles/base.css"
+        },
+        {
+          "path": "src/styles/utilities.css",
+          "type": "registry:file",
+          "target": "@components/styles/utilities.css"
+        },
+        {
+          "path": "src/styles/motion.css",
+          "type": "registry:file",
+          "target": "@components/styles/motion.css"
+        }
+      ],
+      "docs": "The first time: import components/styles/index.css after Tailwind in your CSS. https://github.com/enqop/livery/blob/main/docs/install.md"
+    },
+    {
+      "name": "otp-field",
+      "type": "registry:ui",
+      "title": "Otp field",
+      "description": "A short code from an email, a text message or an authenticator app.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "@fontsource-variable/commit-mono@^6.0.2",
+        "@fontsource-variable/mona-sans@^6.0.2",
+        "clsx@^2.1.1",
+        "tailwind-merge@^3.7.3"
+      ],
+      "files": [
+        {
+          "path": "src/ui/otp-field.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/otp-field.tsx"
+        },
+        {
+          "path": "src/lib/cn.ts",
+          "type": "registry:file",
+          "target": "@components/lib/cn.ts"
+        },
+        {
+          "path": "src/lib/styles.ts",
+          "type": "registry:file",
+          "target": "@components/lib/styles.ts"
+        },
+        {
+          "path": "src/styles/index.css",
+          "type": "registry:file",
+          "target": "@components/styles/index.css"
+        },
+        {
+          "path": "src/styles/tokens.css",
+          "type": "registry:file",
+          "target": "@components/styles/tokens.css"
+        },
+        {
+          "path": "src/styles/themes/enqop.css",
+          "type": "registry:file",
+          "target": "@components/styles/themes/enqop.css"
+        },
+        {
+          "path": "src/styles/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/styles/tailwind.css"
+        },
+        {
+          "path": "src/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/styles/base.css"
+        },
+        {
+          "path": "src/styles/utilities.css",
+          "type": "registry:file",
+          "target": "@components/styles/utilities.css"
+        },
+        {
+          "path": "src/styles/motion.css",
+          "type": "registry:file",
+          "target": "@components/styles/motion.css"
+        }
+      ],
+      "docs": "The first time: import components/styles/index.css after Tailwind in your CSS. https://github.com/enqop/livery/blob/main/docs/install.md"
+    },
+    {
+      "name": "page-header",
+      "type": "registry:ui",
+      "title": "Page header",
+      "description": "The start of a page inside an app: its name, its state and its actions.",
+      "dependencies": [
+        "@fontsource-variable/commit-mono@^6.0.2",
+        "@fontsource-variable/mona-sans@^6.0.2",
+        "clsx@^2.1.1",
+        "lucide-react@^1.97.0",
+        "tailwind-merge@^3.7.3"
+      ],
+      "files": [
+        {
+          "path": "src/ui/page-header.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/page-header.tsx"
+        },
+        {
+          "path": "src/lib/cn.ts",
+          "type": "registry:file",
+          "target": "@components/lib/cn.ts"
+        },
+        {
+          "path": "src/ui/breadcrumb.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/breadcrumb.tsx"
+        },
+        {
+          "path": "src/ui/provider.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/provider.tsx"
+        },
+        {
+          "path": "src/styles/index.css",
+          "type": "registry:file",
+          "target": "@components/styles/index.css"
+        },
+        {
+          "path": "src/styles/tokens.css",
+          "type": "registry:file",
+          "target": "@components/styles/tokens.css"
+        },
+        {
+          "path": "src/styles/themes/enqop.css",
+          "type": "registry:file",
+          "target": "@components/styles/themes/enqop.css"
+        },
+        {
+          "path": "src/styles/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/styles/tailwind.css"
+        },
+        {
+          "path": "src/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/styles/base.css"
+        },
+        {
+          "path": "src/styles/utilities.css",
+          "type": "registry:file",
+          "target": "@components/styles/utilities.css"
+        },
+        {
+          "path": "src/styles/motion.css",
+          "type": "registry:file",
+          "target": "@components/styles/motion.css"
+        }
+      ],
+      "docs": "The first time: import components/styles/index.css after Tailwind in your CSS. https://github.com/enqop/livery/blob/main/docs/install.md"
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "description": "Moves through a long list one page at a time, and says how long it is.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "@fontsource-variable/commit-mono@^6.0.2",
+        "@fontsource-variable/mona-sans@^6.0.2",
+        "class-variance-authority@^0.7.1",
+        "clsx@^2.1.1",
+        "lucide-react@^1.97.0",
+        "tailwind-merge@^3.7.3"
+      ],
+      "files": [
+        {
+          "path": "src/ui/pagination.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/pagination.tsx"
+        },
+        {
+          "path": "src/lib/cn.ts",
+          "type": "registry:file",
+          "target": "@components/lib/cn.ts"
+        },
+        {
+          "path": "src/ui/icon-button.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/icon-button.tsx"
+        },
+        {
+          "path": "src/ui/button.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/button.tsx"
+        },
+        {
+          "path": "src/ui/provider.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/provider.tsx"
+        },
+        {
+          "path": "src/ui/spinner.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/spinner.tsx"
+        },
+        {
+          "path": "src/ui/tooltip.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/tooltip.tsx"
+        },
+        {
+          "path": "src/lib/portal.ts",
+          "type": "registry:file",
+          "target": "@components/lib/portal.ts"
+        },
+        {
+          "path": "src/ui/kbd.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/kbd.tsx"
+        },
+        {
+          "path": "src/styles/index.css",
+          "type": "registry:file",
+          "target": "@components/styles/index.css"
+        },
+        {
+          "path": "src/styles/tokens.css",
+          "type": "registry:file",
+          "target": "@components/styles/tokens.css"
+        },
+        {
+          "path": "src/styles/themes/enqop.css",
+          "type": "registry:file",
+          "target": "@components/styles/themes/enqop.css"
+        },
+        {
+          "path": "src/styles/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/styles/tailwind.css"
+        },
+        {
+          "path": "src/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/styles/base.css"
+        },
+        {
+          "path": "src/styles/utilities.css",
+          "type": "registry:file",
+          "target": "@components/styles/utilities.css"
+        },
+        {
+          "path": "src/styles/motion.css",
+          "type": "registry:file",
+          "target": "@components/styles/motion.css"
+        }
+      ],
+      "docs": "The first time: import components/styles/index.css after Tailwind in your CSS. https://github.com/enqop/livery/blob/main/docs/install.md"
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "A small panel tied to the control that opened it.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "@fontsource-variable/commit-mono@^6.0.2",
+        "@fontsource-variable/mona-sans@^6.0.2",
+        "clsx@^2.1.1",
+        "tailwind-merge@^3.7.3"
+      ],
+      "files": [
+        {
+          "path": "src/ui/popover.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/popover.tsx"
+        },
+        {
+          "path": "src/lib/cn.ts",
+          "type": "registry:file",
+          "target": "@components/lib/cn.ts"
+        },
+        {
+          "path": "src/lib/portal.ts",
+          "type": "registry:file",
+          "target": "@components/lib/portal.ts"
+        },
+        {
+          "path": "src/lib/styles.ts",
+          "type": "registry:file",
+          "target": "@components/lib/styles.ts"
+        },
+        {
+          "path": "src/styles/index.css",
+          "type": "registry:file",
+          "target": "@components/styles/index.css"
+        },
+        {
+          "path": "src/styles/tokens.css",
+          "type": "registry:file",
+          "target": "@components/styles/tokens.css"
+        },
+        {
+          "path": "src/styles/themes/enqop.css",
+          "type": "registry:file",
+          "target": "@components/styles/themes/enqop.css"
+        },
+        {
+          "path": "src/styles/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/styles/tailwind.css"
+        },
+        {
+          "path": "src/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/styles/base.css"
+        },
+        {
+          "path": "src/styles/utilities.css",
+          "type": "registry:file",
+          "target": "@components/styles/utilities.css"
+        },
+        {
+          "path": "src/styles/motion.css",
+          "type": "registry:file",
+          "target": "@components/styles/motion.css"
+        }
+      ],
+      "docs": "The first time: import components/styles/index.css after Tailwind in your CSS. https://github.com/enqop/livery/blob/main/docs/install.md"
+    },
+    {
+      "name": "provider",
+      "type": "registry:ui",
+      "title": "Provider",
+      "description": "Makes every link that Livery renders use your router's link component. Without it, links are plain `<a>` elements and navigation reloads the page.",
+      "dependencies": [
+        "@fontsource-variable/commit-mono@^6.0.2",
+        "@fontsource-variable/mona-sans@^6.0.2"
+      ],
+      "files": [
+        {
+          "path": "src/ui/provider.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/provider.tsx"
+        },
+        {
+          "path": "src/styles/index.css",
+          "type": "registry:file",
+          "target": "@components/styles/index.css"
+        },
+        {
+          "path": "src/styles/tokens.css",
+          "type": "registry:file",
+          "target": "@components/styles/tokens.css"
+        },
+        {
+          "path": "src/styles/themes/enqop.css",
+          "type": "registry:file",
+          "target": "@components/styles/themes/enqop.css"
+        },
+        {
+          "path": "src/styles/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/styles/tailwind.css"
+        },
+        {
+          "path": "src/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/styles/base.css"
+        },
+        {
+          "path": "src/styles/utilities.css",
+          "type": "registry:file",
+          "target": "@components/styles/utilities.css"
+        },
+        {
+          "path": "src/styles/motion.css",
+          "type": "registry:file",
+          "target": "@components/styles/motion.css"
+        }
+      ],
+      "docs": "The first time: import components/styles/index.css after Tailwind in your CSS. https://github.com/enqop/livery/blob/main/docs/install.md"
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "Radio group",
+      "description": "One choice from two to five, all visible.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "@fontsource-variable/commit-mono@^6.0.2",
+        "@fontsource-variable/mona-sans@^6.0.2",
+        "clsx@^2.1.1",
+        "tailwind-merge@^3.7.3"
+      ],
+      "files": [
+        {
+          "path": "src/ui/radio-group.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/radio-group.tsx"
+        },
+        {
+          "path": "src/lib/cn.ts",
+          "type": "registry:file",
+          "target": "@components/lib/cn.ts"
+        },
+        {
+          "path": "src/ui/field.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/field.tsx"
+        },
+        {
+          "path": "src/styles/index.css",
+          "type": "registry:file",
+          "target": "@components/styles/index.css"
+        },
+        {
+          "path": "src/styles/tokens.css",
+          "type": "registry:file",
+          "target": "@components/styles/tokens.css"
+        },
+        {
+          "path": "src/styles/themes/enqop.css",
+          "type": "registry:file",
+          "target": "@components/styles/themes/enqop.css"
+        },
+        {
+          "path": "src/styles/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/styles/tailwind.css"
+        },
+        {
+          "path": "src/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/styles/base.css"
+        },
+        {
+          "path": "src/styles/utilities.css",
+          "type": "registry:file",
+          "target": "@components/styles/utilities.css"
+        },
+        {
+          "path": "src/styles/motion.css",
+          "type": "registry:file",
+          "target": "@components/styles/motion.css"
+        }
+      ],
+      "docs": "The first time: import components/styles/index.css after Tailwind in your CSS. https://github.com/enqop/livery/blob/main/docs/install.md"
+    },
+    {
+      "name": "receipt",
+      "type": "registry:ui",
+      "title": "Receipt",
+      "description": "What was paid, on paper that comes out of a slot line by line.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "@fontsource-variable/commit-mono@^6.0.2",
+        "@fontsource-variable/mona-sans@^6.0.2",
+        "class-variance-authority@^0.7.1",
+        "clsx@^2.1.1",
+        "tailwind-merge@^3.7.3"
+      ],
+      "files": [
+        {
+          "path": "src/ui/receipt.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/receipt.tsx"
+        },
+        {
+          "path": "src/lib/cn.ts",
+          "type": "registry:file",
+          "target": "@components/lib/cn.ts"
+        },
+        {
+          "path": "src/ui/button.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/button.tsx"
+        },
+        {
+          "path": "src/ui/provider.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/provider.tsx"
+        },
+        {
+          "path": "src/ui/spinner.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/spinner.tsx"
+        },
+        {
+          "path": "src/styles/index.css",
+          "type": "registry:file",
+          "target": "@components/styles/index.css"
+        },
+        {
+          "path": "src/styles/tokens.css",
+          "type": "registry:file",
+          "target": "@components/styles/tokens.css"
+        },
+        {
+          "path": "src/styles/themes/enqop.css",
+          "type": "registry:file",
+          "target": "@components/styles/themes/enqop.css"
+        },
+        {
+          "path": "src/styles/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/styles/tailwind.css"
+        },
+        {
+          "path": "src/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/styles/base.css"
+        },
+        {
+          "path": "src/styles/utilities.css",
+          "type": "registry:file",
+          "target": "@components/styles/utilities.css"
+        },
+        {
+          "path": "src/styles/motion.css",
+          "type": "registry:file",
+          "target": "@components/styles/motion.css"
+        }
+      ],
+      "docs": "The first time: import components/styles/index.css after Tailwind in your CSS. https://github.com/enqop/livery/blob/main/docs/install.md"
+    },
+    {
+      "name": "rolling-number",
+      "type": "registry:ui",
+      "title": "Rolling number",
+      "description": "A number whose digits roll to their new place when it changes.",
+      "dependencies": [
+        "@fontsource-variable/commit-mono@^6.0.2",
+        "@fontsource-variable/mona-sans@^6.0.2",
+        "clsx@^2.1.1",
+        "tailwind-merge@^3.7.3"
+      ],
+      "files": [
+        {
+          "path": "src/ui/rolling-number.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/rolling-number.tsx"
+        },
+        {
+          "path": "src/lib/cn.ts",
+          "type": "registry:file",
+          "target": "@components/lib/cn.ts"
+        },
+        {
+          "path": "src/styles/index.css",
+          "type": "registry:file",
+          "target": "@components/styles/index.css"
+        },
+        {
+          "path": "src/styles/tokens.css",
+          "type": "registry:file",
+          "target": "@components/styles/tokens.css"
+        },
+        {
+          "path": "src/styles/themes/enqop.css",
+          "type": "registry:file",
+          "target": "@components/styles/themes/enqop.css"
+        },
+        {
+          "path": "src/styles/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/styles/tailwind.css"
+        },
+        {
+          "path": "src/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/styles/base.css"
+        },
+        {
+          "path": "src/styles/utilities.css",
+          "type": "registry:file",
+          "target": "@components/styles/utilities.css"
+        },
+        {
+          "path": "src/styles/motion.css",
+          "type": "registry:file",
+          "target": "@components/styles/motion.css"
+        }
+      ],
+      "docs": "The first time: import components/styles/index.css after Tailwind in your CSS. https://github.com/enqop/livery/blob/main/docs/install.md"
+    },
+    {
+      "name": "scrubber",
+      "type": "registry:ui",
+      "title": "Scrubber",
+      "description": "A way through something long: a recording, a day, a history. The bars rise around the handle.",
+      "dependencies": [
+        "@fontsource-variable/commit-mono@^6.0.2",
+        "@fontsource-variable/mona-sans@^6.0.2",
+        "clsx@^2.1.1",
+        "tailwind-merge@^3.7.3"
+      ],
+      "files": [
+        {
+          "path": "src/ui/scrubber.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/scrubber.tsx"
+        },
+        {
+          "path": "src/lib/cn.ts",
+          "type": "registry:file",
+          "target": "@components/lib/cn.ts"
+        },
+        {
+          "path": "src/styles/index.css",
+          "type": "registry:file",
+          "target": "@components/styles/index.css"
+        },
+        {
+          "path": "src/styles/tokens.css",
+          "type": "registry:file",
+          "target": "@components/styles/tokens.css"
+        },
+        {
+          "path": "src/styles/themes/enqop.css",
+          "type": "registry:file",
+          "target": "@components/styles/themes/enqop.css"
+        },
+        {
+          "path": "src/styles/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/styles/tailwind.css"
+        },
+        {
+          "path": "src/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/styles/base.css"
+        },
+        {
+          "path": "src/styles/utilities.css",
+          "type": "registry:file",
+          "target": "@components/styles/utilities.css"
+        },
+        {
+          "path": "src/styles/motion.css",
+          "type": "registry:file",
+          "target": "@components/styles/motion.css"
+        }
+      ],
+      "docs": "The first time: import components/styles/index.css after Tailwind in your CSS. https://github.com/enqop/livery/blob/main/docs/install.md"
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "One choice from a short list, in a popup.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "@fontsource-variable/commit-mono@^6.0.2",
+        "@fontsource-variable/mona-sans@^6.0.2",
+        "clsx@^2.1.1",
+        "lucide-react@^1.97.0",
+        "tailwind-merge@^3.7.3"
+      ],
+      "files": [
+        {
+          "path": "src/ui/select.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/select.tsx"
+        },
+        {
+          "path": "src/lib/cn.ts",
+          "type": "registry:file",
+          "target": "@components/lib/cn.ts"
+        },
+        {
+          "path": "src/lib/portal.ts",
+          "type": "registry:file",
+          "target": "@components/lib/portal.ts"
+        },
+        {
+          "path": "src/lib/styles.ts",
+          "type": "registry:file",
+          "target": "@components/lib/styles.ts"
+        },
+        {
+          "path": "src/styles/index.css",
+          "type": "registry:file",
+          "target": "@components/styles/index.css"
+        },
+        {
+          "path": "src/styles/tokens.css",
+          "type": "registry:file",
+          "target": "@components/styles/tokens.css"
+        },
+        {
+          "path": "src/styles/themes/enqop.css",
+          "type": "registry:file",
+          "target": "@components/styles/themes/enqop.css"
+        },
+        {
+          "path": "src/styles/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/styles/tailwind.css"
+        },
+        {
+          "path": "src/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/styles/base.css"
+        },
+        {
+          "path": "src/styles/utilities.css",
+          "type": "registry:file",
+          "target": "@components/styles/utilities.css"
+        },
+        {
+          "path": "src/styles/motion.css",
+          "type": "registry:file",
+          "target": "@components/styles/motion.css"
+        }
+      ],
+      "docs": "The first time: import components/styles/index.css after Tailwind in your CSS. https://github.com/enqop/livery/blob/main/docs/install.md"
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "description": "A thin line between two groups.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "@fontsource-variable/commit-mono@^6.0.2",
+        "@fontsource-variable/mona-sans@^6.0.2",
+        "clsx@^2.1.1",
+        "tailwind-merge@^3.7.3"
+      ],
+      "files": [
+        {
+          "path": "src/ui/separator.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/separator.tsx"
+        },
+        {
+          "path": "src/lib/cn.ts",
+          "type": "registry:file",
+          "target": "@components/lib/cn.ts"
+        },
+        {
+          "path": "src/styles/index.css",
+          "type": "registry:file",
+          "target": "@components/styles/index.css"
+        },
+        {
+          "path": "src/styles/tokens.css",
+          "type": "registry:file",
+          "target": "@components/styles/tokens.css"
+        },
+        {
+          "path": "src/styles/themes/enqop.css",
+          "type": "registry:file",
+          "target": "@components/styles/themes/enqop.css"
+        },
+        {
+          "path": "src/styles/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/styles/tailwind.css"
+        },
+        {
+          "path": "src/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/styles/base.css"
+        },
+        {
+          "path": "src/styles/utilities.css",
+          "type": "registry:file",
+          "target": "@components/styles/utilities.css"
+        },
+        {
+          "path": "src/styles/motion.css",
+          "type": "registry:file",
+          "target": "@components/styles/motion.css"
+        }
+      ],
+      "docs": "The first time: import components/styles/index.css after Tailwind in your CSS. https://github.com/enqop/livery/blob/main/docs/install.md"
+    },
+    {
+      "name": "sheet",
+      "type": "registry:ui",
+      "title": "Sheet",
+      "description": "A panel from the edge of the screen, for details or controls that go with the page.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "@fontsource-variable/commit-mono@^6.0.2",
+        "@fontsource-variable/mona-sans@^6.0.2",
+        "class-variance-authority@^0.7.1",
+        "clsx@^2.1.1",
+        "lucide-react@^1.97.0",
+        "tailwind-merge@^3.7.3"
+      ],
+      "files": [
+        {
+          "path": "src/ui/sheet.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/sheet.tsx"
+        },
+        {
+          "path": "src/lib/cn.ts",
+          "type": "registry:file",
+          "target": "@components/lib/cn.ts"
+        },
+        {
+          "path": "src/lib/portal.ts",
+          "type": "registry:file",
+          "target": "@components/lib/portal.ts"
+        },
+        {
+          "path": "src/ui/icon-button.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/icon-button.tsx"
+        },
+        {
+          "path": "src/ui/button.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/button.tsx"
+        },
+        {
+          "path": "src/ui/provider.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/provider.tsx"
+        },
+        {
+          "path": "src/ui/spinner.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/spinner.tsx"
+        },
+        {
+          "path": "src/ui/tooltip.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/tooltip.tsx"
+        },
+        {
+          "path": "src/ui/kbd.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/kbd.tsx"
+        },
+        {
+          "path": "src/styles/index.css",
+          "type": "registry:file",
+          "target": "@components/styles/index.css"
+        },
+        {
+          "path": "src/styles/tokens.css",
+          "type": "registry:file",
+          "target": "@components/styles/tokens.css"
+        },
+        {
+          "path": "src/styles/themes/enqop.css",
+          "type": "registry:file",
+          "target": "@components/styles/themes/enqop.css"
+        },
+        {
+          "path": "src/styles/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/styles/tailwind.css"
+        },
+        {
+          "path": "src/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/styles/base.css"
+        },
+        {
+          "path": "src/styles/utilities.css",
+          "type": "registry:file",
+          "target": "@components/styles/utilities.css"
+        },
+        {
+          "path": "src/styles/motion.css",
+          "type": "registry:file",
+          "target": "@components/styles/motion.css"
+        }
+      ],
+      "docs": "The first time: import components/styles/index.css after Tailwind in your CSS. https://github.com/enqop/livery/blob/main/docs/install.md"
+    },
+    {
+      "name": "site-header",
+      "type": "registry:ui",
+      "title": "Site header",
+      "description": "The bar at the top of a website: the name, the main pages and one or two actions. On a phone the links move into a sheet.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "@fontsource-variable/commit-mono@^6.0.2",
+        "@fontsource-variable/mona-sans@^6.0.2",
+        "class-variance-authority@^0.7.1",
+        "clsx@^2.1.1",
+        "lucide-react@^1.97.0",
+        "tailwind-merge@^3.7.3"
+      ],
+      "files": [
+        {
+          "path": "src/ui/site-header.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/site-header.tsx"
+        },
+        {
+          "path": "src/lib/cn.ts",
+          "type": "registry:file",
+          "target": "@components/lib/cn.ts"
+        },
+        {
+          "path": "src/ui/icon-button.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/icon-button.tsx"
+        },
+        {
+          "path": "src/ui/button.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/button.tsx"
+        },
+        {
+          "path": "src/ui/provider.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/provider.tsx"
+        },
+        {
+          "path": "src/ui/spinner.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/spinner.tsx"
+        },
+        {
+          "path": "src/ui/tooltip.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/tooltip.tsx"
+        },
+        {
+          "path": "src/lib/portal.ts",
+          "type": "registry:file",
+          "target": "@components/lib/portal.ts"
+        },
+        {
+          "path": "src/ui/kbd.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/kbd.tsx"
+        },
+        {
+          "path": "src/ui/sheet.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/sheet.tsx"
+        },
+        {
+          "path": "src/styles/index.css",
+          "type": "registry:file",
+          "target": "@components/styles/index.css"
+        },
+        {
+          "path": "src/styles/tokens.css",
+          "type": "registry:file",
+          "target": "@components/styles/tokens.css"
+        },
+        {
+          "path": "src/styles/themes/enqop.css",
+          "type": "registry:file",
+          "target": "@components/styles/themes/enqop.css"
+        },
+        {
+          "path": "src/styles/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/styles/tailwind.css"
+        },
+        {
+          "path": "src/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/styles/base.css"
+        },
+        {
+          "path": "src/styles/utilities.css",
+          "type": "registry:file",
+          "target": "@components/styles/utilities.css"
+        },
+        {
+          "path": "src/styles/motion.css",
+          "type": "registry:file",
+          "target": "@components/styles/motion.css"
+        }
+      ],
+      "docs": "The first time: import components/styles/index.css after Tailwind in your CSS. https://github.com/enqop/livery/blob/main/docs/install.md"
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "A quiet placeholder in the shape of content that is still loading.",
+      "dependencies": [
+        "@fontsource-variable/commit-mono@^6.0.2",
+        "@fontsource-variable/mona-sans@^6.0.2",
+        "clsx@^2.1.1",
+        "tailwind-merge@^3.7.3"
+      ],
+      "files": [
+        {
+          "path": "src/ui/skeleton.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/skeleton.tsx"
+        },
+        {
+          "path": "src/lib/cn.ts",
+          "type": "registry:file",
+          "target": "@components/lib/cn.ts"
+        },
+        {
+          "path": "src/styles/index.css",
+          "type": "registry:file",
+          "target": "@components/styles/index.css"
+        },
+        {
+          "path": "src/styles/tokens.css",
+          "type": "registry:file",
+          "target": "@components/styles/tokens.css"
+        },
+        {
+          "path": "src/styles/themes/enqop.css",
+          "type": "registry:file",
+          "target": "@components/styles/themes/enqop.css"
+        },
+        {
+          "path": "src/styles/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/styles/tailwind.css"
+        },
+        {
+          "path": "src/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/styles/base.css"
+        },
+        {
+          "path": "src/styles/utilities.css",
+          "type": "registry:file",
+          "target": "@components/styles/utilities.css"
+        },
+        {
+          "path": "src/styles/motion.css",
+          "type": "registry:file",
+          "target": "@components/styles/motion.css"
+        }
+      ],
+      "docs": "The first time: import components/styles/index.css after Tailwind in your CSS. https://github.com/enqop/livery/blob/main/docs/install.md"
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "A number chosen by feel, on a line between two ends.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "@fontsource-variable/commit-mono@^6.0.2",
+        "@fontsource-variable/mona-sans@^6.0.2",
+        "clsx@^2.1.1",
+        "tailwind-merge@^3.7.3"
+      ],
+      "files": [
+        {
+          "path": "src/ui/slider.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/slider.tsx"
+        },
+        {
+          "path": "src/lib/cn.ts",
+          "type": "registry:file",
+          "target": "@components/lib/cn.ts"
+        },
+        {
+          "path": "src/styles/index.css",
+          "type": "registry:file",
+          "target": "@components/styles/index.css"
+        },
+        {
+          "path": "src/styles/tokens.css",
+          "type": "registry:file",
+          "target": "@components/styles/tokens.css"
+        },
+        {
+          "path": "src/styles/themes/enqop.css",
+          "type": "registry:file",
+          "target": "@components/styles/themes/enqop.css"
+        },
+        {
+          "path": "src/styles/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/styles/tailwind.css"
+        },
+        {
+          "path": "src/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/styles/base.css"
+        },
+        {
+          "path": "src/styles/utilities.css",
+          "type": "registry:file",
+          "target": "@components/styles/utilities.css"
+        },
+        {
+          "path": "src/styles/motion.css",
+          "type": "registry:file",
+          "target": "@components/styles/motion.css"
+        }
+      ],
+      "docs": "The first time: import components/styles/index.css after Tailwind in your CSS. https://github.com/enqop/livery/blob/main/docs/install.md"
+    },
+    {
+      "name": "sortable-list",
+      "type": "registry:ui",
+      "title": "Sortable list",
+      "description": "Rows that people put in their own order. A row is picked up like a card, and the others make room for it. The handle also works with the arrow keys.",
+      "dependencies": [
+        "@fontsource-variable/commit-mono@^6.0.2",
+        "@fontsource-variable/mona-sans@^6.0.2",
+        "clsx@^2.1.1",
+        "lucide-react@^1.97.0",
+        "tailwind-merge@^3.7.3"
+      ],
+      "files": [
+        {
+          "path": "src/ui/sortable-list.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/sortable-list.tsx"
+        },
+        {
+          "path": "src/lib/cn.ts",
+          "type": "registry:file",
+          "target": "@components/lib/cn.ts"
+        },
+        {
+          "path": "src/styles/index.css",
+          "type": "registry:file",
+          "target": "@components/styles/index.css"
+        },
+        {
+          "path": "src/styles/tokens.css",
+          "type": "registry:file",
+          "target": "@components/styles/tokens.css"
+        },
+        {
+          "path": "src/styles/themes/enqop.css",
+          "type": "registry:file",
+          "target": "@components/styles/themes/enqop.css"
+        },
+        {
+          "path": "src/styles/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/styles/tailwind.css"
+        },
+        {
+          "path": "src/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/styles/base.css"
+        },
+        {
+          "path": "src/styles/utilities.css",
+          "type": "registry:file",
+          "target": "@components/styles/utilities.css"
+        },
+        {
+          "path": "src/styles/motion.css",
+          "type": "registry:file",
+          "target": "@components/styles/motion.css"
+        }
+      ],
+      "docs": "The first time: import components/styles/index.css after Tailwind in your CSS. https://github.com/enqop/livery/blob/main/docs/install.md"
+    },
+    {
+      "name": "sparkline",
+      "type": "registry:ui",
+      "title": "Sparkline",
+      "description": "The shape of a number over time, small enough to sit beside it.",
+      "dependencies": [
+        "@fontsource-variable/commit-mono@^6.0.2",
+        "@fontsource-variable/mona-sans@^6.0.2",
+        "clsx@^2.1.1",
+        "tailwind-merge@^3.7.3"
+      ],
+      "files": [
+        {
+          "path": "src/ui/sparkline.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/sparkline.tsx"
+        },
+        {
+          "path": "src/lib/cn.ts",
+          "type": "registry:file",
+          "target": "@components/lib/cn.ts"
+        },
+        {
+          "path": "src/styles/index.css",
+          "type": "registry:file",
+          "target": "@components/styles/index.css"
+        },
+        {
+          "path": "src/styles/tokens.css",
+          "type": "registry:file",
+          "target": "@components/styles/tokens.css"
+        },
+        {
+          "path": "src/styles/themes/enqop.css",
+          "type": "registry:file",
+          "target": "@components/styles/themes/enqop.css"
+        },
+        {
+          "path": "src/styles/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/styles/tailwind.css"
+        },
+        {
+          "path": "src/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/styles/base.css"
+        },
+        {
+          "path": "src/styles/utilities.css",
+          "type": "registry:file",
+          "target": "@components/styles/utilities.css"
+        },
+        {
+          "path": "src/styles/motion.css",
+          "type": "registry:file",
+          "target": "@components/styles/motion.css"
+        }
+      ],
+      "docs": "The first time: import components/styles/index.css after Tailwind in your CSS. https://github.com/enqop/livery/blob/main/docs/install.md"
+    },
+    {
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "description": "A dot travelling between two stems. It takes the size and colour of the text around it.",
+      "dependencies": [
+        "@fontsource-variable/commit-mono@^6.0.2",
+        "@fontsource-variable/mona-sans@^6.0.2",
+        "clsx@^2.1.1",
+        "tailwind-merge@^3.7.3"
+      ],
+      "files": [
+        {
+          "path": "src/ui/spinner.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/spinner.tsx"
+        },
+        {
+          "path": "src/lib/cn.ts",
+          "type": "registry:file",
+          "target": "@components/lib/cn.ts"
+        },
+        {
+          "path": "src/styles/index.css",
+          "type": "registry:file",
+          "target": "@components/styles/index.css"
+        },
+        {
+          "path": "src/styles/tokens.css",
+          "type": "registry:file",
+          "target": "@components/styles/tokens.css"
+        },
+        {
+          "path": "src/styles/themes/enqop.css",
+          "type": "registry:file",
+          "target": "@components/styles/themes/enqop.css"
+        },
+        {
+          "path": "src/styles/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/styles/tailwind.css"
+        },
+        {
+          "path": "src/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/styles/base.css"
+        },
+        {
+          "path": "src/styles/utilities.css",
+          "type": "registry:file",
+          "target": "@components/styles/utilities.css"
+        },
+        {
+          "path": "src/styles/motion.css",
+          "type": "registry:file",
+          "target": "@components/styles/motion.css"
+        }
+      ],
+      "docs": "The first time: import components/styles/index.css after Tailwind in your CSS. https://github.com/enqop/livery/blob/main/docs/install.md"
+    },
+    {
+      "name": "stat",
+      "type": "registry:ui",
+      "title": "Stat",
+      "description": "One number that matters, with its name and its direction.",
+      "dependencies": [
+        "@fontsource-variable/commit-mono@^6.0.2",
+        "@fontsource-variable/mona-sans@^6.0.2",
+        "clsx@^2.1.1",
+        "lucide-react@^1.97.0",
+        "tailwind-merge@^3.7.3"
+      ],
+      "files": [
+        {
+          "path": "src/ui/stat.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/stat.tsx"
+        },
+        {
+          "path": "src/lib/cn.ts",
+          "type": "registry:file",
+          "target": "@components/lib/cn.ts"
+        },
+        {
+          "path": "src/ui/rolling-number.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/rolling-number.tsx"
+        },
+        {
+          "path": "src/styles/index.css",
+          "type": "registry:file",
+          "target": "@components/styles/index.css"
+        },
+        {
+          "path": "src/styles/tokens.css",
+          "type": "registry:file",
+          "target": "@components/styles/tokens.css"
+        },
+        {
+          "path": "src/styles/themes/enqop.css",
+          "type": "registry:file",
+          "target": "@components/styles/themes/enqop.css"
+        },
+        {
+          "path": "src/styles/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/styles/tailwind.css"
+        },
+        {
+          "path": "src/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/styles/base.css"
+        },
+        {
+          "path": "src/styles/utilities.css",
+          "type": "registry:file",
+          "target": "@components/styles/utilities.css"
+        },
+        {
+          "path": "src/styles/motion.css",
+          "type": "registry:file",
+          "target": "@components/styles/motion.css"
+        }
+      ],
+      "docs": "The first time: import components/styles/index.css after Tailwind in your CSS. https://github.com/enqop/livery/blob/main/docs/install.md"
+    },
+    {
+      "name": "steps",
+      "type": "registry:ui",
+      "title": "Steps",
+      "description": "How far along someone is in a sequence with a known number of steps.",
+      "dependencies": [
+        "@fontsource-variable/commit-mono@^6.0.2",
+        "@fontsource-variable/mona-sans@^6.0.2",
+        "clsx@^2.1.1",
+        "lucide-react@^1.97.0",
+        "tailwind-merge@^3.7.3"
+      ],
+      "files": [
+        {
+          "path": "src/ui/steps.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/steps.tsx"
+        },
+        {
+          "path": "src/lib/cn.ts",
+          "type": "registry:file",
+          "target": "@components/lib/cn.ts"
+        },
+        {
+          "path": "src/ui/provider.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/provider.tsx"
+        },
+        {
+          "path": "src/styles/index.css",
+          "type": "registry:file",
+          "target": "@components/styles/index.css"
+        },
+        {
+          "path": "src/styles/tokens.css",
+          "type": "registry:file",
+          "target": "@components/styles/tokens.css"
+        },
+        {
+          "path": "src/styles/themes/enqop.css",
+          "type": "registry:file",
+          "target": "@components/styles/themes/enqop.css"
+        },
+        {
+          "path": "src/styles/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/styles/tailwind.css"
+        },
+        {
+          "path": "src/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/styles/base.css"
+        },
+        {
+          "path": "src/styles/utilities.css",
+          "type": "registry:file",
+          "target": "@components/styles/utilities.css"
+        },
+        {
+          "path": "src/styles/motion.css",
+          "type": "registry:file",
+          "target": "@components/styles/motion.css"
+        }
+      ],
+      "docs": "The first time: import components/styles/index.css after Tailwind in your CSS. https://github.com/enqop/livery/blob/main/docs/install.md"
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "A setting that takes effect the moment it is switched.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "@fontsource-variable/commit-mono@^6.0.2",
+        "@fontsource-variable/mona-sans@^6.0.2",
+        "clsx@^2.1.1",
+        "tailwind-merge@^3.7.3"
+      ],
+      "files": [
+        {
+          "path": "src/ui/switch.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/switch.tsx"
+        },
+        {
+          "path": "src/lib/cn.ts",
+          "type": "registry:file",
+          "target": "@components/lib/cn.ts"
+        },
+        {
+          "path": "src/ui/field.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/field.tsx"
+        },
+        {
+          "path": "src/styles/index.css",
+          "type": "registry:file",
+          "target": "@components/styles/index.css"
+        },
+        {
+          "path": "src/styles/tokens.css",
+          "type": "registry:file",
+          "target": "@components/styles/tokens.css"
+        },
+        {
+          "path": "src/styles/themes/enqop.css",
+          "type": "registry:file",
+          "target": "@components/styles/themes/enqop.css"
+        },
+        {
+          "path": "src/styles/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/styles/tailwind.css"
+        },
+        {
+          "path": "src/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/styles/base.css"
+        },
+        {
+          "path": "src/styles/utilities.css",
+          "type": "registry:file",
+          "target": "@components/styles/utilities.css"
+        },
+        {
+          "path": "src/styles/motion.css",
+          "type": "registry:file",
+          "target": "@components/styles/motion.css"
+        }
+      ],
+      "docs": "The first time: import components/styles/index.css after Tailwind in your CSS. https://github.com/enqop/livery/blob/main/docs/install.md"
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "description": "Many records with the same facts, to compare or to scan.",
+      "dependencies": [
+        "@fontsource-variable/commit-mono@^6.0.2",
+        "@fontsource-variable/mona-sans@^6.0.2",
+        "clsx@^2.1.1",
+        "lucide-react@^1.97.0",
+        "tailwind-merge@^3.7.3"
+      ],
+      "files": [
+        {
+          "path": "src/ui/table.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/table.tsx"
+        },
+        {
+          "path": "src/lib/cn.ts",
+          "type": "registry:file",
+          "target": "@components/lib/cn.ts"
+        },
+        {
+          "path": "src/styles/index.css",
+          "type": "registry:file",
+          "target": "@components/styles/index.css"
+        },
+        {
+          "path": "src/styles/tokens.css",
+          "type": "registry:file",
+          "target": "@components/styles/tokens.css"
+        },
+        {
+          "path": "src/styles/themes/enqop.css",
+          "type": "registry:file",
+          "target": "@components/styles/themes/enqop.css"
+        },
+        {
+          "path": "src/styles/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/styles/tailwind.css"
+        },
+        {
+          "path": "src/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/styles/base.css"
+        },
+        {
+          "path": "src/styles/utilities.css",
+          "type": "registry:file",
+          "target": "@components/styles/utilities.css"
+        },
+        {
+          "path": "src/styles/motion.css",
+          "type": "registry:file",
+          "target": "@components/styles/motion.css"
+        }
+      ],
+      "docs": "The first time: import components/styles/index.css after Tailwind in your CSS. https://github.com/enqop/livery/blob/main/docs/install.md"
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Different content in the same place, one panel at a time.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "@fontsource-variable/commit-mono@^6.0.2",
+        "@fontsource-variable/mona-sans@^6.0.2",
+        "clsx@^2.1.1",
+        "tailwind-merge@^3.7.3"
+      ],
+      "files": [
+        {
+          "path": "src/ui/tabs.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/tabs.tsx"
+        },
+        {
+          "path": "src/lib/cn.ts",
+          "type": "registry:file",
+          "target": "@components/lib/cn.ts"
+        },
+        {
+          "path": "src/styles/index.css",
+          "type": "registry:file",
+          "target": "@components/styles/index.css"
+        },
+        {
+          "path": "src/styles/tokens.css",
+          "type": "registry:file",
+          "target": "@components/styles/tokens.css"
+        },
+        {
+          "path": "src/styles/themes/enqop.css",
+          "type": "registry:file",
+          "target": "@components/styles/themes/enqop.css"
+        },
+        {
+          "path": "src/styles/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/styles/tailwind.css"
+        },
+        {
+          "path": "src/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/styles/base.css"
+        },
+        {
+          "path": "src/styles/utilities.css",
+          "type": "registry:file",
+          "target": "@components/styles/utilities.css"
+        },
+        {
+          "path": "src/styles/motion.css",
+          "type": "registry:file",
+          "target": "@components/styles/motion.css"
+        }
+      ],
+      "docs": "The first time: import components/styles/index.css after Tailwind in your CSS. https://github.com/enqop/livery/blob/main/docs/install.md"
+    },
+    {
+      "name": "term",
+      "type": "registry:ui",
+      "title": "Term",
+      "description": "A word in running text that explains itself when it is pressed.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "@fontsource-variable/commit-mono@^6.0.2",
+        "@fontsource-variable/mona-sans@^6.0.2",
+        "clsx@^2.1.1",
+        "tailwind-merge@^3.7.3"
+      ],
+      "files": [
+        {
+          "path": "src/ui/term.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/term.tsx"
+        },
+        {
+          "path": "src/lib/cn.ts",
+          "type": "registry:file",
+          "target": "@components/lib/cn.ts"
+        },
+        {
+          "path": "src/lib/portal.ts",
+          "type": "registry:file",
+          "target": "@components/lib/portal.ts"
+        },
+        {
+          "path": "src/lib/styles.ts",
+          "type": "registry:file",
+          "target": "@components/lib/styles.ts"
+        },
+        {
+          "path": "src/styles/index.css",
+          "type": "registry:file",
+          "target": "@components/styles/index.css"
+        },
+        {
+          "path": "src/styles/tokens.css",
+          "type": "registry:file",
+          "target": "@components/styles/tokens.css"
+        },
+        {
+          "path": "src/styles/themes/enqop.css",
+          "type": "registry:file",
+          "target": "@components/styles/themes/enqop.css"
+        },
+        {
+          "path": "src/styles/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/styles/tailwind.css"
+        },
+        {
+          "path": "src/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/styles/base.css"
+        },
+        {
+          "path": "src/styles/utilities.css",
+          "type": "registry:file",
+          "target": "@components/styles/utilities.css"
+        },
+        {
+          "path": "src/styles/motion.css",
+          "type": "registry:file",
+          "target": "@components/styles/motion.css"
+        }
+      ],
+      "docs": "The first time: import components/styles/index.css after Tailwind in your CSS. https://github.com/enqop/livery/blob/main/docs/install.md"
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "Several lines of text. It grows as people write.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "@fontsource-variable/commit-mono@^6.0.2",
+        "@fontsource-variable/mona-sans@^6.0.2",
+        "clsx@^2.1.1",
+        "tailwind-merge@^3.7.3"
+      ],
+      "files": [
+        {
+          "path": "src/ui/textarea.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/textarea.tsx"
+        },
+        {
+          "path": "src/lib/cn.ts",
+          "type": "registry:file",
+          "target": "@components/lib/cn.ts"
+        },
+        {
+          "path": "src/lib/styles.ts",
+          "type": "registry:file",
+          "target": "@components/lib/styles.ts"
+        },
+        {
+          "path": "src/styles/index.css",
+          "type": "registry:file",
+          "target": "@components/styles/index.css"
+        },
+        {
+          "path": "src/styles/tokens.css",
+          "type": "registry:file",
+          "target": "@components/styles/tokens.css"
+        },
+        {
+          "path": "src/styles/themes/enqop.css",
+          "type": "registry:file",
+          "target": "@components/styles/themes/enqop.css"
+        },
+        {
+          "path": "src/styles/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/styles/tailwind.css"
+        },
+        {
+          "path": "src/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/styles/base.css"
+        },
+        {
+          "path": "src/styles/utilities.css",
+          "type": "registry:file",
+          "target": "@components/styles/utilities.css"
+        },
+        {
+          "path": "src/styles/motion.css",
+          "type": "registry:file",
+          "target": "@components/styles/motion.css"
+        }
+      ],
+      "docs": "The first time: import components/styles/index.css after Tailwind in your CSS. https://github.com/enqop/livery/blob/main/docs/install.md"
+    },
+    {
+      "name": "theme",
+      "type": "registry:ui",
+      "title": "Theme",
+      "description": "Shows one part of a page in another theme. Popups opened inside it stay in that theme.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "@fontsource-variable/commit-mono@^6.0.2",
+        "@fontsource-variable/mona-sans@^6.0.2",
+        "class-variance-authority@^0.7.1",
+        "clsx@^2.1.1",
+        "lucide-react@^1.97.0",
+        "tailwind-merge@^3.7.3"
+      ],
+      "files": [
+        {
+          "path": "src/ui/theme.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/theme.tsx"
+        },
+        {
+          "path": "src/lib/cn.ts",
+          "type": "registry:file",
+          "target": "@components/lib/cn.ts"
+        },
+        {
+          "path": "src/lib/portal.ts",
+          "type": "registry:file",
+          "target": "@components/lib/portal.ts"
+        },
+        {
+          "path": "src/lib/transition.ts",
+          "type": "registry:file",
+          "target": "@components/lib/transition.ts"
+        },
+        {
+          "path": "src/ui/icon-button.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/icon-button.tsx"
+        },
+        {
+          "path": "src/ui/button.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/button.tsx"
+        },
+        {
+          "path": "src/ui/provider.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/provider.tsx"
+        },
+        {
+          "path": "src/ui/spinner.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/spinner.tsx"
+        },
+        {
+          "path": "src/ui/tooltip.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/tooltip.tsx"
+        },
+        {
+          "path": "src/ui/kbd.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/kbd.tsx"
+        },
+        {
+          "path": "src/styles/index.css",
+          "type": "registry:file",
+          "target": "@components/styles/index.css"
+        },
+        {
+          "path": "src/styles/tokens.css",
+          "type": "registry:file",
+          "target": "@components/styles/tokens.css"
+        },
+        {
+          "path": "src/styles/themes/enqop.css",
+          "type": "registry:file",
+          "target": "@components/styles/themes/enqop.css"
+        },
+        {
+          "path": "src/styles/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/styles/tailwind.css"
+        },
+        {
+          "path": "src/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/styles/base.css"
+        },
+        {
+          "path": "src/styles/utilities.css",
+          "type": "registry:file",
+          "target": "@components/styles/utilities.css"
+        },
+        {
+          "path": "src/styles/motion.css",
+          "type": "registry:file",
+          "target": "@components/styles/motion.css"
+        }
+      ],
+      "docs": "The first time: import components/styles/index.css after Tailwind in your CSS. https://github.com/enqop/livery/blob/main/docs/install.md"
+    },
+    {
+      "name": "timeline",
+      "type": "registry:ui",
+      "title": "Timeline",
+      "description": "What happened, in order, with the time of each event.",
+      "dependencies": [
+        "@fontsource-variable/commit-mono@^6.0.2",
+        "@fontsource-variable/mona-sans@^6.0.2",
+        "class-variance-authority@^0.7.1",
+        "clsx@^2.1.1",
+        "tailwind-merge@^3.7.3"
+      ],
+      "files": [
+        {
+          "path": "src/ui/timeline.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/timeline.tsx"
+        },
+        {
+          "path": "src/lib/cn.ts",
+          "type": "registry:file",
+          "target": "@components/lib/cn.ts"
+        },
+        {
+          "path": "src/ui/badge.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/badge.tsx"
+        },
+        {
+          "path": "src/styles/index.css",
+          "type": "registry:file",
+          "target": "@components/styles/index.css"
+        },
+        {
+          "path": "src/styles/tokens.css",
+          "type": "registry:file",
+          "target": "@components/styles/tokens.css"
+        },
+        {
+          "path": "src/styles/themes/enqop.css",
+          "type": "registry:file",
+          "target": "@components/styles/themes/enqop.css"
+        },
+        {
+          "path": "src/styles/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/styles/tailwind.css"
+        },
+        {
+          "path": "src/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/styles/base.css"
+        },
+        {
+          "path": "src/styles/utilities.css",
+          "type": "registry:file",
+          "target": "@components/styles/utilities.css"
+        },
+        {
+          "path": "src/styles/motion.css",
+          "type": "registry:file",
+          "target": "@components/styles/motion.css"
+        }
+      ],
+      "docs": "The first time: import components/styles/index.css after Tailwind in your CSS. https://github.com/enqop/livery/blob/main/docs/install.md"
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "Says that something just happened. Call it from anywhere; `<Toaster />` shows it.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "@fontsource-variable/commit-mono@^6.0.2",
+        "@fontsource-variable/mona-sans@^6.0.2",
+        "class-variance-authority@^0.7.1",
+        "clsx@^2.1.1",
+        "lucide-react@^1.97.0",
+        "tailwind-merge@^3.7.3"
+      ],
+      "files": [
+        {
+          "path": "src/ui/toast.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/toast.tsx"
+        },
+        {
+          "path": "src/lib/cn.ts",
+          "type": "registry:file",
+          "target": "@components/lib/cn.ts"
+        },
+        {
+          "path": "src/lib/portal.ts",
+          "type": "registry:file",
+          "target": "@components/lib/portal.ts"
+        },
+        {
+          "path": "src/ui/button.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/button.tsx"
+        },
+        {
+          "path": "src/ui/provider.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/provider.tsx"
+        },
+        {
+          "path": "src/ui/spinner.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/spinner.tsx"
+        },
+        {
+          "path": "src/styles/index.css",
+          "type": "registry:file",
+          "target": "@components/styles/index.css"
+        },
+        {
+          "path": "src/styles/tokens.css",
+          "type": "registry:file",
+          "target": "@components/styles/tokens.css"
+        },
+        {
+          "path": "src/styles/themes/enqop.css",
+          "type": "registry:file",
+          "target": "@components/styles/themes/enqop.css"
+        },
+        {
+          "path": "src/styles/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/styles/tailwind.css"
+        },
+        {
+          "path": "src/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/styles/base.css"
+        },
+        {
+          "path": "src/styles/utilities.css",
+          "type": "registry:file",
+          "target": "@components/styles/utilities.css"
+        },
+        {
+          "path": "src/styles/motion.css",
+          "type": "registry:file",
+          "target": "@components/styles/motion.css"
+        }
+      ],
+      "docs": "The first time: import components/styles/index.css after Tailwind in your CSS. https://github.com/enqop/livery/blob/main/docs/install.md"
+    },
+    {
+      "name": "toggle-group",
+      "type": "registry:ui",
+      "title": "Toggle group",
+      "description": "One choice from two to five short options, in one row. It takes effect right away.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "@fontsource-variable/commit-mono@^6.0.2",
+        "@fontsource-variable/mona-sans@^6.0.2",
+        "clsx@^2.1.1",
+        "tailwind-merge@^3.7.3"
+      ],
+      "files": [
+        {
+          "path": "src/ui/toggle-group.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/toggle-group.tsx"
+        },
+        {
+          "path": "src/lib/cn.ts",
+          "type": "registry:file",
+          "target": "@components/lib/cn.ts"
+        },
+        {
+          "path": "src/styles/index.css",
+          "type": "registry:file",
+          "target": "@components/styles/index.css"
+        },
+        {
+          "path": "src/styles/tokens.css",
+          "type": "registry:file",
+          "target": "@components/styles/tokens.css"
+        },
+        {
+          "path": "src/styles/themes/enqop.css",
+          "type": "registry:file",
+          "target": "@components/styles/themes/enqop.css"
+        },
+        {
+          "path": "src/styles/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/styles/tailwind.css"
+        },
+        {
+          "path": "src/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/styles/base.css"
+        },
+        {
+          "path": "src/styles/utilities.css",
+          "type": "registry:file",
+          "target": "@components/styles/utilities.css"
+        },
+        {
+          "path": "src/styles/motion.css",
+          "type": "registry:file",
+          "target": "@components/styles/motion.css"
+        }
+      ],
+      "docs": "The first time: import components/styles/index.css after Tailwind in your CSS. https://github.com/enqop/livery/blob/main/docs/install.md"
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "Names a control when someone hovers or focuses it.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "@fontsource-variable/commit-mono@^6.0.2",
+        "@fontsource-variable/mona-sans@^6.0.2",
+        "clsx@^2.1.1",
+        "tailwind-merge@^3.7.3"
+      ],
+      "files": [
+        {
+          "path": "src/ui/tooltip.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/tooltip.tsx"
+        },
+        {
+          "path": "src/lib/cn.ts",
+          "type": "registry:file",
+          "target": "@components/lib/cn.ts"
+        },
+        {
+          "path": "src/lib/portal.ts",
+          "type": "registry:file",
+          "target": "@components/lib/portal.ts"
+        },
+        {
+          "path": "src/ui/kbd.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/kbd.tsx"
+        },
+        {
+          "path": "src/styles/index.css",
+          "type": "registry:file",
+          "target": "@components/styles/index.css"
+        },
+        {
+          "path": "src/styles/tokens.css",
+          "type": "registry:file",
+          "target": "@components/styles/tokens.css"
+        },
+        {
+          "path": "src/styles/themes/enqop.css",
+          "type": "registry:file",
+          "target": "@components/styles/themes/enqop.css"
+        },
+        {
+          "path": "src/styles/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/styles/tailwind.css"
+        },
+        {
+          "path": "src/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/styles/base.css"
+        },
+        {
+          "path": "src/styles/utilities.css",
+          "type": "registry:file",
+          "target": "@components/styles/utilities.css"
+        },
+        {
+          "path": "src/styles/motion.css",
+          "type": "registry:file",
+          "target": "@components/styles/motion.css"
+        }
+      ],
+      "docs": "The first time: import components/styles/index.css after Tailwind in your CSS. https://github.com/enqop/livery/blob/main/docs/install.md"
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "description": "How far a task has come.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "@fontsource-variable/commit-mono@^6.0.2",
+        "@fontsource-variable/mona-sans@^6.0.2",
+        "clsx@^2.1.1",
+        "tailwind-merge@^3.7.3"
+      ],
+      "files": [
+        {
+          "path": "src/ui/meter.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/meter.tsx"
+        },
+        {
+          "path": "src/lib/cn.ts",
+          "type": "registry:file",
+          "target": "@components/lib/cn.ts"
+        },
+        {
+          "path": "src/styles/index.css",
+          "type": "registry:file",
+          "target": "@components/styles/index.css"
+        },
+        {
+          "path": "src/styles/tokens.css",
+          "type": "registry:file",
+          "target": "@components/styles/tokens.css"
+        },
+        {
+          "path": "src/styles/themes/enqop.css",
+          "type": "registry:file",
+          "target": "@components/styles/themes/enqop.css"
+        },
+        {
+          "path": "src/styles/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/styles/tailwind.css"
+        },
+        {
+          "path": "src/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/styles/base.css"
+        },
+        {
+          "path": "src/styles/utilities.css",
+          "type": "registry:file",
+          "target": "@components/styles/utilities.css"
+        },
+        {
+          "path": "src/styles/motion.css",
+          "type": "registry:file",
+          "target": "@components/styles/motion.css"
+        }
+      ],
+      "docs": "The first time: import components/styles/index.css after Tailwind in your CSS. https://github.com/enqop/livery/blob/main/docs/install.md"
+    },
+    {
+      "name": "color-mode-button",
+      "type": "registry:ui",
+      "title": "Color mode button",
+      "description": "A button that steps through light, dark and the device's setting.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "@fontsource-variable/commit-mono@^6.0.2",
+        "@fontsource-variable/mona-sans@^6.0.2",
+        "class-variance-authority@^0.7.1",
+        "clsx@^2.1.1",
+        "lucide-react@^1.97.0",
+        "tailwind-merge@^3.7.3"
+      ],
+      "files": [
+        {
+          "path": "src/ui/theme.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/theme.tsx"
+        },
+        {
+          "path": "src/lib/cn.ts",
+          "type": "registry:file",
+          "target": "@components/lib/cn.ts"
+        },
+        {
+          "path": "src/lib/portal.ts",
+          "type": "registry:file",
+          "target": "@components/lib/portal.ts"
+        },
+        {
+          "path": "src/lib/transition.ts",
+          "type": "registry:file",
+          "target": "@components/lib/transition.ts"
+        },
+        {
+          "path": "src/ui/icon-button.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/icon-button.tsx"
+        },
+        {
+          "path": "src/ui/button.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/button.tsx"
+        },
+        {
+          "path": "src/ui/provider.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/provider.tsx"
+        },
+        {
+          "path": "src/ui/spinner.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/spinner.tsx"
+        },
+        {
+          "path": "src/ui/tooltip.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/tooltip.tsx"
+        },
+        {
+          "path": "src/ui/kbd.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/kbd.tsx"
+        },
+        {
+          "path": "src/styles/index.css",
+          "type": "registry:file",
+          "target": "@components/styles/index.css"
+        },
+        {
+          "path": "src/styles/tokens.css",
+          "type": "registry:file",
+          "target": "@components/styles/tokens.css"
+        },
+        {
+          "path": "src/styles/themes/enqop.css",
+          "type": "registry:file",
+          "target": "@components/styles/themes/enqop.css"
+        },
+        {
+          "path": "src/styles/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/styles/tailwind.css"
+        },
+        {
+          "path": "src/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/styles/base.css"
+        },
+        {
+          "path": "src/styles/utilities.css",
+          "type": "registry:file",
+          "target": "@components/styles/utilities.css"
+        },
+        {
+          "path": "src/styles/motion.css",
+          "type": "registry:file",
+          "target": "@components/styles/motion.css"
+        }
+      ],
+      "docs": "The first time: import components/styles/index.css after Tailwind in your CSS. https://github.com/enqop/livery/blob/main/docs/install.md"
+    },
+    {
+      "name": "theme-enqop",
+      "type": "registry:ui",
+      "title": "Enqop theme",
+      "description": "White shapes that float, green ink, emerald and a touch of orange. For products people touch.",
+      "dependencies": [
+        "@fontsource-variable/commit-mono@^6.0.2",
+        "@fontsource-variable/mona-sans@^6.0.2"
+      ],
+      "files": [
+        {
+          "path": "src/styles/themes/enqop.css",
+          "type": "registry:file",
+          "target": "@components/styles/themes/enqop.css"
+        },
+        {
+          "path": "src/styles/index.css",
+          "type": "registry:file",
+          "target": "@components/styles/index.css"
+        },
+        {
+          "path": "src/styles/tokens.css",
+          "type": "registry:file",
+          "target": "@components/styles/tokens.css"
+        },
+        {
+          "path": "src/styles/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/styles/tailwind.css"
+        },
+        {
+          "path": "src/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/styles/base.css"
+        },
+        {
+          "path": "src/styles/utilities.css",
+          "type": "registry:file",
+          "target": "@components/styles/utilities.css"
+        },
+        {
+          "path": "src/styles/motion.css",
+          "type": "registry:file",
+          "target": "@components/styles/motion.css"
+        }
+      ],
+      "docs": "Import components/styles/themes/enqop.css after the styles of Livery, and put data-theme=\"enqop\" on <html>."
+    },
+    {
+      "name": "theme-onyx",
+      "type": "registry:ui",
+      "title": "Onyx theme",
+      "description": "Black, one lamp and light from above. For tools that are open all night.",
+      "dependencies": [
+        "@fontsource-variable/commit-mono@^6.0.2",
+        "@fontsource-variable/mona-sans@^6.0.2"
+      ],
+      "files": [
+        {
+          "path": "src/styles/themes/onyx.css",
+          "type": "registry:file",
+          "target": "@components/styles/themes/onyx.css"
+        },
+        {
+          "path": "src/styles/index.css",
+          "type": "registry:file",
+          "target": "@components/styles/index.css"
+        },
+        {
+          "path": "src/styles/tokens.css",
+          "type": "registry:file",
+          "target": "@components/styles/tokens.css"
+        },
+        {
+          "path": "src/styles/themes/enqop.css",
+          "type": "registry:file",
+          "target": "@components/styles/themes/enqop.css"
+        },
+        {
+          "path": "src/styles/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/styles/tailwind.css"
+        },
+        {
+          "path": "src/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/styles/base.css"
+        },
+        {
+          "path": "src/styles/utilities.css",
+          "type": "registry:file",
+          "target": "@components/styles/utilities.css"
+        },
+        {
+          "path": "src/styles/motion.css",
+          "type": "registry:file",
+          "target": "@components/styles/motion.css"
+        }
+      ],
+      "docs": "Import components/styles/themes/onyx.css after the styles of Livery, and put data-theme=\"onyx\" on <html>."
+    },
+    {
+      "name": "theme-dusk",
+      "type": "registry:ui",
+      "title": "Dusk theme",
+      "description": "Indigo and peach, pills and a lot of room. For reading and learning.",
+      "dependencies": [
+        "@fontsource-variable/atkinson-hyperlegible-next@^6.0.1",
+        "@fontsource-variable/commit-mono@^6.0.2",
+        "@fontsource-variable/jost@^6.0.1",
+        "@fontsource-variable/mona-sans@^6.0.2"
+      ],
+      "files": [
+        {
+          "path": "src/styles/themes/dusk.css",
+          "type": "registry:file",
+          "target": "@components/styles/themes/dusk.css"
+        },
+        {
+          "path": "src/styles/index.css",
+          "type": "registry:file",
+          "target": "@components/styles/index.css"
+        },
+        {
+          "path": "src/styles/tokens.css",
+          "type": "registry:file",
+          "target": "@components/styles/tokens.css"
+        },
+        {
+          "path": "src/styles/themes/enqop.css",
+          "type": "registry:file",
+          "target": "@components/styles/themes/enqop.css"
+        },
+        {
+          "path": "src/styles/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/styles/tailwind.css"
+        },
+        {
+          "path": "src/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/styles/base.css"
+        },
+        {
+          "path": "src/styles/utilities.css",
+          "type": "registry:file",
+          "target": "@components/styles/utilities.css"
+        },
+        {
+          "path": "src/styles/motion.css",
+          "type": "registry:file",
+          "target": "@components/styles/motion.css"
+        }
+      ],
+      "docs": "Import components/styles/themes/dusk.css after the styles of Livery, and put data-theme=\"dusk\" on <html>."
+    },
+    {
+      "name": "theme-enamel",
+      "type": "registry:ui",
+      "title": "Enamel theme",
+      "description": "Mint tiles, ink outlines and buttons that travel. For practice and tools with character.",
+      "dependencies": [
+        "@fontsource-variable/commit-mono@^6.0.2",
+        "@fontsource-variable/mona-sans@^6.0.2",
+        "@fontsource-variable/special-gothic@^6.0.1"
+      ],
+      "files": [
+        {
+          "path": "src/styles/themes/enamel.css",
+          "type": "registry:file",
+          "target": "@components/styles/themes/enamel.css"
+        },
+        {
+          "path": "src/styles/index.css",
+          "type": "registry:file",
+          "target": "@components/styles/index.css"
+        },
+        {
+          "path": "src/styles/tokens.css",
+          "type": "registry:file",
+          "target": "@components/styles/tokens.css"
+        },
+        {
+          "path": "src/styles/themes/enqop.css",
+          "type": "registry:file",
+          "target": "@components/styles/themes/enqop.css"
+        },
+        {
+          "path": "src/styles/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/styles/tailwind.css"
+        },
+        {
+          "path": "src/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/styles/base.css"
+        },
+        {
+          "path": "src/styles/utilities.css",
+          "type": "registry:file",
+          "target": "@components/styles/utilities.css"
+        },
+        {
+          "path": "src/styles/motion.css",
+          "type": "registry:file",
+          "target": "@components/styles/motion.css"
+        }
+      ],
+      "docs": "Import components/styles/themes/enamel.css after the styles of Livery, and put data-theme=\"enamel\" on <html>."
+    },
+    {
+      "name": "theme-relay",
+      "type": "registry:ui",
+      "title": "Relay theme",
+      "description": "Graphite and one hot pink, dense, one cut corner. For operations and long tables.",
+      "dependencies": [
+        "@fontsource-variable/commit-mono@^6.0.2",
+        "@fontsource-variable/funnel-sans@^6.0.1",
+        "@fontsource-variable/martian-mono@^6.0.3",
+        "@fontsource-variable/mona-sans@^6.0.2"
+      ],
+      "files": [
+        {
+          "path": "src/styles/themes/relay.css",
+          "type": "registry:file",
+          "target": "@components/styles/themes/relay.css"
+        },
+        {
+          "path": "src/styles/index.css",
+          "type": "registry:file",
+          "target": "@components/styles/index.css"
+        },
+        {
+          "path": "src/styles/tokens.css",
+          "type": "registry:file",
+          "target": "@components/styles/tokens.css"
+        },
+        {
+          "path": "src/styles/themes/enqop.css",
+          "type": "registry:file",
+          "target": "@components/styles/themes/enqop.css"
+        },
+        {
+          "path": "src/styles/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/styles/tailwind.css"
+        },
+        {
+          "path": "src/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/styles/base.css"
+        },
+        {
+          "path": "src/styles/utilities.css",
+          "type": "registry:file",
+          "target": "@components/styles/utilities.css"
+        },
+        {
+          "path": "src/styles/motion.css",
+          "type": "registry:file",
+          "target": "@components/styles/motion.css"
+        }
+      ],
+      "docs": "Import components/styles/themes/relay.css after the styles of Livery, and put data-theme=\"relay\" on <html>."
+    },
+    {
+      "name": "theme-folio",
+      "type": "registry:ui",
+      "title": "Folio theme",
+      "description": "Warm paper, a serif and thin rules. For publishing, hospitality and anything with a voice.",
+      "dependencies": [
+        "@fontsource-variable/commit-mono@^6.0.2",
+        "@fontsource-variable/instrument-sans@^6.0.1",
+        "@fontsource-variable/mona-sans@^6.0.2",
+        "@fontsource-variable/newsreader@^6.0.3"
+      ],
+      "files": [
+        {
+          "path": "src/styles/themes/folio.css",
+          "type": "registry:file",
+          "target": "@components/styles/themes/folio.css"
+        },
+        {
+          "path": "src/styles/index.css",
+          "type": "registry:file",
+          "target": "@components/styles/index.css"
+        },
+        {
+          "path": "src/styles/tokens.css",
+          "type": "registry:file",
+          "target": "@components/styles/tokens.css"
+        },
+        {
+          "path": "src/styles/themes/enqop.css",
+          "type": "registry:file",
+          "target": "@components/styles/themes/enqop.css"
+        },
+        {
+          "path": "src/styles/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/styles/tailwind.css"
+        },
+        {
+          "path": "src/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/styles/base.css"
+        },
+        {
+          "path": "src/styles/utilities.css",
+          "type": "registry:file",
+          "target": "@components/styles/utilities.css"
+        },
+        {
+          "path": "src/styles/motion.css",
+          "type": "registry:file",
+          "target": "@components/styles/motion.css"
+        }
+      ],
+      "docs": "Import components/styles/themes/folio.css after the styles of Livery, and put data-theme=\"folio\" on <html>."
+    },
+    {
+      "name": "theme-studio",
+      "type": "registry:ui",
+      "title": "Theme studio",
+      "description": "A panel to make a theme in your own app, and createTheme, which works out the CSS.",
+      "dependencies": [
+        "@base-ui/react@^1.10.0",
+        "@fontsource-variable/atkinson-hyperlegible-next@^6.0.1",
+        "@fontsource-variable/commit-mono@^6.0.2",
+        "@fontsource-variable/figtree@^6.0.1",
+        "@fontsource-variable/funnel-sans@^6.0.1",
+        "@fontsource-variable/instrument-sans@^6.0.1",
+        "@fontsource-variable/jost@^6.0.1",
+        "@fontsource-variable/martian-mono@^6.0.3",
+        "@fontsource-variable/mona-sans@^6.0.2",
+        "@fontsource-variable/newsreader@^6.0.3",
+        "@fontsource-variable/special-gothic@^6.0.1",
+        "class-variance-authority@^0.7.1",
+        "clsx@^2.1.1",
+        "lucide-react@^1.97.0",
+        "tailwind-merge@^3.7.3"
+      ],
+      "files": [
+        {
+          "path": "src/studio/index.ts",
+          "type": "registry:file",
+          "target": "@components/studio/index.ts"
+        },
+        {
+          "path": "src/studio/theme-map.tsx",
+          "type": "registry:file",
+          "target": "@components/studio/theme-map.tsx"
+        },
+        {
+          "path": "src/lib/cn.ts",
+          "type": "registry:file",
+          "target": "@components/lib/cn.ts"
+        },
+        {
+          "path": "src/theme/index.ts",
+          "type": "registry:file",
+          "target": "@components/theme/index.ts"
+        },
+        {
+          "path": "src/theme/charts.ts",
+          "type": "registry:file",
+          "target": "@components/theme/charts.ts"
+        },
+        {
+          "path": "src/theme/color.ts",
+          "type": "registry:file",
+          "target": "@components/theme/color.ts"
+        },
+        {
+          "path": "src/theme/contract.ts",
+          "type": "registry:file",
+          "target": "@components/theme/contract.ts"
+        },
+        {
+          "path": "src/theme/create.ts",
+          "type": "registry:file",
+          "target": "@components/theme/create.ts"
+        },
+        {
+          "path": "src/theme/motion.ts",
+          "type": "registry:file",
+          "target": "@components/theme/motion.ts"
+        },
+        {
+          "path": "src/theme/recipe.ts",
+          "type": "registry:file",
+          "target": "@components/theme/recipe.ts"
+        },
+        {
+          "path": "src/theme/typefaces.ts",
+          "type": "registry:file",
+          "target": "@components/theme/typefaces.ts"
+        },
+        {
+          "path": "src/theme/evaluate.ts",
+          "type": "registry:file",
+          "target": "@components/theme/evaluate.ts"
+        },
+        {
+          "path": "src/theme/invent.ts",
+          "type": "registry:file",
+          "target": "@components/theme/invent.ts"
+        },
+        {
+          "path": "src/theme/map.ts",
+          "type": "registry:file",
+          "target": "@components/theme/map.ts"
+        },
+        {
+          "path": "src/theme/picture.ts",
+          "type": "registry:file",
+          "target": "@components/theme/picture.ts"
+        },
+        {
+          "path": "src/studio/style.tsx",
+          "type": "registry:file",
+          "target": "@components/studio/style.tsx"
+        },
+        {
+          "path": "src/studio/use-studio.ts",
+          "type": "registry:file",
+          "target": "@components/studio/use-studio.ts"
+        },
+        {
+          "path": "src/studio/faces.ts",
+          "type": "registry:file",
+          "target": "@components/studio/faces.ts"
+        },
+        {
+          "path": "src/studio/sections.ts",
+          "type": "registry:file",
+          "target": "@components/studio/sections.ts"
+        },
+        {
+          "path": "src/studio/theme-studio.tsx",
+          "type": "registry:file",
+          "target": "@components/studio/theme-studio.tsx"
+        },
+        {
+          "path": "src/ui/button.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/button.tsx"
+        },
+        {
+          "path": "src/ui/provider.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/provider.tsx"
+        },
+        {
+          "path": "src/ui/spinner.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/spinner.tsx"
+        },
+        {
+          "path": "src/ui/icon-button.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/icon-button.tsx"
+        },
+        {
+          "path": "src/ui/tooltip.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/tooltip.tsx"
+        },
+        {
+          "path": "src/lib/portal.ts",
+          "type": "registry:file",
+          "target": "@components/lib/portal.ts"
+        },
+        {
+          "path": "src/ui/kbd.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/kbd.tsx"
+        },
+        {
+          "path": "src/ui/theme.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/theme.tsx"
+        },
+        {
+          "path": "src/lib/transition.ts",
+          "type": "registry:file",
+          "target": "@components/lib/transition.ts"
+        },
+        {
+          "path": "src/ui/toggle-group.tsx",
+          "type": "registry:file",
+          "target": "@components/ui/toggle-group.tsx"
+        },
+        {
+          "path": "src/studio/controls.tsx",
+          "type": "registry:file",
+          "target": "@components/studio/controls.tsx"
+        },
+        {
+          "path": "src/studio/pick.ts",
+          "type": "registry:file",
+          "target": "@components/studio/pick.ts"
+        },
+        {
+          "path": "src/studio/picture.ts",
+          "type": "registry:file",
+          "target": "@components/studio/picture.ts"
+        },
+        {
+          "path": "src/studio/take-home.tsx",
+          "type": "registry:file",
+          "target": "@components/studio/take-home.tsx"
+        },
+        {
+          "path": "src/styles/index.css",
+          "type": "registry:file",
+          "target": "@components/styles/index.css"
+        },
+        {
+          "path": "src/styles/tokens.css",
+          "type": "registry:file",
+          "target": "@components/styles/tokens.css"
+        },
+        {
+          "path": "src/styles/themes/enqop.css",
+          "type": "registry:file",
+          "target": "@components/styles/themes/enqop.css"
+        },
+        {
+          "path": "src/styles/tailwind.css",
+          "type": "registry:file",
+          "target": "@components/styles/tailwind.css"
+        },
+        {
+          "path": "src/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/styles/base.css"
+        },
+        {
+          "path": "src/styles/utilities.css",
+          "type": "registry:file",
+          "target": "@components/styles/utilities.css"
+        },
+        {
+          "path": "src/styles/motion.css",
+          "type": "registry:file",
+          "target": "@components/styles/motion.css"
+        }
+      ],
+      "docs": "The first time: import components/styles/index.css after Tailwind in your CSS. https://github.com/enqop/livery/blob/main/docs/install.md"
+    },
+    {
+      "name": "tools",
+      "type": "registry:item",
+      "title": "Tools",
+      "description": "Commands that make a theme from a colour and find code that goes around the design system.",
+      "files": [
+        {
+          "path": "src/cli/index.ts",
+          "type": "registry:file",
+          "target": "~/scripts/livery/cli/index.ts"
+        },
+        {
+          "path": "src/theme/index.ts",
+          "type": "registry:file",
+          "target": "~/scripts/livery/theme/index.ts"
+        },
+        {
+          "path": "src/theme/charts.ts",
+          "type": "registry:file",
+          "target": "~/scripts/livery/theme/charts.ts"
+        },
+        {
+          "path": "src/theme/color.ts",
+          "type": "registry:file",
+          "target": "~/scripts/livery/theme/color.ts"
+        },
+        {
+          "path": "src/theme/contract.ts",
+          "type": "registry:file",
+          "target": "~/scripts/livery/theme/contract.ts"
+        },
+        {
+          "path": "src/theme/create.ts",
+          "type": "registry:file",
+          "target": "~/scripts/livery/theme/create.ts"
+        },
+        {
+          "path": "src/theme/motion.ts",
+          "type": "registry:file",
+          "target": "~/scripts/livery/theme/motion.ts"
+        },
+        {
+          "path": "src/theme/recipe.ts",
+          "type": "registry:file",
+          "target": "~/scripts/livery/theme/recipe.ts"
+        },
+        {
+          "path": "src/theme/typefaces.ts",
+          "type": "registry:file",
+          "target": "~/scripts/livery/theme/typefaces.ts"
+        },
+        {
+          "path": "src/theme/evaluate.ts",
+          "type": "registry:file",
+          "target": "~/scripts/livery/theme/evaluate.ts"
+        },
+        {
+          "path": "src/theme/invent.ts",
+          "type": "registry:file",
+          "target": "~/scripts/livery/theme/invent.ts"
+        },
+        {
+          "path": "src/theme/map.ts",
+          "type": "registry:file",
+          "target": "~/scripts/livery/theme/map.ts"
+        },
+        {
+          "path": "src/theme/picture.ts",
+          "type": "registry:file",
+          "target": "~/scripts/livery/theme/picture.ts"
+        },
+        {
+          "path": "src/cli/rules.ts",
+          "type": "registry:file",
+          "target": "~/scripts/livery/cli/rules.ts"
+        },
+        {
+          "path": "src/cli/scan.ts",
+          "type": "registry:file",
+          "target": "~/scripts/livery/cli/scan.ts"
+        },
+        {
+          "path": "src/styles/tokens.css",
+          "type": "registry:file",
+          "target": "~/scripts/livery/styles/tokens.css"
+        }
+      ],
+      "docs": "Run them with Bun: bun scripts/livery/cli --help"
+    },
+    {
+      "name": "skills",
+      "type": "registry:item",
+      "title": "Skills for coding agents",
+      "description": "Teach Claude Code, Codex and others to build with Livery and to make a theme.",
+      "files": [
+        {
+          "path": "skills/livery-interface/SKILL.md",
+          "type": "registry:file",
+          "target": "~/.agents/skills/livery-interface/SKILL.md"
+        },
+        {
+          "path": "skills/livery-interface/SKILL.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/livery-interface/SKILL.md"
+        },
+        {
+          "path": "skills/livery-theme/SKILL.md",
+          "type": "registry:file",
+          "target": "~/.agents/skills/livery-theme/SKILL.md"
+        },
+        {
+          "path": "skills/livery-theme/SKILL.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/livery-theme/SKILL.md"
+        }
+      ]
+    }
+  ]
+}

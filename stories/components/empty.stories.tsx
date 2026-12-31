@@ -1,6 +1,6 @@
-import { Button, Empty } from "@enqop/livery";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Inbox, SearchX } from "lucide-react";
+import { Button, Empty } from "@/components/ui";
 
 const meta = {
   title: "Feedback/Empty",

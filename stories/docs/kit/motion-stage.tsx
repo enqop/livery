@@ -1,7 +1,7 @@
-import { Avatar, Button, Card, RollingNumber, withTransition } from "@enqop/livery";
 import { Unstyled } from "@storybook/addon-docs/blocks";
 import { Minimize2, RotateCcw } from "lucide-react";
 import * as React from "react";
+import { Avatar, Button, Card, RollingNumber, withTransition } from "@/components/ui";
 import { useLook } from "./look";
 import { MotionCurve } from "./motion-curve";
 

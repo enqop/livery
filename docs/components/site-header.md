@@ -8,7 +8,7 @@ the links move into a sheet.
 **Avoid** it for tools people work in all day: `AppShell` leaves more room for the work.
 
 ```tsx
-import { SiteHeader, isCurrent } from "@enqop/livery";
+import { SiteHeader, isCurrent } from "@/components/ui/site-header";
 ```
 
 | Prop | Type | |

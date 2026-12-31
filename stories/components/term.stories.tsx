@@ -1,6 +1,6 @@
-import { Term } from "@enqop/livery";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, screen, waitFor } from "storybook/test";
+import { Term } from "@/components/ui";
 
 const meta = {
   title: "Overlays/Term",

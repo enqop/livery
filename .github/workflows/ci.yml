@@ -86,9 +86,8 @@ jobs:
       - name: Our own checker on our own code
         run: bun run check:system
       - run: bun test
-      - run: bunx publint --strict
-      - name: The generated docs match the source
-        run: git diff --exit-code -- docs .storybook/public/llms.txt
+      - name: The generated docs and the registry match the source
+        run: git diff --exit-code -- docs registry.json .storybook/public/llms.txt
 
   stories:
     name: Storybook (${{ matrix.theme }})

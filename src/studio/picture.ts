@@ -1,4 +1,4 @@
-import { fromPixels } from "../theme/index.js";
+import { fromPixels } from "../theme/index";
 
 const SIDE = 64;
 

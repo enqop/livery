@@ -8,7 +8,7 @@ mouse and a keyboard.
 **Avoid** it for text everyone needs in order to go on, and more than once per paragraph.
 
 ```tsx
-import { Term } from "@enqop/livery";
+import { Term } from "@/components/ui/term";
 ```
 
 | Prop | Type | |

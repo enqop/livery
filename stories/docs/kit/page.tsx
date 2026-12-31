@@ -1,7 +1,7 @@
-import { Button, CodeBlock, cn } from "@enqop/livery";
 import { Controls, DocsContext, Story, Unstyled, useOf } from "@storybook/addon-docs/blocks";
 import { Check, Copy } from "lucide-react";
 import * as React from "react";
+import { Button, CodeBlock, cn } from "@/components/ui";
 import { renderLine } from "./code";
 import { Prose } from "./guide";
 import { pages } from "./pages";

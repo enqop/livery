@@ -14,25 +14,29 @@
 
 ## Start
 
+Copy a component into your project with [shadcn](https://ui.shadcn.com). The code is yours, and there is no package to install.
+
 ```sh
-bun add @enqop/livery lucide-react
-bunx enqop-livery init --theme dusk
+npx shadcn@latest add enqop/livery/setup       # once, in a new project
+npx shadcn@latest add enqop/livery/button      # one component, or `all`
+npx shadcn@latest add enqop/livery/theme-dusk  # a theme
 ```
 
-`init` imports the styles, writes a section in `AGENTS.md` and installs two skills, so Claude Code, Codex and others know what to do from the first prompt.
+Import the styles in your CSS, and put `data-theme="dusk"` on `<html>`:
+
+```css
+@import "tailwindcss";
+@import "./components/styles/index.css";
+@import "./components/styles/themes/dusk.css";
+```
 
 ```tsx
-import { Button, Field, Form, Input } from "@enqop/livery";
+import { Button } from "@/components/ui/button";
 
-<Form onFormSubmit={save}>
-  <Field label="Project name" name="name" description="Lowercase letters and hyphens.">
-    <Input required />
-  </Field>
-  <Button type="submit">Create project</Button>
-</Form>;
+<Button>Create project</Button>;
 ```
 
-[Install](docs/install.md) has the rest: light and dark, routers, and how to do it by hand.
+[Install](docs/install.md) has the rest: a new project step by step, light and dark, routers, and how to update later.
 
 ## What is different
 
@@ -47,12 +51,12 @@ That is one page, six times. Only `data-theme` is different.
 **You make themes on your own app.** The theme studio runs in your page while you develop. Move over a map of themes, drop a photo on it, point at something to change it, and it writes the CSS file for you.
 
 ```tsx
-const ThemeStudio = import.meta.env.DEV && React.lazy(() => import("@enqop/livery/studio"));
+const ThemeStudio = import.meta.env.DEV && React.lazy(() => import("@/components/studio"));
 ```
 
 **It moves without a library.** Numbers roll, lists arrive one after another, the hold slides. It is all CSS, it follows the theme, and it stops for people who ask for less. [Motion](docs/motion.md)
 
-**Agents can use it without a long prompt.** The docs ship inside the package, generated from the source. `enqop-livery check` finds colours, controls and sizes that went around the system, and says what to write instead. [For agents](docs/agents.md)
+**Agents can use it without a long prompt.** `npx shadcn@latest add enqop/livery/skills` teaches them. The docs are generated from the source, and a check finds colours, controls and sizes that went around the system, and says what to write instead. [For agents](docs/agents.md)
 
 **Accessible in every theme.** Every story runs in six themes, light and dark, with an axe check. Contrast is measured, not guessed.
 
@@ -74,4 +78,4 @@ Then open [localhost:6006](http://localhost:6006). Start with the examples and t
 
 ## Licence
 
-[MIT](LICENSE). The fonts in `src/styles/fonts` are under the SIL Open Font License, with each licence beside its font.
+[MIT](LICENSE). The typefaces come from [Fontsource](https://fontsource.org), under the SIL Open Font License.

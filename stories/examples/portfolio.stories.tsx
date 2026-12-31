@@ -1,3 +1,7 @@
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
+import * as React from "react";
+import { expect } from "storybook/test";
 import {
   ButtonLink,
   Carousel,
@@ -10,11 +14,7 @@ import {
   TabsList,
   TabsTrigger,
   Theme,
-} from "@enqop/livery";
-import type { Meta, StoryObj } from "@storybook/react-vite";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
-import * as React from "react";
-import { expect } from "storybook/test";
+} from "@/components/ui";
 import { Cover } from "./parts/covers";
 import { DrillPreview, IncidentPreview } from "./parts/previews";
 import { RequestPath } from "./parts/request-path";

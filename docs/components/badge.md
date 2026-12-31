@@ -8,7 +8,7 @@ what is live or current, one per view.
 **Avoid** it as a button or a decoration. If every row has the same badge, remove it.
 
 ```tsx
-import { Badge } from "@enqop/livery";
+import { Badge } from "@/components/ui/badge";
 ```
 
 | Prop | Type | |

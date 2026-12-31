@@ -9,9 +9,9 @@ import {
   recipes,
   type ShippedTheme,
   toCode,
-} from "../theme/index.js";
-import { loadFacesOf } from "./faces.js";
-import { keep, type SectionId } from "./sections.js";
+} from "../theme/index";
+import { loadFacesOf } from "./faces";
+import { keep, type SectionId } from "./sections";
 
 const KEY = "enqop-studio";
 /** What the page is called while it wears a theme that isn't a file yet. */

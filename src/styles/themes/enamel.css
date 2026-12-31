@@ -1,12 +1,12 @@
 /* enamel: Mint tiles, ink outlines and buttons that travel. For practice and tools with character.
  * Made by `bun run themes` from src/theme/recipe.ts. Change it there. */
-@import "../fonts/special-gothic.css";
-@import "../fonts/commit-mono.css";
+@import "@fontsource-variable/special-gothic/wdth.css";
+@import "@fontsource-variable/commit-mono/index.css";
 
 @layer theme {
   @supports (color: light-dark(white, black)) {
     [data-theme="enamel"] {
-      /* This theme in one word. The studio and `enqop-livery theme` open it */
+      /* This theme in one word. The studio and the `theme` command open it */
       --recipe: "enamel.sf97316.b0d5c4d.t50.y5.n12.c60.mhard.eink.hfilled.vgrid.r30.oloud.xspecial-gothic.a60.q20";
 
       /* Colour: light-dark(light, dark) */
@@ -71,9 +71,9 @@
       --border-width: 1.5px;
 
       /* Type */
-      --font-body: "Special Gothic", "Arial Narrow", ui-sans-serif, system-ui, sans-serif;
-      --font-display: "Special Gothic", "Arial Narrow", ui-sans-serif, system-ui, sans-serif;
-      --font-code: "Commit Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      --font-body: "Special Gothic Variable", "Arial Narrow", ui-sans-serif, system-ui, sans-serif;
+      --font-display: "Special Gothic Variable", "Arial Narrow", ui-sans-serif, system-ui, sans-serif;
+      --font-code: "Commit Mono Variable", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
       --display-weight: 640;
       --display-stretch: 76%;
       --display-tracking: -0.012em;

@@ -1,8 +1,8 @@
-import { chartColors } from "./charts.js";
-import { type Color, contrast, formatColor, mix, over, parseColor, toGamut } from "./color.js";
-import { spring } from "./motion.js";
-import { type CompleteRecipe, complete, type Recipe, toCode } from "./recipe.js";
-import { typeface, typefaces } from "./typefaces.js";
+import { chartColors } from "./charts";
+import { type Color, contrast, formatColor, mix, over, parseColor, toGamut } from "./color";
+import { spring } from "./motion";
+import { type CompleteRecipe, complete, type Recipe, toCode } from "./recipe";
+import { fontFiles, typeface, typefaces } from "./typefaces";
 
 type Values = [name: string, value: string][];
 /** One colour in light and in dark. */
@@ -535,8 +535,8 @@ export function fontsOf(recipe: Recipe): string[] {
 export interface CreateOptions {
   /** What the block applies to. @default `[data-theme="name"]` */
   selector?: string;
-  /** Where the font files are. `false` leaves the imports out. @default "@enqop/livery/fonts" */
-  fonts?: string | false;
+  /** Whether the file imports its typefaces. @default true */
+  fonts?: boolean;
 }
 
 /**
@@ -550,7 +550,7 @@ export function createTheme(recipe: Recipe, options: CreateOptions = {}): string
   const { values: corners, drawn } = shape(full, palette.stroke);
   const groups: [string, Values][] = [
     [
-      "This theme in one word. The studio and `enqop-livery theme` open it",
+      "This theme in one word. The studio and the `theme` command open it",
       [["recipe", `"${toCode(recipe)}"`]],
     ],
     ["Colour: light-dark(light, dark)", palette.values],
@@ -571,8 +571,8 @@ export function createTheme(recipe: Recipe, options: CreateOptions = {}): string
   ];
   const selector = options.selector ?? `[data-theme="${full.name}"]`;
   const body = groups.map(([title, values]) => `    /* ${title} */\n${list(values, "    ")}`).join("\n\n");
-  const folder = options.fonts ?? "@enqop/livery/fonts";
-  const imports = folder ? fontsOf(full).map((name) => `@import "${folder}/${name}.css";\n`) : [];
+  const faces = options.fonts === false ? [] : fontsOf(full).flatMap(fontFiles);
+  const imports = faces.map((file) => `@import "${file}";\n`);
   const shaped = drawn.length
     ? `\n  @supports (corner-shape: squircle) {\n    ${selector} {\n${list(drawn, "      ")}\n    }\n  }\n`
     : "";

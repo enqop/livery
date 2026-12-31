@@ -1,6 +1,6 @@
-import { AlertDialog, AlertDialogContent, AlertDialogTrigger, Button } from "@enqop/livery";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, screen, waitFor } from "storybook/test";
+import { AlertDialog, AlertDialogContent, AlertDialogTrigger, Button } from "@/components/ui";
 
 const meta = {
   title: "Overlays/AlertDialog",

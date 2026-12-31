@@ -1,3 +1,7 @@
+import { Unstyled } from "@storybook/addon-docs/blocks";
+import { Check, Play, X } from "lucide-react";
+import * as React from "react";
+import { contrast, pairs, toHex } from "@/components/theme";
 import {
   Badge,
   Button,
@@ -18,11 +22,7 @@ import {
   TabsList,
   TabsTrigger,
   ToggleGroup,
-} from "@enqop/livery";
-import { contrast, pairs, toHex } from "@enqop/livery/theme";
-import { Unstyled } from "@storybook/addon-docs/blocks";
-import { Check, Play, X } from "lucide-react";
-import * as React from "react";
+} from "@/components/ui";
 import { readColor, useLook } from "./look";
 
 function Section({ title, children, about }: React.PropsWithChildren<{ title: string; about?: string }>) {
